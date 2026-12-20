@@ -263,6 +263,12 @@
     .btn-ghost{margin:12px 0 0}
     section{padding:70px 0}
   }
+  .bubble a{color:var(--teal);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+  .bubble.err{border:1px solid rgba(255,112,107,.45);background:rgba(255,112,107,.10);color:#ffd5d3}
+  .retry-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(45,226,207,.45);background:rgba(45,226,207,.12);color:var(--teal);font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+  .retry-btn:hover{background:rgba(45,226,207,.24)}
+  .search-status{grid-column:1/-1;font-size:.84rem;color:var(--muted);padding:4px 6px}
+  .lang-badge{display:inline-flex;align-items:center;font-size:.72rem;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted);margin-inline-start:6px}
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
@@ -318,7 +324,7 @@
   <section id="telegram" style="padding-top:0">
     <div class="wrap">
       <div class="telegram-card glass tilt reveal">
-        <img src="assets/arman.webp" alt="آرمان - مدیر هوش مصنوعی روز">
+        <img src="assets/arman.webp" alt="آرمان - مدیر هوش مصنوعی روز" loading="lazy" width="150" height="150" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Cdefs%3E%3CradialGradient id='g' cx='30%25' cy='30%25'%3E%3Cstop offset='0%25' stop-color='%23b8fff7'/%3E%3Cstop offset='50%25' stop-color='%232de2cf'/%3E%3Cstop offset='100%25' stop-color='%23052120'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='150' height='150' rx='24' fill='%23071413'/%3E%3Ccircle cx='75' cy='75' r='44' fill='url(%23g)' opacity='.9'/%3E%3Ctext x='75' y='88' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='700' fill='%23001e1a'%3E%D8%A2%3C/text%3E%3C/svg%3E';">
         <div>
           <span class="tag">کانال رسمی</span>
           <h3>آموزش‌های بیشتر را در تلگرام دنبال کن</h3>
@@ -349,6 +355,7 @@
         <div class="chips" id="learnChips"></div>
       </div>
       <div class="video-grid" id="learnGrid"></div>
+      <div style="text-align:center;margin-top:22px"><button type="button" class="btn btn-ghost" id="learnShowAll" hidden style="margin-inline-start:0">مشاهده همه</button></div>
       <p class="updated" id="learnUpdated"></p>
     </div>
   </section>
@@ -371,6 +378,7 @@
         <div><small>ببینید و یاد بگیرید</small><h2>ویدیوهای منتخب</h2></div>
       </div>
       <div class="video-grid" id="videoGrid"></div>
+      <div style="text-align:center;margin-top:22px"><button type="button" class="btn btn-ghost" id="videoShowAll" hidden style="margin-inline-start:0">مشاهده همه</button></div>
     </div>
   </section>
 
@@ -455,7 +463,7 @@ const VIDEOS = [
   { id:"CoW3xEZA85s", title:"آموزش کامل Leonardo AI | ساخت تصویر با هوش مصنوعی", by:"هوش آموزان | آموزش AI", views:279 },
 ];
 const FALLBACK_LEARN = [
-  { id:'youtube:AQMsn8wG_1w', videoId:'AQMsn8wG_1w', platform:'youtube', title:'آموزش جامع هوش مصنوعی گوگل Google Gemini - قسمت اول', channel:'Hossein Mahmoodi - AI & Productivity', cat:'video', caption:'آموزش فارسی قدم‌به‌قدم Gemini؛ از پرامپت‌نویسی و کار با پاسخ‌ها تا تحلیل تصویر و تنظیمات مهم.', thumb:'https://img.youtube.com/vi/AQMsn8wG_1w/hqdefault.jpg', added:'2026-12-20', published:'2024-03-13', views:45020, posted:true },
+  { id:'youtube:AQMsn8wG_1w', videoId:'AQMsn8wG_1w', platform:'youtube', title:'آموزش جامع هوش مصنوعی گوگل Google Gemini - قسمت اول', channel:'Hossein Mahmoodi - AI & Productivity', cat:'general', caption:'آموزش فارسی قدم‌به‌قدم Gemini؛ از پرامپت‌نویسی و کار با پاسخ‌ها تا تحلیل تصویر و تنظیمات مهم.', thumb:'https://img.youtube.com/vi/AQMsn8wG_1w/hqdefault.jpg', added:'2026-12-20', published:'2024-03-13', views:45020, posted:true },
   { id:'youtube:ZjJ2HIl7-jU', videoId:'ZjJ2HIl7-jU', platform:'youtube', title:'ساخت ویدیو و عکس با هوش مصنوعی رایگان | آموزش CGDream و Kling AI', channel:'وب‌تینوس | آموزش طراحی سایت و سئو', cat:'video', caption:'آموزش فارسی و مرحله‌به‌مرحله برای ساخت تصویر و تبدیل آن به ویدیوی سینمایی با ابزارهای دارای استفاده رایگان.', thumb:'https://img.youtube.com/vi/ZjJ2HIl7-jU/hqdefault.jpg', added:'2026-12-20', published:'2025-03-08', views:6845, posted:true },
   { id:'youtube:CoW3xEZA85s', videoId:'CoW3xEZA85s', platform:'youtube', title:'آموزش کامل Leonardo AI | ساخت تصویر با هوش مصنوعی', channel:'هوش آموزان | آموزش AI', cat:'image', caption:'آموزش فارسی Leonardo AI برای ساخت تصویر و آشنایی با بخش‌های اصلی ابزار.', thumb:'https://img.youtube.com/vi/CoW3xEZA85s/hqdefault.jpg', added:'2026-12-20', published:'2026-06-29', views:279, posted:true }
 ];
@@ -513,7 +521,7 @@ const AI_TOOLS = [
 ];
 </script>
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 
 <!-- ============ منطق سایت ============ -->
 <script>
@@ -536,8 +544,8 @@ document.querySelectorAll('a[href="https://t.me/PremierePro_Tricks"]').forEach(a
 /* ---------------- شخصی‌سازی محلی ---------------- */
 const PREF_KEY = 'airooz-pref-v2';
 let personalEnabled = localStorage.getItem('airooz-personal') !== '0';
-let pref = { scores:{video:0,image:0,news:0}, queries:[], updated:null };
-try { pref = {...pref, ...JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}; pref.scores = {...{video:0,image:0,news:0}, ...(pref.scores||{})}; } catch {}
+let pref = { scores:{general:0,video:0,image:0,news:0}, queries:[], favorites:[], updated:null };
+try { pref = {...pref, ...JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}; pref.scores = {...{general:0,video:0,image:0,news:0}, ...(pref.scores||{})}; if(!Array.isArray(pref.favorites)) pref.favorites=[]; } catch {}
 
 let syncTimer = null;
 function savePref(){
@@ -580,15 +588,22 @@ function renderNews(){
 }
 
 /* ---------------- ویدیوهای منتخب فارسی ---------------- */
+let showAllVideos=false;
 function renderSelectedVideos(){
-  const fromDaily=LEARN.filter(v=>v.cat!=='news' && (v.platform||'youtube')==='youtube').slice().sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,6);
-  const list=fromDaily.length?fromDaily:VIDEOS;
+  const fromDaily=LEARN.filter(v=>v.cat!=='news' && (v.platform||'youtube')==='youtube').slice().sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,20);
+  const full=fromDaily.length?fromDaily:VIDEOS;
+  const list=showAllVideos?full:full.slice(0,3);
   $('#videoGrid').innerHTML=list.map(v=>{
     const id=v.videoId||v.id, title=v.title, by=v.channel||v.by||'';
-    return `<div class="video glass tilt reveal"><div class="thumb" data-id="${esc(id)}" data-platform="youtube"><img loading="lazy" src="https://img.youtube.com/vi/${esc(id)}/hqdefault.jpg" alt="${esc(title)}"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><h3>${esc(title)}</h3><span>${esc(by)}${v.views?` · ${new Intl.NumberFormat('fa-IR').format(v.views)} بازدید`:''}</span></div>`;
+    const freeTag=v.free===true?'<span class="lang-badge">رایگان</span>':'';
+    const langTag=v.lang==='en'?'<span class="lang-badge">English</span>':'';
+    return `<div class="video glass tilt reveal"><div class="thumb" data-id="${esc(id)}" data-platform="youtube"><img loading="lazy" src="https://img.youtube.com/vi/${esc(id)}/hqdefault.jpg" alt="${esc(title)}"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><h3>${esc(title)}${freeTag}${langTag}</h3><span>${esc(by)}${v.views?` · ${new Intl.NumberFormat('fa-IR').format(v.views)} بازدید`:''}</span></div>`;
   }).join('');
+  const btn=$('#videoShowAll');
+  if(btn){ btn.hidden=full.length<=3; btn.textContent=showAllVideos?'نمایش خلاصه':`مشاهده همه (${new Intl.NumberFormat('fa-IR').format(full.length)})`; }
   bindEffects();
 }
+$('#videoShowAll')?.addEventListener('click',()=>{showAllVideos=!showAllVideos;renderSelectedVideos();});
 
 function playThumb(t){
   if(!t || t.querySelector('iframe')) return;
@@ -620,8 +635,8 @@ function renderTools(){
 }
 
 /* ---------------- آموزش‌های روزانه ---------------- */
-const LEARN_CATS = [['all','همه'],['video','ساخت ویدیو'],['image','ساخت عکس'],['news','اخبار ویدیویی']];
-const CAT_LABEL  = { video:'ساخت ویدیو', image:'ساخت عکس', news:'اخبار ویدیویی' };
+const LEARN_CATS = [['all','همه'],['general','هوش مصنوعی عمومی'],['video','ساخت ویدیو'],['image','ساخت عکس'],['news','اخبار ویدیویی']];
+const CAT_LABEL  = { general:'عمومی', video:'ساخت ویدیو', image:'ساخت عکس', news:'اخبار ویدیویی' };
 let LEARN = [], learnCat = 'all';
 
 function renderLearnChips(){
@@ -633,6 +648,15 @@ $('#learnChips').addEventListener('click', e => {
   if(learnCat!=='all') bumpInterest(learnCat,1);
 });
 
+const PRICING_BADGE_MAP = {
+  unlimited_free: 'رایگان نامحدود',
+  limited_free: 'رایگان با اعتبار محدود',
+  paid: 'پولی',
+};
+function pricingBadgeHtml(v){
+  const label = v && v.pricingTier ? PRICING_BADGE_MAP[v.pricingTier] : '';
+  return label ? `<span class="lang-badge">${esc(label)}</span>` : '';
+}
 function videoCard(v){
   const platform = v.platform || 'youtube';
   const mediaId = v.videoId || v.id;
@@ -640,39 +664,140 @@ function videoCard(v){
   const platformLabel = platform==='aparat' ? 'آپارات' : 'YouTube';
   return `<div class="video learn-card glass tilt reveal" id="v-${esc(v.id)}" data-cat="${esc(v.cat||'video')}">
     <div class="thumb" data-id="${esc(mediaId)}" data-platform="${esc(platform)}"><span class="vtag">${esc(CAT_LABEL[v.cat]||'آموزش')}</span>${thumb?`<img loading="lazy" src="${esc(thumb)}" alt="${esc(v.title)}">`:''}<div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
-    <h3>${esc(v.title)}</h3>${v.caption?`<p class="vcap">${esc(v.caption)}</p>`:''}<span>${esc(v.channel||'')} · ${platformLabel} · ${v.added?faShort.format(new Date(v.added)):''}</span>
+    <h3>${esc(v.title)}${pricingBadgeHtml(v)}${v.hasPersianCaptions?'<span class="lang-badge">زیرنویس فارسی</span>':''}${v.lang==='en'?'<span class="lang-badge">English</span>':''}</h3>${v.caption?`<p class="vcap">${esc(v.caption)}</p>`:''}<span>${esc(v.channel||'')} · ${platformLabel} · ${v.added?faShort.format(new Date(v.added)):''}</span>
   </div>`;
 }
+let showAllLearn=false, learnPageLimit=6;
+const ARCHIVE_CAT_ORDER=['video','image','general','news'];
+function openCategoryArchive(cat){
+  learnCat=cat; showAllLearn=true; learnPageLimit=6;
+  renderLearnChips(); renderLearn();
+  $('#learn')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
 function renderLearn(){
-  const list=LEARN.filter(v=>learnCat==='all'||v.cat===learnCat);
-  $('#learnGrid').innerHTML = list.length ? list.map(videoCard).join('') : `<div class="empty">هنوز آموزشی در این بخش ثبت نشده است. به‌زودی اینجا پر می‌شود ✨</div>`;
+  const grid=$('#learnGrid');
+  const btn=$('#learnShowAll');
+  const faNum=n=>new Intl.NumberFormat('fa-IR').format(n);
+  if(learnCat==='all' && !showAllLearn){
+    const sections=ARCHIVE_CAT_ORDER.map(cat=>{
+      const full=LEARN.filter(v=>v.cat===cat);
+      if(!full.length) return '';
+      const top3=full.slice(0,3);
+      return `<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px"><h3 style="margin:0;font-size:1.1rem">${esc(CAT_LABEL[cat]||cat)}</h3><button type="button" class="btn btn-ghost" data-open-cat="${cat}" style="padding:8px 16px;font-size:.82rem;margin-inline-start:0">مشاهده همه (${faNum(full.length)})</button></div>${top3.map(videoCard).join('')}`;
+    }).filter(Boolean);
+    grid.innerHTML=sections.length?sections.join(''):`<div class="empty">هنوز آموزشی ثبت نشده است. به‌زودی اینجا پر می‌شود ✨</div>`;
+    grid.querySelectorAll('[data-open-cat]').forEach(b=>b.addEventListener('click',()=>openCategoryArchive(b.dataset.openCat)));
+    if(btn){ btn.hidden=true; }
+  }else{
+    const full=LEARN.filter(v=>learnCat==='all'||v.cat===learnCat);
+    const list=showAllLearn?full.slice(0,learnPageLimit):full.slice(0,3);
+    grid.innerHTML=list.length?list.map(videoCard).join(''):`<div class="empty">هنوز آموزشی در این بخش ثبت نشده است. به‌زودی اینجا پر می‌شود ✨</div>`;
+    if(btn){
+      if(!showAllLearn){
+        btn.hidden=full.length<=3;
+        btn.textContent=`مشاهده همه (${faNum(full.length)})`;
+      }else if(full.length>learnPageLimit){
+        btn.hidden=false;
+        btn.textContent=`نمایش بیشتر (${faNum(full.length-learnPageLimit)} مورد دیگر)`;
+      }else{
+        btn.hidden=full.length<=3;
+        btn.textContent='بازگشت به نمای خلاصه';
+      }
+    }
+  }
   bindEffects();
 }
+$('#learnShowAll')?.addEventListener('click',()=>{
+  const full=LEARN.filter(v=>learnCat==='all'||v.cat===learnCat);
+  if(!showAllLearn){ showAllLearn=true; learnPageLimit=6; }
+  else if(full.length>learnPageLimit){ learnPageLimit+=6; }
+  else{ showAllLearn=false; learnPageLimit=6; learnCat='all'; renderLearnChips(); }
+  renderLearn();
+});
 
 function focusFromHash(){
-  const m=location.hash.match(/^#v-([\w-]{3,80})$/); if(!m) return;
-  const el=document.getElementById('v-'+m[1]); if(!el) return;
-  el.classList.add('in','hl'); setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),250);
+  const raw=decodeURIComponent(location.hash||'');
+  const m=raw.match(/^#v-([\w:-]{3,100})$/); if(!m) return;
+  let el=document.getElementById('v-'+m[1]);
+  if(!el){ showAllLearn=true; learnPageLimit=Math.max(LEARN.length,12); learnCat='all'; renderLearnChips(); renderLearn(); el=document.getElementById('v-'+m[1]); }
+  if(!el) return;
+  el.classList.add('in','hl');
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),200);
 }
+window.addEventListener('hashchange', focusFromHash);
 
-/* ---------------- جست‌وجو و شناخت علاقه ---------------- */
+/* ---------------- جست‌وجوی هوشمند ۳ لایه (داخلی + آنلاین موازی + معنایی/املایی) ---------------- */
 function normalizeFa(s){
-  return String(s||'').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[أإٱآ]/g,'ا').replace(/ۀ/g,'ه').replace(/ة/g,'ه').replace(/[ً-ٰٟ]/g,'').replace(/[^\p{L}\p{N}\s._+-]/gu,' ').replace(/\s+/g,' ').trim();
+  const faDigits='۰۱۲۳۴۵۶۷۸۹', arDigits='٠١٢٣٤٥٦٧٨٩';
+  return String(s||'').toLowerCase()
+    .replace(/[۰-۹]/g,d=>faDigits.indexOf(d))
+    .replace(/[٠-٩]/g,d=>arDigits.indexOf(d))
+    .replace(/[\u200c\u200f\u200e]/g,' ')
+    .replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[أإٱآ]/g,'ا').replace(/ۀ/g,'ه').replace(/ة/g,'ه')
+    .replace(/[ً-ٰٟ]/g,'').replace(/[^\p{L}\p{N}\s._+-]/gu,' ').replace(/\s+/g,' ').trim();
+}
+function editDist(a,b){
+  if(a===b) return 0;
+  if(!a.length) return b.length;
+  if(!b.length) return a.length;
+  if(Math.abs(a.length-b.length)>2) return 3;
+  const dp=Array.from({length:a.length+1},(_,i)=>[i]);
+  for(let j=0;j<=b.length;j++) dp[0][j]=j;
+  for(let i=1;i<=a.length;i++){
+    for(let j=1;j<=b.length;j++){
+      dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]:1+Math.min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1]);
+    }
+  }
+  return dp[a.length][b.length];
 }
 const SEARCH_ALIASES={
-  gemini:['جمنای','جمنایی','جمینای','جیمینای','گوگل جمنای','gemini'],chatgpt:['چت جی پی تی','چتجیپی تی','جی پی تی','chatgpt','gpt'],
-  kling:['کلینگ','kling'],hailuo:['هایلو','hailuo'],runway:['رانوی','runway'],leonardo:['لئوناردو','leonardo'],ideogram:['ایدئوگرام','ideogram'],
-  perplexity:['پرپلکسیتی','perplexity'],claude:['کلود','claude'],grok:['گراک','grok'],deepseek:['دیپ سیک','deepseek'],arena:['آرنا','lmarena','arena']
+  gemini:['جمنای','جمنایی','جمینای','جیمینای','جمرایی','جمرای','جمنی','جمینی','گمنی','گوگل جمنای','گوگل جمینای','gemini'],
+  chatgpt:['چت جی پی تی','چتجیپی تی','جی پی تی','چتgpt','chatgpt','gpt','openai'],
+  kling:['کلینگ','کلنک','کلیینگ','kling'],
+  hailuo:['هایلو','مینیمکس','hailuo','minimax'],
+  runway:['رانوی','ران وی','runway'],
+  leonardo:['لئوناردو','لئونادو','لوناردو','leonardo'],
+  ideogram:['ایدئوگرام','ایدوگرام','ideogram'],
+  perplexity:['پرپلکسیتی','پروپلکسیتی','perplexity'],
+  claude:['کلود','کلاد','آنتروپیک','claude','anthropic'],
+  grok:['گراک','گروک','grok'],
+  deepseek:['دیپ سیک','دیپسیک','deepseek'],
+  copilot:['کوپایلت','کوپایلوت','copilot'],
+  pika:['پیکا','pika'],
+  flux:['فلاکس','flux'],
+  sora:['سورا','sora'],
+  arena:['آرنا','lmarena','arena'],
+  midjourney:['میدجرنی','midjourney'],
+  capcut:['کپ کات','کپکات','capcut'],
+  suno:['سونو','suno'],
+  elevenlabs:['الون لبز','elevenlabs']
 };
-const GENERIC_WORDS=new Set(['آموزش','اموزش','فارسی','هوش','مصنوعی','رایگان','مجانی','جدید','بهترین','چیست','چیه','برای','با','در','از']);
+const GENERIC_WORDS=new Set(['اموزش','فارسی','هوش','مصنوعی','رایگان','مجانی','جدید','بهترین','چیست','چیه','برای','با','در','از','ساخت','کار','نحوه','روش','عکس','تصویر','ویدیو','کلیپ','ai','tutorial','free','video','image','news']);
 function expandQuery(q){
-  const n=normalizeFa(q),terms=new Set(n.split(' ').filter(Boolean));
-  for(const [key,vals] of Object.entries(SEARCH_ALIASES)){const all=[key,...vals].map(normalizeFa);if(all.some(a=>n.includes(a)))all.forEach(a=>a.split(' ').forEach(x=>terms.add(x)));}
-  return [...terms].filter(x=>x.length>1&&!GENERIC_WORDS.has(x));
+  const n=normalizeFa(q);
+  const rawTokens=n.split(' ').filter(Boolean);
+  const terms=new Set(rawTokens);
+  for(const [key,vals] of Object.entries(SEARCH_ALIASES)){
+    const all=[key,...vals].map(normalizeFa);
+    const hit=all.some(a=>n.includes(a) || rawTokens.some(rt=>rt.length>=4 && a.length>=4 && !a.includes(' ') && editDist(rt,a)<=1));
+    if(hit){
+      terms.add(key);
+      all.forEach(a=>a.split(' ').forEach(x=>{if(x.length>=3) terms.add(x);}));
+    }
+  }
+  return [...terms].filter(x=>x.length>=3 && !GENERIC_WORDS.has(x));
 }
 function searchScore(hay,q){
-  const h=normalizeFa(hay),terms=expandQuery(q);if(!terms.length)return 0;let score=0;
-  for(const t of terms){if(h.includes(t))score+=4;else if(h.split(' ').some(w=>w.startsWith(t)||t.startsWith(w)))score+=1;}
+  const h=normalizeFa(hay), hWords=h.split(' ').filter(Boolean);
+  const terms=expandQuery(q);
+  if(!terms.length) return 0;
+  let score=0;
+  for(const t of terms){
+    if(hWords.includes(t)) score+=10;
+    else if(h.includes(t)) score+=6;
+    else if(t.length>=4 && hWords.some(w=>w.length>=4 && editDist(w,t)<=1)) score+=4;
+    else if(t.length>=4 && hWords.some(w=>w.startsWith(t)||t.startsWith(w))) score+=2;
+  }
   return score;
 }
 function inferCatFromQuery(q){
@@ -680,20 +805,127 @@ function inferCatFromQuery(q){
   if(/ویدیو|کلیپ|kling|کلینگ|hailuo|هایلو|runway|رانوی|pika|veo|sora|wan|capcut/.test(s)) return 'video';
   if(/عکس|تصویر|flux|stable|leonardo|لئوناردو|ideogram|ایدئوگرام|designer|پرامپت/.test(s)) return 'image';
   if(/خبر|اخبار|آپدیت|مدل جدید/.test(s)) return 'news';
+  if(/gemini|جمنای|جمرایی|chatgpt|چت جی پی تی|claude|کلود|deepseek|دیپ سیک/.test(s)) return 'general';
   return '';
 }
-function runSearch(){
-  const q=$('#smartSearch').value.trim();if(!q){$('#searchGrid').innerHTML='';return;}
-  const cat=inferCatFromQuery(q);bumpInterest(cat,2,q);
-  const videos=LEARN.map(v=>({v,score:searchScore(`${v.title} ${v.caption||''} ${v.channel||''} ${CAT_LABEL[v.cat]||''}`,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||(b.v.views||0)-(a.v.views||0)).slice(0,8).map(x=>x.v);
-  const news=NEWS.map(n=>({n,score:searchScore(`${n.title} ${n.summary||''} ${n.category||''} ${n.source||''}`,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.n);
-  const toolMatches=AI_TOOLS.map(t=>({t,score:searchScore(toolSearchText(t),q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6).map(x=>x.t);
-  const parts=[];parts.push(...videos.map(videoCard));
-  parts.push(...news.map(n=>`<a class="card glass tilt reveal" href="${esc(n.url)}" target="_blank" rel="noopener"><span class="tag">خبر</span><h3>${esc(n.title)}</h3><p>${esc(n.summary||'')}</p></a>`));
-  parts.push(...toolMatches.map(t=>`<a class="lnk glass tilt reveal" href="${esc(t.url)}" target="_blank" rel="noopener"><div class="ic">${esc(t.name[0])}</div><div><h4>${esc(t.name)}</h4><p>${esc(t.category)} · ${esc(t.free)}<br>${esc(t.best)}</p></div></a>`));
-  $('#searchGrid').innerHTML=parts.length?parts.join(''):`<div class="empty">فعلاً نتیجه مرتبطی داخل داده‌های سایت نداریم. نام ابزار را هم امتحان کن؛ مثلاً «جمنای»، «Gemini»، «کلینگ» یا «Leonardo».</div>`;bindEffects();
+
+let searchTimer=null, searchAbort=null, lastSearchSeq=0;
+const publicSearchCache=new Map(); // Only public non-private search responses
+const SEARCH_CACHE_TTL=5*60*1000;
+
+function renderOnlineItems(items, existingKeys){
+  const fresh=(items||[]).filter(it=>!existingKeys.has(String(it.url||'').toLowerCase()) && !existingKeys.has(String(it.videoId||'').toLowerCase()));
+  if(!fresh.length) return '';
+  return fresh.map(it=>{
+    const langTag=(it.free===true?'<span class="lang-badge">رایگان</span>':'')+(it.lang==='en'?'<span class="lang-badge">English</span>':'<span class="lang-badge">فارسی</span>');
+    const dateTxt=it.published?` · ${esc(it.published)}`:'';
+    if(it.platform==='youtube' && it.videoId){
+      return `<div class="video learn-card glass tilt reveal"><div class="thumb" data-id="${esc(it.videoId)}" data-platform="youtube"><span class="vtag">آنلاین</span><img loading="lazy" src="${esc(it.thumb||`https://img.youtube.com/vi/${encodeURIComponent(it.videoId)}/hqdefault.jpg`)}" alt="${esc(it.title)}"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><h3>${esc(it.title)}${langTag}</h3><p class="vcap">${esc(it.description||'')}</p><span>${esc(it.channel||it.source||'YouTube')}${dateTxt}</span></div>`;
+    }
+    return `<a class="card glass tilt reveal" href="${esc(it.url)}" target="_blank" rel="noopener"><span class="tag">${esc(it.source||'آنلاین')}${langTag}</span><h3>${esc(it.title)}</h3><p>${esc(it.description||'')}</p><div class="meta"><span>نتیجه آنلاین${dateTxt}</span><span class="go">مشاهده <span>←</span></span></div></a>`;
+  }).join('');
 }
-$('#smartSearchBtn').onclick=runSearch;$('#smartSearch').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
+
+async function fetchOnlineSearch(q, seq, existingKeys){
+  const searchUrl=CONFIG.aiSearchUrl || (CONFIG.aiApiUrl ? CONFIG.aiApiUrl.replace(/\/+$/,'')+'/search' : '');
+  if(!searchUrl) return;
+  const cacheKey=normalizeFa(q);
+  const cached=publicSearchCache.get(cacheKey);
+  if(cached && (Date.now()-cached.ts<SEARCH_CACHE_TTL)){
+    if(seq!==lastSearchSeq) return;
+    const htmlOnline=renderOnlineItems(cached.items, existingKeys);
+    const st=$('#searchOnlineStatus');
+    if(st) st.textContent=htmlOnline?'نتایج آنلاین تکمیلی (از حافظه کش)':'';
+    if(htmlOnline) $('#searchGrid').insertAdjacentHTML('beforeend', htmlOnline);
+    bindEffects();
+    return;
+  }
+  // Item #8: Race-free per-request AbortController — an older request's timeout NEVER aborts a newer request!
+  if(searchAbort){ searchAbort.abort(); searchAbort=null; }
+  const reqCtrl=new AbortController();
+  searchAbort=reqCtrl;
+  const timeout=setTimeout(()=>{ reqCtrl.abort(); }, 14000); // strictly scoped to reqCtrl (> Worker 8500ms)
+  try{
+    const r=await fetch(`${searchUrl}?q=${encodeURIComponent(q)}`, {signal:reqCtrl.signal});
+    if(seq!==lastSearchSeq || !r.ok) return;
+    const j=await r.json();
+    if(seq!==lastSearchSeq) return;
+    const items=Array.isArray(j.items)?j.items:[];
+    if(publicSearchCache.size>=50) publicSearchCache.delete(publicSearchCache.keys().next().value);
+    publicSearchCache.set(cacheKey,{ts:Date.now(),items});
+    const htmlOnline=renderOnlineItems(items, existingKeys);
+    const st=$('#searchOnlineStatus');
+    if(st){
+      if(htmlOnline) st.textContent='نتایج آنلاین تکمیلی:';
+      else st.remove();
+    }
+    if(htmlOnline){
+      $('#searchGrid').insertAdjacentHTML('beforeend', htmlOnline);
+      bindEffects();
+    }
+  }catch{
+    const st=$('#searchOnlineStatus');
+    if(st && seq===lastSearchSeq) st.remove();
+  }finally{
+    clearTimeout(timeout);
+    if(searchAbort===reqCtrl) searchAbort=null;
+  }
+}
+
+function runSearch(fromTyping=false){
+  clearTimeout(searchTimer);
+  const q=$('#smartSearch').value.trim();
+  lastSearchSeq++;
+  const seq=lastSearchSeq;
+  if(!q){
+    clearTimeout(window.__onlineSearchTimer);
+    if(searchAbort){searchAbort.abort();searchAbort=null;}
+    $('#searchGrid').innerHTML='';
+    return;
+  }
+  if(!fromTyping){
+    const cat=inferCatFromQuery(q);
+    bumpInterest(cat,2,q);
+  }
+  // Tier 1 + Tier 3: Instant local semantic/typo-tolerant search
+  const videos=LEARN.map(v=>({v,score:searchScore(`${v.title} ${v.caption||''} ${v.channel||''} ${CAT_LABEL[v.cat]||''}`,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||((b.v.lang==='fa'?1:0)-(a.v.lang==='fa'?1:0))||(b.v.views||0)-(a.v.views||0)).slice(0,10).map(x=>x.v);
+  const news=NEWS.map(n=>({n,score:searchScore(`${n.title} ${n.summary||''} ${n.category||''} ${n.source||''}`,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6).map(x=>x.n);
+  const toolMatches=AI_TOOLS.map(t=>({t,score:searchScore(toolSearchText(t),q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6).map(x=>x.t);
+  const existingKeys=new Set();
+  videos.forEach(v=>existingKeys.add(String(v.videoId||v.id||'').toLowerCase()));
+  news.forEach(n=>existingKeys.add(String(n.url||'').toLowerCase()));
+  toolMatches.forEach(t=>existingKeys.add(String(t.url||'').toLowerCase()));
+
+  const parts=[];
+  parts.push(...videos.map(videoCard));
+  parts.push(...news.map(n=>`<a class="card glass tilt reveal" href="${esc(n.url)}" target="_blank" rel="noopener"><span class="tag">خبر${n.lang==='en'?'<span class="lang-badge">English</span>':''}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary||'')}</p></a>`));
+  parts.push(...toolMatches.map(t=>`<a class="lnk glass tilt reveal" href="${esc(t.url)}" target="_blank" rel="noopener"><div class="ic">${esc(t.name[0])}</div><div><h4>${esc(t.name)}</h4><p>${esc(t.category)} · ${esc(t.free)}<br>${esc(t.best)}</p></div></a>`));
+
+  const statusHtml=q.length>=2?`<div class="search-status" id="searchOnlineStatus">در حال بررسی منابع آنلاین تکمیلی…</div>`:'';
+  $('#searchGrid').innerHTML=(parts.length?parts.join(''):`<div class="empty">نتیجه فوری داخل آرشیو سایت پیدا نشد؛ در حال جست‌وجوی منابع آنلاین مرتبط…</div>`)+statusHtml;
+  bindEffects();
+
+  // Tier 2: Parallel non-blocking online search (550ms debounce while typing; immediate on Enter/click)
+  if(q.length>=2){
+    clearTimeout(window.__onlineSearchTimer);
+    if(fromTyping){
+      window.__onlineSearchTimer=setTimeout(()=>fetchOnlineSearch(q, seq, existingKeys), 550);
+    }else{
+      fetchOnlineSearch(q, seq, existingKeys);
+    }
+  }
+}
+$('#smartSearchBtn').onclick=()=>runSearch(false);
+$('#smartSearch').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch(false);});
+$('#smartSearch').addEventListener('input',()=>{
+  clearTimeout(searchTimer);
+  const v=$('#smartSearch').value.trim();
+  if(!v){runSearch(true);return;}
+  searchTimer=setTimeout(()=>runSearch(true),120);
+});
+$('#smartSearch').addEventListener('search',()=>{
+  if(!$('#smartSearch').value.trim()) runSearch(true);
+});
 
 /* ---------------- پیشنهاد شخصی ---------------- */
 function renderPersonal(){
@@ -708,10 +940,15 @@ function updatePersonalToggle(){ $('#togglePersonal').textContent='پیشنها�
 $('#togglePersonal').onclick=()=>{personalEnabled=!personalEnabled;localStorage.setItem('airooz-personal',personalEnabled?'1':'0');updatePersonalToggle();renderPersonal();};
 updatePersonalToggle();
 
-/* ---------------- حساب کاربری با Supabase (اختیاری) ---------------- */
+/* ---------------- حساب کاربری با Supabase (در config.js فعلاً غیرفعال؛ نیازمند supabaseUrl و supabaseAnonKey) ---------------- */
 let sb=null, currentUser=null;
-if(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && window.supabase){
-  try{ sb=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey); }catch(e){ console.warn('Supabase init failed',e); }
+function initSupabase(){
+  if(sb || !CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey || !window.supabase) return sb;
+  try{
+    sb=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey);
+    sb.auth.onAuthStateChange((_e,session)=>{currentUser=session?.user||null;setAccountUI(currentUser); if(currentUser)loadRemoteProfile();});
+  }catch(e){ console.warn('Supabase init failed',e); }
+  return sb;
 }
 async function refreshUser(){
   if(!sb){ setAccountUI(null); return; }
@@ -726,15 +963,29 @@ function setAccountUI(user){
 }
 async function loadRemoteProfile(){
   if(!sb||!currentUser) return;
-  const {data}=await sb.from('user_preferences').select('*').eq('user_id',currentUser.id).maybeSingle();
-  if(data?.interests){ pref.scores={...pref.scores,...data.interests}; pref.queries=data.queries||pref.queries; savePref(); }
+  try{
+    const {data}=await sb.from('user_preferences').select('*').eq('user_id',currentUser.id).maybeSingle();
+    if(!data) return;
+    if(data.interests){
+      const merged={...pref.scores};
+      for(const [k,v] of Object.entries(data.interests)) merged[k]=Math.max(Number(merged[k]||0),Number(v||0));
+      pref.scores=merged;
+    }
+    if(Array.isArray(data.queries)) pref.queries=[...new Set([...(pref.queries||[]),...data.queries])].slice(0,12);
+    if(Array.isArray(data.favorites)) pref.favorites=[...new Set([...(pref.favorites||[]),...data.favorites])].slice(0,50);
+    if(typeof data.notify_email==='boolean' && $('#notifyEmail')) $('#notifyEmail').checked=data.notify_email;
+    pref.updated=new Date().toISOString();
+    localStorage.setItem(PREF_KEY, JSON.stringify(pref));
+    renderPersonal();
+  }catch(e){ console.warn('Remote profile load failed',e); }
 }
 async function syncProfile(){
   if(!sb||!currentUser||!personalEnabled) return;
   try{
-    await sb.from('user_preferences').upsert({user_id:currentUser.id,email:currentUser.email,interests:pref.scores,queries:pref.queries||[],notify_email:$('#notifyEmail')?.checked!==false,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+    await sb.from('user_preferences').upsert({user_id:currentUser.id,email:currentUser.email,interests:pref.scores,queries:pref.queries||[],favorites:pref.favorites||[],notify_email:$('#notifyEmail')?.checked!==false,updated_at:new Date().toISOString()},{onConflict:'user_id'});
   }catch(e){ console.warn('Profile sync failed',e); }
 }
+$('#notifyEmail')?.addEventListener('change',()=>syncProfile());
 $('#openLogin').onclick=()=>{$('#loginModal').classList.add('open');$('#loginModal').setAttribute('aria-hidden','false');};
 $('#closeLogin').onclick=()=>{$('#loginModal').classList.remove('open');$('#loginModal').setAttribute('aria-hidden','true');};
 $('#loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')$('#closeLogin').click();});
@@ -752,19 +1003,35 @@ $('#googleLogin').onclick=async()=>{
   if(error) $('#loginStatus').textContent='خطا: '+error.message;
 };
 $('#logoutBtn').onclick=async()=>{if(sb)await sb.auth.signOut();currentUser=null;setAccountUI(null);};
-if(sb){ sb.auth.onAuthStateChange((_e,session)=>{currentUser=session?.user||null;setAccountUI(currentUser); if(currentUser)syncProfile();}); }
-refreshUser();
+window.addEventListener('load',()=>{initSupabase();refreshUser();});
 
 /* ---------------- دستیار هوشمند / پشتیبانی ---------------- */
 $('#supportFab').onclick=()=>$('#supportPanel').classList.toggle('open');
 $('#closeSupport').onclick=()=>$('#supportPanel').classList.remove('open');
-function addBubble(text,who='ai'){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight;}
+function renderChatMarkdown(text){
+  let safe=esc(text||'');
+  safe=safe.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  safe=safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|#v-[\w:-]+)\)/g,(_,label,url)=>{
+    const ext=/^https?:\/\//i.test(url);
+    return `<a href="${url}"${ext?' target="_blank" rel="noopener"':''}>${label}</a>`;
+  });
+  return safe;
+}
+function addBubble(text,who='ai',isMarkdown=false){
+  const d=document.createElement('div');
+  d.className='bubble '+who;
+  if(isMarkdown) d.innerHTML=renderChatMarkdown(text);
+  else d.textContent=text;
+  $('#chatLog').appendChild(d);
+  $('#chatLog').scrollTop=$('#chatLog').scrollHeight;
+  return d;
+}
 let chatHistory=[];
 function detectAssistantIntent(message){
   const m=normalizeFa(message);
   if(/^(سلام|درود|hello|hi|سلام خوبی|سلام چطوری)/.test(m)) return 'greeting';
   if(/خوبی|چطوری|چه خبر|چیکار میکنی/.test(m)) return 'smalltalk';
-  if(/آموزش|یاد بده|یادگیری|ویدیو.*(بده|نشون|نشان|پیدا)|چطور.*کار/.test(m)) return 'tutorial';
+  if(/اموزش|یاد بده|یادگیری|ویدیو.*(بده|نشون|نشان|پیدا)|چطور.*کار/.test(m)) return 'tutorial';
   if(/ترجمه|ترجمه کن/.test(m)) return 'translate';
   if(/خبر|اخبار/.test(m)) return 'news';
   if(/تلگرام|کانال|premiere/.test(m)) return 'telegram';
@@ -785,7 +1052,7 @@ function detectAssistantTool(message){
   };
   for(const [name,words] of Object.entries(aliases)) if(words.some(w=>m.includes(normalizeFa(w)))) return name;
   // اگر پیام ادامه‌ی گفتگوست: آخرین ابزار صریحی که کاربر نام برده بود حفظ شود.
-  for(const h of [...chatHistory].reverse()){
+  for(const h of [...chatHistory].filter(x=>x.role==='user').reverse()){
     const hm=normalizeFa(h.text||'');
     for(const [name,words] of Object.entries(aliases)) if(words.some(w=>hm.includes(normalizeFa(w)))) return name;
   }
@@ -822,15 +1089,98 @@ function assistantLocalReply(message){
   if(/هوش مصنوعی|ai|مدل|کدنویسی|تصویر|عکس|ویدیو|صدا/.test(m)) return 'سؤالت را گرفتم. اول هدفت را مشخص می‌کنم و بعد فقط ابزار یا آموزش مرتبط با همان هدف را پیشنهاد می‌دهم. بگو دقیقاً چه خروجی می‌خواهی.';
   return 'می‌خوام دقیق منظورت رو بگیرم 🙂 می‌تونی یک‌کم بیشتر بگی هدفت چیه؟ مثلاً دنبال آموزش هستی، می‌خوای یک ابزار مناسب پیدا کنی، یا درباره یک موضوع سؤال داری؟';
 }
-async function askAssistant(){
-  const input=$('#chatInput'); const message=input.value.trim(); if(!message)return; input.value=''; addBubble(message,'user');
-  chatHistory.push({role:'user',text:message});
-  if(!CONFIG.aiApiUrl){const local=assistantLocalReply(message);addBubble(local);chatHistory.push({role:'assistant',text:local});return;}
-  addBubble('در حال بررسی…'); const pending=$('#chatLog').lastElementChild;
+function showChatError(bubble, msg, retryText){
+  bubble.className='bubble ai err';
+  bubble.innerHTML=`<div>${esc(msg)}</div><button type="button" class="retry-btn">↻ تلاش مجدد</button>`;
+  bubble.querySelector('.retry-btn').onclick=()=>{
+    bubble.remove();
+    sendAssistantRequest(retryText);
+  };
+  $('#chatLog').scrollTop=$('#chatLog').scrollHeight;
+}
+async function sendAssistantRequest(message){
+  const pending=addBubble('در حال بررسی…','ai');
+  if(!CONFIG.aiApiUrl){
+    const local='**[حالت آفلاین — سرور دستیار تنظیم نشده]**\n\n'+assistantLocalReply(message);
+    pending.innerHTML=renderChatMarkdown(local);
+    chatHistory.push({role:'assistant',text:local});
+    return;
+  }
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(), 30000);
   try{
-    const r=await fetch(CONFIG.aiApiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:chatHistory.slice(-12),site:'هوش مصنوعی روز',siteUrl:SITE_URL_FOR_CHAT, tutorials:LEARN.slice(0,120).map(v=>({id:v.id,title:v.title,channel:v.channel,cat:v.cat,caption:v.caption||'',platform:v.platform||'youtube',views:v.views||0,url:`${SITE_URL_FOR_CHAT}/#v-${v.id}`})), tools:AI_TOOLS.map(t=>({name:t.name,category:t.category,best:t.best,why:t.why,free:t.free}))})});
-    if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(); const ans=j.answer||'پاسخی دریافت نشد.'; pending.textContent=ans;chatHistory.push({role:'assistant',text:ans});
-  }catch(e){const local=assistantLocalReply(message);pending.textContent=local;chatHistory.push({role:'assistant',text:local});}
+    const r=await fetch(CONFIG.aiApiUrl,{
+      method:'POST',
+      signal:controller.signal,
+      headers:{'Content-Type':'application/json','Accept':'text/event-stream, application/json'},
+      body:JSON.stringify({
+        message,
+        stream:true,
+        history:chatHistory.slice(-12),
+        site:'هوش مصنوعی روز',
+        siteUrl:SITE_URL_FOR_CHAT,
+        tutorials:LEARN.map(v=>({v,s:searchScore(`${v.title} ${v.caption||''} ${v.channel||''} ${CAT_LABEL[v.cat]||''}`,message)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||(b.v.views||0)-(a.v.views||0)).slice(0,6).map(x=>({id:x.v.id,title:x.v.title,channel:x.v.channel,cat:x.v.cat,lang:x.v.lang||'fa',views:x.v.views||0,url:`${SITE_URL_FOR_CHAT}/#v-${x.v.id}`})),
+        tools:AI_TOOLS.map(t=>({t,s:searchScore(toolSearchText(t),message)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,6).map(x=>({name:x.t.name,category:x.t.category,best:x.t.best,why:x.t.why,free:x.t.free}))
+      })
+    });
+    const ct=r.headers.get('content-type')||'';
+    if(!r.ok){
+      let errMsg=r.status===429?'تعداد درخواست‌ها زیاد است؛ کمی صبر کن و دوباره تلاش کن.':r.status===504?'پاسخ دستیار بیش از حد طول کشید (Timeout).':`ارتباط با دستیار دچار خطا شد (HTTP ${r.status}).`;
+      try{const j=await r.json(); if(j?.error) errMsg=j.error;}catch{}
+      showChatError(pending, errMsg, message);
+      return;
+    }
+    if(ct.includes('text/event-stream') && r.body){
+      const reader=r.body.getReader();
+      const decoder=new TextDecoder();
+      let buf='', full='';
+      pending.textContent='';
+      while(true){
+        const {value,done}=await reader.read();
+        if(done) break;
+        buf+=decoder.decode(value,{stream:true});
+        const lines=buf.split(/\r?\n/);
+        buf=lines.pop()||'';
+        for(const line of lines){
+          if(!line.startsWith('data:')) continue;
+          const raw=line.slice(5).trim();
+          if(!raw||raw==='[DONE]') continue;
+          let evt;
+          try{evt=JSON.parse(raw);}catch{continue;}
+          if(evt.type==='chunk' && evt.text){
+            full+=evt.text;
+            pending.innerHTML=renderChatMarkdown(full);
+            $('#chatLog').scrollTop=$('#chatLog').scrollHeight;
+          }else if(evt.type==='error'){
+            showChatError(pending, evt.error||'دریافت ادامه پاسخ قطع شد.', message);
+            return;
+          }
+        }
+      }
+      if(!full.trim()){
+        showChatError(pending,'پاسخ خالی از سرور دریافت شد.',message);
+        return;
+      }
+      chatHistory.push({role:'assistant',text:full});
+    }else{
+      const j=await r.json();
+      const ans=j?.answer||'';
+      if(!ans){showChatError(pending,j?.error||'پاسخی دریافت نشد.',message);return;}
+      pending.innerHTML=renderChatMarkdown(ans);
+      chatHistory.push({role:'assistant',text:ans});
+    }
+  }catch(e){
+    const msg=e?.name==='AbortError'?'زمان پاسخ‌گویی به پایان رسید (Timeout).':'خطا در ارتباط با سرور دستیار. اتصال اینترنت را بررسی کن.';
+    showChatError(pending, msg, message);
+  }finally{
+    clearTimeout(timeout);
+  }
+}
+async function askAssistant(){
+  const input=$('#chatInput'); const message=input.value.trim(); if(!message)return; input.value='';
+  addBubble(message,'user');
+  chatHistory.push({role:'user',text:message});
+  await sendAssistantRequest(message);
 }
 $('#chatSend').onclick=askAssistant; $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')askAssistant();});
 
@@ -841,7 +1191,7 @@ async function loadData(){
   NEWS=FALLBACK_NEWS.slice();
   let loaded=false;
   try{
-    const r=await fetch(DATA_URL,{cache:'no-store'}); if(!r.ok) throw new Error(r.status);
+    const r=await fetch(DATA_URL,{cache:'default'}); if(!r.ok) throw new Error(r.status);
     const data=await r.json();
     if(Array.isArray(data.items) && data.items.length){ LEARN=data.items.slice(); loaded=true; }
     if(Array.isArray(data.news) && data.news.length){ NEWS=data.news.slice(); loaded=true; }
@@ -849,7 +1199,7 @@ async function loadData(){
     if(data.updated) $('#learnUpdated').textContent='آخرین به‌روزرسانی: '+fa.format(new Date(data.updated));
   }catch(err){
     console.warn('data.json load failed; using built-in fallback data',err);
-    $('#learnUpdated').textContent='نمایش داده‌های اولیه سایت؛ در نسخه آنلاین روزانه تازه می‌شود.';
+    $('#learnUpdated').textContent='خطا در دریافت data.json؛ داده‌های اولیه آفلاین نمایش داده می‌شوند.';
   }
   if(!loaded && location.protocol==='file:') $('#learnUpdated').textContent='پیش‌نمایش محلی — در نسخه آنلاین، آموزش‌ها و اخبار روزانه خودکار تازه می‌شوند.';
   renderLearn();renderSelectedVideos();renderChips();renderNews();renderPersonal();focusFromHash();
@@ -876,7 +1226,8 @@ import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 const canvas = document.getElementById('bg');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const isMobile=innerWidth<=820;
+renderer.setPixelRatio(Math.min(devicePixelRatio||1, isMobile?1.5:1.75));
 renderer.setClearColor(0x000000,0);
 const scene  = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(45,1,.1,100);
@@ -907,13 +1258,13 @@ const blobMat = new THREE.ShaderMaterial({
       gl_FragColor = vec4(col, .35+f*.65);
     }`
 });
-const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,48),blobMat);
+const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,16),blobMat);
 scene.add(blob);
 const ringMat = new THREE.MeshBasicMaterial({color:0x2de2cf,wireframe:true,transparent:true,opacity:.12});
-const ring = new THREE.Mesh(new THREE.TorusGeometry(2.6,.015,8,160),ringMat);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(2.6,.015,6,96),ringMat);
 ring.rotation.x = 1.2; scene.add(ring);
 const ring2 = ring.clone(); ring2.scale.setScalar(1.25); ring2.rotation.set(.4,.8,0); scene.add(ring2);
-const N = 350, pos = new Float32Array(N*3);
+const N = isMobile ? 220 : 320, pos = new Float32Array(N*3);
 for(let i=0;i<N;i++){
   pos[i*3]=(Math.random()-.5)*18; pos[i*3+1]=(Math.random()-.5)*12; pos[i*3+2]=(Math.random()-.5)*10-2;
 }
@@ -921,8 +1272,8 @@ const pg = new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.Buff
 const points = new THREE.Points(pg,new THREE.PointsMaterial({color:0x2de2cf,size:.025,transparent:true,opacity:.6}));
 scene.add(points);
 let mx=0,my=0,scrollY=0;
-addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
-addEventListener('scroll',()=>scrollY=window.scrollY/innerHeight);
+addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
+addEventListener('scroll',()=>{scrollY=window.scrollY/innerHeight;},{passive:true});
 function resize(){
   const w=innerWidth,h=innerHeight;
   renderer.setSize(w,h,false);
@@ -930,7 +1281,9 @@ function resize(){
 }
 addEventListener('resize',resize); resize();
 const clock = new THREE.Clock();
+let rafId=0, paused=document.hidden, contextLost=false;
 function frame(){
+  if(paused || contextLost) return;
   const t = clock.getElapsedTime();
   uniforms.uTime.value = reduce ? 0 : t;
   const wide = innerWidth>820;
@@ -946,8 +1299,15 @@ function frame(){
   points.rotation.y = t*.02 + mx*.1;
   points.position.y = scrollY*.6;
   renderer.render(scene,camera);
-  if(!reduce) requestAnimationFrame(frame);
+  if(!reduce) rafId = requestAnimationFrame(frame);
 }
+document.addEventListener('visibilitychange',()=>{
+  paused = document.hidden;
+  if(paused){ if(rafId){ cancelAnimationFrame(rafId); rafId=0; } }
+  else { clock.getDelta(); if(!reduce && !rafId) frame(); }
+});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=true;if(rafId){cancelAnimationFrame(rafId);rafId=0;}});
+canvas.addEventListener('webglcontextrestored',()=>{contextLost=false;if(!paused) frame();});
 frame();
 </script>
 </body>
