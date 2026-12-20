@@ -26,40 +26,32 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Verify YouTube API Key
+           - name: Verify YouTube API Key
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           node --input-type=module <<'NODE'
-          const key = process.env.YOUTUBE_API_KEY?.trim();
+          const key = process.env.YOUTUBE_API_KEY;
+          if (!key) throw new Error('YouTube API Key missing');
 
-          if (!key) {
-            console.error('ERROR: YOUTUBE_API_KEY is missing!');
-            process.exit(1);
-          }
-
-          const url = new URL(
-            'https://www.googleapis.com/youtube/v3/videos'
-          );
-
-          url.searchParams.set('part', 'id');
-          url.searchParams.set('id', 'dQw4w9WgXcQ');
-          url.searchParams.set('key', key);
+          const url = new URL('https://www.googleapis.com/youtube/v3/search');
+          url.search = new URLSearchParams({
+            part: 'snippet',
+            type: 'video',
+            maxResults: '1',
+            q: 'آموزش هوش مصنوعی فارسی',
+            key
+          });
 
           const response = await fetch(url);
-          const data = await response.json().catch(() => ({}));
+          const data = await response.json();
 
           if (!response.ok) {
-            console.error(
-              'YouTube API ERROR:',
-              response.status,
-              data?.error?.errors?.[0]?.reason || '',
-              data?.error?.message || ''
-            );
-            process.exit(1);
+            console.error(data.error);
+            throw new Error(`YouTube API HTTP ${response.status}`);
           }
 
-          console.log('SUCCESS: YouTube API key verified.');
+          console.log('YouTube API SUCCESS:', data.items?.length);
           NODE
 
       - name: Update archive
