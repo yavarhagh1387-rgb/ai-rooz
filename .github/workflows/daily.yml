@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: '24'
 
-           - name: Verify YouTube API Key
+      - name: Verify YouTube API Key
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
@@ -35,6 +35,7 @@ jobs:
           if (!key) throw new Error('YouTube API Key missing');
 
           const url = new URL('https://www.googleapis.com/youtube/v3/search');
+
           url.search = new URLSearchParams({
             part: 'snippet',
             type: 'video',
