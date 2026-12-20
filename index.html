@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هوش مصنوعی روز</title>
+<meta name="description" content="اخبار، ویدیوها و آموزش‌های روزانه‌ی فارسی دنیای هوش مصنوعی">
+<meta name="author" content="آرمان">
+<meta name="theme-color" content="#05080a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04070a;
+    --teal:#2de2cf;
+    --teal-2:#0fb9a8;
+    --teal-dim:rgba(45,226,207,.14);
+    --text:#e9f6f5;
+    --muted:#8fa7a6;
+    --radius:26px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Vazirmatn',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.9;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--teal);color:#001a17}
+  /* ---------- پس‌زمینه سه‌بعدی ---------- */
+  #bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
+  .fallback-glow{
+    position:fixed;inset:0;z-index:-3;
+    background:
+      radial-gradient(600px 400px at 20% 30%,rgba(45,226,207,.18),transparent 70%),
+      radial-gradient(500px 500px at 85% 80%,rgba(15,185,168,.12),transparent 70%),
+      var(--bg);
+  }
+  .vignette{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.65) 100%);
+  }
+  /* ---------- شیشه مایع ---------- */
+  .glass{
+    --mx:50%;--my:0%;
+    position:relative;
+    background:
+      linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(45,226,207,.05));
+    -webkit-backdrop-filter:blur(22px) saturate(170%) brightness(1.05);
+    backdrop-filter:blur(22px) saturate(170%) brightness(1.05);
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:var(--radius);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.28),
+      inset 0 -1px 0 rgba(0,0,0,.5),
+      inset 0 0 30px rgba(45,226,207,.04),
+      0 24px 60px -20px rgba(0,0,0,.8);
+    overflow:hidden;
+    transition:transform .25s ease,border-color .3s ease,box-shadow .3s ease;
+  }
+  .glass::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(260px circle at var(--mx) var(--my),rgba(45,226,207,.20),transparent 70%);
+    opacity:0;transition:opacity .3s;
+  }
+  .glass:hover::before{opacity:1}
+  .glass:hover{border-color:rgba(45,226,207,.35)}
+  .glass::after{
+    content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
+    opacity:.6;pointer-events:none;
+  }
+  .tilt{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  /* ---------- چیدمان ---------- */
+  .wrap{width:min(1120px,92%);margin-inline:auto}
+  section{padding:90px 0}
+  /* ---------- هدر ---------- */
+  header{
+    position:fixed;top:16px;left:0;right:0;z-index:50;
+    display:flex;justify-content:center;pointer-events:none;
+  }
+  nav{
+    pointer-events:auto;
+    display:flex;align-items:center;gap:28px;
+    padding:10px 14px 10px 26px;
+    border-radius:999px;
+    width:min(760px,92%);
+    justify-content:space-between;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .logo i{
+    width:12px;height:12px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#c9fff9,var(--teal) 50%,var(--teal-2));
+    box-shadow:0 0 14px var(--teal);
+  }
+  .links{display:flex;gap:6px}
+  .links a{
+    padding:7px 16px;border-radius:999px;font-size:.92rem;color:var(--muted);
+    transition:.25s;
+  }
+  .links a:hover{color:var(--text);background:var(--teal-dim)}
+  /* ---------- هیرو ---------- */
+  .hero{
+    min-height:100svh;display:flex;align-items:center;padding-top:110px;
+  }
+  .hero-inner{max-width:620px}
+  .date-pill{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:6px 18px;border-radius:999px;font-size:.9rem;color:var(--teal);
+    margin-bottom:26px;
+  }
+  .date-pill b{
+    width:8px;height:8px;border-radius:50%;background:var(--teal);
+    box-shadow:0 0 0 0 var(--teal);animation:pulse 2s infinite;
+  }
+  @keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  h1{
+    font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;line-height:1.35;letter-spacing:-.5px;
+  }
+  .grad{
+    background:linear-gradient(120deg,#b8fff7,var(--teal) 45%,var(--teal-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--muted);font-size:1.12rem;margin:22px 0 38px;max-width:480px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 30px;border-radius:999px;font-weight:700;font-size:.98rem;
+    transition:.3s;cursor:pointer;border:0;font-family:inherit;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#00231f;
+    box-shadow:0 10px 40px -10px var(--teal),inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 50px -8px var(--teal)}
+  .btn-ghost{margin-inline-start:12px;color:var(--text);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+  .scroll-hint{
+    position:absolute;bottom:30px;left:50%;translate:-50% 0;
+    width:26px;height:42px;border-radius:20px;border:1.5px solid rgba(255,255,255,.25);
+  }
+  .scroll-hint::after{
+    content:"";position:absolute;top:8px;left:50%;width:3px;height:8px;margin-left:-1.5px;
+    border-radius:3px;background:var(--teal);animation:wheel 1.8s infinite;
+  }
+  @keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+  /* ---------- تیتر بخش‌ها ---------- */
+  .sec-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:38px}
+  .sec-head h2{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800}
+  .sec-head small{display:block;color:var(--teal);font-size:.85rem;font-weight:500;margin-bottom:4px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    font-family:inherit;font-size:.88rem;color:var(--muted);cursor:pointer;
+    padding:7px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.03);transition:.25s;
+  }
+  .chip:hover{color:var(--text)}
+  .chip.active{background:var(--teal);color:#00231f;border-color:var(--teal);font-weight:700}
+  /* ---------- اخبار ---------- */
+  .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+  .card{padding:28px;display:flex;flex-direction:column;gap:14px;min-height:230px}
+  .tag{
+    align-self:flex-start;font-size:.78rem;color:var(--teal);
+    padding:2px 12px;border-radius:999px;background:var(--teal-dim);
+  }
+  .card h3{font-size:1.15rem;line-height:1.7;font-weight:700}
+  .card p{color:var(--muted);font-size:.93rem;flex:1}
+  .meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);
+    padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+  .meta .go{color:var(--teal);display:flex;gap:6px;align-items:center;transition:.25s}
+  .card:hover .go{gap:12px}
+  .featured{
+    grid-column:1/-1;padding:44px;min-height:280px;justify-content:center;
+    background:
+      radial-gradient(500px 250px at 10% 0%,rgba(45,226,207,.16),transparent 70%),
+      linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+  }
+  .featured h3{font-size:clamp(1.4rem,3vw,2rem);max-width:760px}
+  .featured p{font-size:1.02rem;max-width:700px}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+  /* ---------- ویدیو ---------- */
+  .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .video{padding:14px}
+  .thumb{
+    position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;cursor:pointer;background:#0a1413;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;filter:saturate(.9) brightness(.85)}
+  .video:hover .thumb img{transform:scale(1.06)}
+  .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .play{
+    position:absolute;top:50%;left:50%;translate:-50% -50%;
+    width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px rgba(0,0,0,.5),0 0 30px rgba(45,226,207,.3);
+    transition:.3s;
+  }
+  .thumb:hover .play{scale:1.12;background:rgba(45,226,207,.35)}
+  .play svg{width:24px;height:24px;fill:#fff;margin-right:-3px}
+  .video h3{font-size:1rem;margin:16px 8px 4px}
+  .video span{display:block;margin:0 8px 8px;color:var(--muted);font-size:.85rem}
+  /* ---------- آموزش‌های روزانه ---------- */
+  .learn-card .vtag{
+    position:absolute;top:10px;right:10px;z-index:2;font-size:.74rem;color:#00231f;font-weight:700;
+    padding:1px 12px;border-radius:999px;background:var(--teal);
+  }
+  .learn-card .vcap{
+    margin:0 8px 6px;color:var(--muted);font-size:.86rem;line-height:1.8;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .learn-card.hl{border-color:var(--teal);box-shadow:0 0 0 2px rgba(45,226,207,.45),0 24px 60px -20px rgba(0,0,0,.8)}
+  .updated{margin-top:26px;text-align:center;color:var(--muted);font-size:.82rem}
+  /* ---------- لینک‌ها ---------- */
+  .link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .lnk{padding:24px;display:flex;align-items:center;gap:16px}
+  .lnk .ic{
+    flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+    background:var(--teal-dim);color:var(--teal);font-weight:800;font-size:1.1rem;
+    border:1px solid rgba(45,226,207,.25);
+  }
+  .lnk h4{font-size:1rem}
+  .lnk p{font-size:.84rem;color:var(--muted);line-height:1.6}
+  /* ---------- فوتر ---------- */
+  footer{padding:50px 0 60px;text-align:center;color:var(--muted);font-size:.88rem}
+  footer .line{height:1px;background:linear-gradient(90deg,transparent,rgba(45,226,207,.4),transparent);margin-bottom:30px}
+  /* ---------- جست‌وجو، تلگرام، شخصی‌سازی و حساب ---------- */
+  .smart-search{padding:18px;display:flex;gap:12px;align-items:center}
+  .smart-search input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);color:var(--text);font-family:inherit;font-size:1rem;border-radius:18px;padding:14px 18px;outline:none}
+  .smart-search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,226,207,.08)}
+  .smart-search button{flex:none}
+  .telegram-card{padding:22px;display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
+  .telegram-card img{width:150px;height:150px;object-fit:cover;border-radius:24px;border:1px solid rgba(45,226,207,.25)}
+  .telegram-card h3{font-size:1.35rem;margin-bottom:8px}.telegram-card p{color:var(--muted);margin-bottom:18px}
+  .telegram-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .account-card{padding:26px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+  .account-card p{color:var(--muted)}
+  .account-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .preference-note{font-size:.82rem;color:var(--muted);margin-top:8px}
+  .modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.62);z-index:90;padding:20px}
+  .modal.open{display:grid}.modal-card{width:min(480px,100%);padding:26px}.modal-card h3{margin-bottom:8px}.modal-card p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+  .modal-card input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:var(--text);font-family:inherit;border-radius:16px;padding:13px 15px;margin-bottom:12px;outline:none}
+  .modal-actions{display:flex;gap:10px;flex-wrap:wrap}.close-x{position:absolute;top:14px;left:16px;background:none;border:0;color:var(--muted);font-size:1.5rem;cursor:pointer}
+  .support-fab{position:fixed;left:22px;bottom:22px;z-index:70;border:0;border-radius:999px;padding:13px 18px;font-family:inherit;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#00231f;box-shadow:0 14px 40px -12px var(--teal)}
+  .support-panel{position:fixed;left:22px;bottom:82px;width:min(380px,calc(100vw - 28px));height:520px;z-index:75;display:none;flex-direction:column;padding:14px}
+  .support-panel.open{display:flex}.support-head{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 12px}.support-head button{background:none;border:0;color:var(--muted);font-size:1.35rem;cursor:pointer}
+  .chat-log{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:10px 13px;border-radius:16px;font-size:.9rem;white-space:pre-wrap}.bubble.user{align-self:flex-end;background:var(--teal);color:#00231f}.bubble.ai{align-self:flex-start;background:rgba(255,255,255,.07);color:var(--text)}
+  .chat-compose{display:flex;gap:8px;padding-top:10px}.chat-compose input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--text);font-family:inherit;border-radius:14px;padding:11px 12px;outline:none}.chat-compose button{border:0;border-radius:14px;background:var(--teal);padding:0 16px;font-family:inherit;font-weight:800;cursor:pointer;color:#00231f}
+  .pin-badge{display:inline-flex;align-items:center;gap:5px;color:#00231f;background:var(--teal);font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px;margin-inline-start:8px}
+  .notice{padding:12px 15px;border-radius:16px;background:rgba(45,226,207,.08);border:1px solid rgba(45,226,207,.18);color:var(--muted);font-size:.86rem}
+  @media(max-width:700px){.telegram-card{grid-template-columns:1fr;text-align:center}.telegram-card img{margin:auto}.telegram-actions{justify-content:center}.account-card{grid-template-columns:1fr}.account-actions{justify-content:flex-start}.smart-search{flex-direction:column;align-items:stretch}.support-fab{left:14px;bottom:14px}.support-panel{left:14px;bottom:72px}}
+  /* ---------- انیمیشن ظاهر شدن ---------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:640px){
+    .links a:nth-child(n+3){display:none}
+    nav{padding-left:14px}
+    .featured{padding:28px}
+    .btn-ghost{margin:12px 0 0}
+    section{padding:70px 0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="fallback-glow"></div>
+<canvas id="bg"></canvas>
+<div class="vignette"></div>
+
+<!-- ============ هدر ============ -->
+<header>
+  <nav class="glass">
+    <a href="#top" class="logo"><i></i><span id="siteName">هوش مصنوعی روز</span></a>
+    <div class="links">
+      <a href="#learn">آموزش‌ها</a>
+      <a href="#news">اخبار</a>
+      <a href="#telegram">تلگرام</a>
+      <a href="#account">ورود</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ هیرو ============ -->
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="date-pill glass"><b></b><span id="today">—</span></div>
+        <h1>دنیای <span class="grad">هوش مصنوعی</span>،<br>هر روز، ساده و دقیق</h1>
+        <p>هر روز تازه‌ترین آموزش‌های فارسی ساخت ویدیو و عکس با هوش مصنوعی رایگان، همراه با اخبار و منابع مهم.</p>
+        <a href="#learn" class="btn btn-primary">آموزش‌های امروز ↓</a>
+        <a href="#news" class="btn btn-ghost">اخبار</a>
+      </div>
+    </div>
+    <div class="scroll-hint"></div>
+  </section>
+
+  <!-- ============ جست‌وجوی هوشمند ============ -->
+  <section id="discover" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><small>پیدا کردن سریع</small><h2>دنبال چه چیزی هستی؟</h2></div></div>
+      <div class="smart-search glass reveal">
+        <input id="smartSearch" type="search" placeholder="مثلاً: آموزش فارسی Kling، ساخت عکس رایگان، اخبار ویدیو..." autocomplete="off">
+        <button id="smartSearchBtn" class="btn btn-primary">جست‌وجو</button>
+      </div>
+      <div class="video-grid" id="searchGrid" style="margin-top:22px"></div>
+    </div>
+  </section>
+
+  <!-- ============ کانال تلگرام ============ -->
+  <section id="telegram" style="padding-top:0">
+    <div class="wrap">
+      <div class="telegram-card glass tilt reveal">
+        <img src="assets/arman.webp" alt="آرمان - مدیر هوش مصنوعی روز">
+        <div>
+          <span class="tag">کانال رسمی</span>
+          <h3>آموزش‌های بیشتر را در تلگرام دنبال کن</h3>
+          <p>کانال <b>@PremierePro_Tricks</b>؛ آموزش‌های فارسی، ابزارهای کاربردی و مطالب تازه‌ی هوش مصنوعی.</p>
+          <div class="telegram-actions">
+            <a class="btn btn-primary" href="https://t.me/PremierePro_Tricks" target="_blank" rel="noopener">ورود به تلگرام ↗</a>
+            <a class="btn btn-ghost" href="#learn">دیدن آموزش‌های سایت</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ پیشنهاد برای شما ============ -->
+  <section id="forYou" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><small>بر اساس چیزهایی که می‌بینی و جست‌وجو می‌کنی</small><h2>پیشنهاد برای شما</h2></div></div>
+      <div class="video-grid" id="personalGrid"></div>
+      <p class="updated" id="personalHint">پیشنهادها روی همین دستگاه ساخته می‌شوند. بعد از ورود، در صورت فعال بودن سرویس حساب، علاقه‌ها با حساب شما همگام می‌شوند.</p>
+    </div>
+  </section>
+
+  <!-- ============ آموزش‌های روزانه (خودکار) ============ -->
+  <section id="learn">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><small>هر روز خودکار به‌روز می‌شود</small><h2>آموزش‌های روزانه‌ی فارسی</h2></div>
+        <div class="chips" id="learnChips"></div>
+      </div>
+      <div class="video-grid" id="learnGrid"></div>
+      <p class="updated" id="learnUpdated"></p>
+    </div>
+  </section>
+
+  <!-- ============ اخبار ============ -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><small>تازه‌ترین‌ها</small><h2>اخبار روز</h2></div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ ویدیو ============ -->
+  <section id="videos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><small>ببینید و یاد بگیرید</small><h2>ویدیوهای منتخب</h2></div>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ حساب کاربری ============ -->
+  <section id="account">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><small>شخصی‌سازی اختیاری</small><h2>ورود و ثبت‌نام</h2></div></div>
+      <div class="account-card glass tilt reveal">
+        <div>
+          <h3 id="accountTitle">حساب هوش مصنوعی روز</h3>
+          <p id="accountText">با ورود، می‌توانی علاقه‌هایت را بین دستگاه‌ها نگه داری و در صورت فعال‌بودن اعلان ایمیلی، مطالب مرتبط با علاقه‌ات را دریافت کنی.</p>
+          <div class="preference-note">شناخت علاقه فقط از تعامل داخل همین سایت انجام می‌شود و می‌توانی آن را خاموش کنی.</div>
+        </div>
+        <div class="account-actions">
+          <button class="btn btn-primary" id="openLogin">ورود / ثبت‌نام</button>
+          <button class="btn btn-ghost" id="togglePersonal">پیشنهاد شخصی: روشن</button>
+          <button class="btn btn-ghost" id="logoutBtn" hidden>خروج</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ لینک‌ها ============ -->
+  <section id="links">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><small>ابزارهایی که رایگان‌اند یا سهمیه/اعتبار رایگان دارند</small><h2>مدل‌ها و ابزارهای هوش مصنوعی</h2></div>
+        <div class="chips" id="toolChips"></div>
+      </div>
+      <div class="news-grid" id="toolTop"></div>
+      <p class="updated">رتبه‌ها پیشنهاد «هوش مصنوعی روز» هستند و با تغییر مدل‌ها و پلن‌های رایگان ممکن است عوض شوند.</p>
+      <div class="link-grid" id="linkGrid" style="margin-top:24px"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="loginModal" aria-hidden="true">
+  <div class="modal-card glass">
+    <button class="close-x" id="closeLogin">×</button>
+    <h3>ورود به هوش مصنوعی روز</h3>
+    <p>می‌توانی با ایمیل لینک ورود دریافت کنی یا، پس از تنظیم Supabase، با حساب گوگل وارد شوی.</p>
+    <input id="loginEmail" type="email" placeholder="ایمیل شما" autocomplete="email">
+    <label style="display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.88rem;margin:4px 0 14px"><input id="notifyEmail" type="checkbox" checked style="width:auto;margin:0"> دریافت ایمیل وقتی مطلب تازه‌ای مطابق علاقه‌ام پیدا شد</label>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="magicLogin">ارسال لینک ورود</button>
+      <button class="btn btn-ghost" id="googleLogin">ورود با Google</button>
+    </div>
+    <div id="loginStatus" class="notice" style="margin-top:14px">اگر سرویس حساب هنوز تنظیم نشده باشد، سایت بدون حساب هم کامل قابل استفاده است.</div>
+  </div>
+</div>
+
+<button class="support-fab" id="supportFab">💬 پشتیبانی و هوش مصنوعی</button>
+<div class="support-panel glass" id="supportPanel">
+  <div class="support-head"><b>دستیار هوش مصنوعی روز</b><button id="closeSupport">×</button></div>
+  <div class="chat-log" id="chatLog">
+    <div class="bubble ai">سلام 👋 خوش اومدی به هوش مصنوعی روز. حالت چطوره؟ امروز دوست داری درباره‌ی کدوم هوش مصنوعی حرف بزنیم، آموزش پیدا کنیم یا سؤال دیگه‌ای بپرسی؟</div>
+  </div>
+  <div class="chat-compose"><input id="chatInput" placeholder="سؤالت را بنویس…"><button id="chatSend">ارسال</button></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="line"></div>
+    © <span id="year"></span> — طراحی و مدیریت: <span id="authorName">آرمان</span>
+  </div>
+</footer>
+
+<!-- =====================================================================
+     ✏️  بخش ویرایش محتوا (اخبار، ویدیوهای ثابت، لینک‌ها)
+     آموزش‌های روزانه از فایل data.json خوانده می‌شوند و نیازی به ویرایش دستی ندارند
+     ===================================================================== -->
+<script>
+const SITE_NAME = "هوش مصنوعی روز";
+const AUTHOR_NAME = "آرمان";
+const DATA_URL  = "data.json";   // خروجی خودکار کارگر روزانه
+const SITE_URL_FOR_CHAT = "https://yavarhagh1387-rgb.github.io/ai-rooz";
+const daysAgo = n => { const d=new Date(); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); };
+let NEWS = [];
+const VIDEOS = [
+  { id:"ZjJ2HIl7-jU", title:"ساخت ویدیو و عکس با هوش مصنوعی رایگان | آموزش CGDream و Kling AI", by:"وب‌تینوس | آموزش طراحی سایت و سئو", views:6845 },
+  { id:"jq6XbKeEikM", title:"ساخت ویدیو فارسی رایگان با هوش مصنوعی Grok | راهنمای قدم‌به‌قدم", by:"Aydin Daryan", views:3413 },
+  { id:"CoW3xEZA85s", title:"آموزش کامل Leonardo AI | ساخت تصویر با هوش مصنوعی", by:"هوش آموزان | آموزش AI", views:279 },
+];
+const FALLBACK_LEARN = [
+  { id:'youtube:AQMsn8wG_1w', videoId:'AQMsn8wG_1w', platform:'youtube', title:'آموزش جامع هوش مصنوعی گوگل Google Gemini - قسمت اول', channel:'Hossein Mahmoodi - AI & Productivity', cat:'video', caption:'آموزش فارسی قدم‌به‌قدم Gemini؛ از پرامپت‌نویسی و کار با پاسخ‌ها تا تحلیل تصویر و تنظیمات مهم.', thumb:'https://img.youtube.com/vi/AQMsn8wG_1w/hqdefault.jpg', added:'2026-12-20', published:'2024-03-13', views:45020, posted:true },
+  { id:'youtube:ZjJ2HIl7-jU', videoId:'ZjJ2HIl7-jU', platform:'youtube', title:'ساخت ویدیو و عکس با هوش مصنوعی رایگان | آموزش CGDream و Kling AI', channel:'وب‌تینوس | آموزش طراحی سایت و سئو', cat:'video', caption:'آموزش فارسی و مرحله‌به‌مرحله برای ساخت تصویر و تبدیل آن به ویدیوی سینمایی با ابزارهای دارای استفاده رایگان.', thumb:'https://img.youtube.com/vi/ZjJ2HIl7-jU/hqdefault.jpg', added:'2026-12-20', published:'2025-03-08', views:6845, posted:true },
+  { id:'youtube:CoW3xEZA85s', videoId:'CoW3xEZA85s', platform:'youtube', title:'آموزش کامل Leonardo AI | ساخت تصویر با هوش مصنوعی', channel:'هوش آموزان | آموزش AI', cat:'image', caption:'آموزش فارسی Leonardo AI برای ساخت تصویر و آشنایی با بخش‌های اصلی ابزار.', thumb:'https://img.youtube.com/vi/CoW3xEZA85s/hqdefault.jpg', added:'2026-12-20', published:'2026-06-29', views:279, posted:true }
+];
+const FALLBACK_NEWS = [
+  {id:'seed-google-gemini-helium',title:'گوگل Gemini Helium را برای کارهای سریع و پرتعداد معرفی کرد',summary:'Google DeepMind در ۱۸ دسامبر ۲۰۲۶ Gemini Helium را معرفی کرد؛ مدلی با تمرکز بر سرعت، کارایی و گردش‌کارهای پرتعداد.',category:'مدل‌ها',source:'Google',url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',date:'2026-12-18',pinned:true},
+  {id:'seed-google-decision-2',title:'Gemini Decision 2 برای تصمیم‌گیری سریع روی متن، تصویر، صدا و ویدیو معرفی شد',summary:'گوگل در ۱۵ دسامبر ۲۰۲۶ Gemini Decision 2 را معرفی کرد؛ مدلی برای امتیازدهی و انتخاب سریع میان گزینه‌ها در ورودی‌های چندرسانه‌ای.',category:'مدل‌ها',source:'Google',url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/',date:'2026-12-15',pinned:false},
+  {id:'seed-openai-election-report',title:'OpenAI گزارش جهانی خود درباره استفاده و سوءاستفاده از هوش مصنوعی در انتخابات ۲۰۲۶ را منتشر کرد',summary:'OpenAI در ۱۷ دسامبر ۲۰۲۶ گزارشی از تجربه‌هایش در مقابله با سوءاستفاده و حمایت از مدافعان در چرخه‌های انتخاباتی منتشر کرد.',category:'صنعت',source:'OpenAI',url:'https://openai.com/index/global-post-election-report/',date:'2026-12-17',pinned:false}
+];
+
+const AI_TOOLS = [
+  {rank:1,category:'عمومی',name:'ChatGPT',aliases:'چت جی پی تی chat gpt openai',best:'انتخاب عمومی برای اکثر کاربران',why:'چت، فایل، وب، تصویر و کارهای روزمره در یک محیط',free:'پلن رایگان',url:'https://chatgpt.com'},
+  {rank:2,category:'عمومی',name:'Gemini',aliases:'جمنای جمنایی جمینای جیمینای گوگل gemini google',best:'مناسب کاربران اکوسیستم Google',why:'گفتگو، جست‌وجو، فایل و ابزارهای گوگل',free:'دسترسی رایگان با محدودیت',url:'https://gemini.google.com'},
+  {rank:3,category:'عمومی',name:'Claude',aliases:'کلود آنتروپیک claude anthropic',best:'مناسب نوشتن و تحلیل متن‌های بلند',why:'پاسخ‌های تمیز، تحلیل و کار با اسناد',free:'پلن رایگان',url:'https://claude.ai'},
+  {category:'مقایسه مدل‌ها',name:'Arena',aliases:'lmarena chat arena lmsys آرنا',best:'مقایسه چند مدل با یک پرامپت',why:'مدل‌ها را کنار هم مقایسه می‌کنی و رتبه‌بندی عمومی دارد',free:'شروع رایگان',url:'https://arena.ai'},
+  {category:'جست‌وجو و تحقیق',name:'Perplexity',aliases:'پرپلکسیتی perplexity search research',best:'پاسخ همراه با منبع',why:'برای تحقیق سریع و دیدن منابع مناسب است',free:'پلن رایگان',url:'https://www.perplexity.ai'},
+  {category:'عمومی',name:'Microsoft Copilot',aliases:'کوپایلت کوپایلوت copilot microsoft bing',best:'مناسب وب و کاربران مایکروسافت',why:'چت و ابزارهای عمومی',free:'دسترسی رایگان',url:'https://copilot.microsoft.com'},
+  {category:'عمومی',name:'DeepSeek',aliases:'دیپ سیک deep seek deepseek',best:'استدلال و چت عمومی',why:'دسترسی وبی ساده و مدل‌های قدرتمند',free:'دسترسی رایگان وب',url:'https://chat.deepseek.com'},
+  {category:'عمومی',name:'Kimi',aliases:'کیمی moonshot kimi',best:'اسناد بلند و جست‌وجو',why:'برای متن طولانی و کارهای پژوهشی کاربردی است',free:'دسترسی رایگان با محدودیت',url:'https://kimi.com'},
+  {category:'عمومی',name:'Le Chat',aliases:'مسترال mistral le chat',best:'چت سریع و مدل‌های Mistral',why:'رابط ساده و مناسب کارهای عمومی',free:'پلن رایگان',url:'https://chat.mistral.ai'},
+  {category:'عمومی',name:'Qwen Chat',aliases:'کوئن qwen alibaba',best:'مدل‌های چندزبانه و ابزارهای متنوع',why:'برای متن، تصویر و کدنویسی گزینه‌های متنوع دارد',free:'دسترسی رایگان با محدودیت',url:'https://chat.qwen.ai'},
+  {category:'عمومی',name:'Grok',aliases:'گراک grok xai x ai',best:'گفتگو و قابلیت‌های چندرسانه‌ای',why:'برای چت و برخی قابلیت‌های تصویر و ویدیو',free:'دسترسی رایگان محدود',url:'https://grok.com'},
+  {category:'عمومی',name:'Duck.ai',aliases:'داک duck ai duckduckgo',best:'چت ساده با تمرکز بیشتر بر حریم خصوصی',why:'دسترسی ساده به چند مدل',free:'رایگان با محدودیت',url:'https://duck.ai'},
+  {category:'عمومی',name:'Poe',aliases:'پو poe quora',best:'چند مدل در یک اپ',why:'برای امتحان چند بات و مدل مختلف مناسب است',free:'اعتبار یا پیام رایگان محدود',url:'https://poe.com'},
+  {category:'عمومی',name:'HuggingChat',aliases:'هاگینگ چت huggingchat hugging face',best:'مدل‌های متن‌باز',why:'برای امتحان مدل‌های آزاد و جامعه متن‌باز',free:'رایگان با محدودیت',url:'https://huggingface.co/chat'},
+  {rank:1,category:'تصویر',name:'Leonardo AI',aliases:'لئوناردو leonardo image عکس تصویر',best:'گزینه قوی با سهمیه روزانه برای تصویر',why:'توکن روزانه رایگان و ابزارهای متنوع تصویر',free:'۱۵۰ توکن سریع در روز',url:'https://leonardo.ai'},
+  {rank:2,category:'تصویر',name:'Microsoft Designer',aliases:'بینگ ایمیج کریتور bing image creator designer copilot image',best:'ساده برای ساخت تصویر از متن',why:'ورود آسان و مناسب کاربران عمومی',free:'دسترسی رایگان با محدودیت',url:'https://designer.microsoft.com/image-creator'},
+  {rank:3,category:'تصویر',name:'Ideogram',aliases:'ایدئوگرام ideogram image text',best:'مناسب متن داخل تصویر و پوستر',why:'برای تایپوگرافی و طراحی گرافیکی کاربردی است',free:'پلن رایگان محدود',url:'https://ideogram.ai'},
+  {category:'تصویر',name:'Adobe Firefly',aliases:'ادوبی فایرفلای firefly adobe',best:'ساخت و ویرایش تصویر',why:'مناسب تولید و ویرایش خلاقانه',free:'اعتبار رایگان محدود',url:'https://firefly.adobe.com'},
+  {category:'تصویر',name:'Playground',aliases:'پلی گراند playground image ai',best:'تولید و ویرایش تصویر',why:'رابط سریع برای آزمایش ایده‌های تصویری',free:'استفاده رایگان محدود',url:'https://playground.com'},
+  {category:'تصویر',name:'Tensor.Art',aliases:'تنسور آرت tensor art stable diffusion flux',best:'مدل‌های جامعه و Flux/Stable Diffusion',why:'مدل‌های فراوان و اعتبار رایگان',free:'اعتبار رایگان محدود',url:'https://tensor.art'},
+  {category:'تصویر',name:'Civitai',aliases:'سیویتای civitai stable diffusion flux',best:'مدل‌ها و ورک‌فلوهای جامعه',why:'منبع بزرگ مدل‌های تولید تصویر',free:'بخش زیادی رایگان یا اعتباری',url:'https://civitai.com'},
+  {category:'تصویر',name:'Mage.Space',aliases:'میج اسپیس mage space stable diffusion',best:'تولید تصویر با مدل‌های مختلف',why:'برای آزمایش سریع مدل‌های تصویری مناسب است',free:'دسترسی رایگان محدود',url:'https://www.mage.space'},
+  {category:'تصویر',name:'PicLumen',aliases:'پیک لومن piclumen image',best:'ساخت تصویر سریع',why:'برای تولید روزمره تصویر رابط ساده‌ای دارد',free:'اعتبار رایگان محدود',url:'https://www.piclumen.com'},
+  {category:'تصویر',name:'Recraft',aliases:'ریکرفت recraft vector design',best:'گرافیک و وکتور',why:'برای طراحی، آیکون و گرافیک برند کاربردی است',free:'پلن رایگان محدود',url:'https://www.recraft.ai'},
+  {rank:1,category:'ویدیو',name:'Kling AI',aliases:'کلینگ kling video ویدیو',best:'گزینه قوی برای تصویر به ویدیو',why:'کیفیت حرکت خوب و سهمیه یا اعتبار رایگان محدود',free:'اعتبار رایگان محدود',url:'https://klingai.com'},
+  {rank:2,category:'ویدیو',name:'Hailuo AI',aliases:'هایلو hailuo minimax video',best:'حرکت طبیعی و تصویر به ویدیو',why:'برای کلیپ کوتاه و حرکت سینمایی محبوب است',free:'اعتبار رایگان محدود',url:'https://hailuoai.video'},
+  {rank:3,category:'ویدیو',name:'Pika',aliases:'پیکا pika video',best:'ساخت کلیپ و افکت سریع',why:'رابط ساده و مناسب شبکه‌های اجتماعی',free:'اعتبار رایگان محدود',url:'https://pika.art'},
+  {category:'ویدیو',name:'Runway',aliases:'رانوی runway video gen',best:'ابزار حرفه‌ای ویدیو',why:'مدل‌ها و ابزارهای ویرایش حرفه‌ای',free:'۱۲۵ اعتبار یک‌باره',url:'https://runwayml.com'},
+  {category:'ویدیو',name:'Luma Dream Machine',aliases:'لوما luma dream machine video',best:'ویدیوهای سینمایی کوتاه',why:'متن یا تصویر به ویدیو با رابط ساده',free:'دسترسی رایگان محدود یا صف',url:'https://dream-machine.lumalabs.ai'},
+  {category:'ویدیو',name:'PixVerse',aliases:'پیکس ورس pixverse video',best:'کلیپ کوتاه و افکت',why:'برای تولید سریع ویدیو و افکت‌های آماده',free:'اعتبار رایگان محدود',url:'https://pixverse.ai'},
+  {category:'ویدیو',name:'Vidu',aliases:'ویدو vidu video ai',best:'تصویر به ویدیو',why:'برای انیمیت تصویر و کلیپ کوتاه مناسب است',free:'اعتبار رایگان محدود',url:'https://www.vidu.com'},
+  {category:'ویدیو',name:'CapCut AI',aliases:'کپ کات capcut ai video',best:'تدوین همراه AI',why:'برای تولیدکننده محتوا ابزارهای کاربردی زیادی دارد',free:'بخش زیادی رایگان',url:'https://www.capcut.com'},
+  {category:'ویدیو',name:'Canva AI',aliases:'کانوا canva magic media video',best:'طراحی و تولید محتوای سریع',why:'ترکیب قالب، طراحی و قابلیت‌های AI',free:'پلن رایگان با محدودیت AI',url:'https://www.canva.com'},
+  {rank:1,category:'کدنویسی',name:'GitHub Copilot Free',aliases:'گیت هاب کوپایلت github copilot coding code',best:'دستیار کدنویسی داخل ادیتور',why:'تکمیل کد و چت برنامه‌نویسی',free:'پلن رایگان محدود',url:'https://github.com/features/copilot'},
+  {rank:2,category:'کدنویسی',name:'Google AI Studio',aliases:'گوگل ای آی استودیو aistudio gemini api coding',best:'آزمایش Gemini و ساخت نمونه',why:'برای توسعه‌دهنده‌ها و تست prompt بسیار کاربردی است',free:'سهمیه رایگان',url:'https://aistudio.google.com'},
+  {rank:3,category:'کدنویسی',name:'Hugging Face',aliases:'هاگینگ فیس hugging face models spaces api',best:'مدل‌ها، Spaces و پروژه‌های متن‌باز',why:'اکوسیستم بزرگ مدل‌های باز و دموها',free:'بخش بزرگی رایگان',url:'https://huggingface.co'},
+  {category:'کدنویسی',name:'Replit',aliases:'ریپلیت replit coding agent',best:'کدنویسی در مرورگر',why:'ادیتور آنلاین و قابلیت‌های AI',free:'پلن رایگان محدود',url:'https://replit.com'},
+  {category:'کدنویسی',name:'Windsurf',aliases:'ویندسرف کدیوم windsurf codeium coding',best:'تکمیل کد و چت برنامه‌نویسی',why:'ابزارهای AI برای برنامه‌نویسی',free:'پلن رایگان محدود',url:'https://windsurf.com'},
+  {category:'کدنویسی',name:'Blackbox AI',aliases:'بلک باکس blackbox ai code coding',best:'سؤال کدنویسی و تولید کد',why:'برای جست‌وجو و کمک کدنویسی سریع',free:'دسترسی رایگان محدود',url:'https://www.blackbox.ai'},
+  {rank:1,category:'صدا و ترجمه',name:'Google Translate',aliases:'گوگل ترنسلیت ترجمه translate',best:'ترجمه سریع عمومی',why:'پوشش زبان زیاد و استفاده آسان',free:'رایگان',url:'https://translate.google.com'},
+  {rank:2,category:'صدا و ترجمه',name:'ElevenLabs',aliases:'الون لبز elevenlabs voice tts صدا',best:'تبدیل متن به گفتار طبیعی',why:'کیفیت صدای بالا و ابزارهای چندزبانه',free:'اعتبار رایگان محدود',url:'https://elevenlabs.io'},
+  {rank:3,category:'صدا و ترجمه',name:'Suno',aliases:'سونو suno music آهنگ',best:'ساخت موسیقی با متن',why:'برای تولید موسیقی و ایده صوتی سریع',free:'اعتبار رایگان محدود',url:'https://suno.com'},
+  {category:'صدا و ترجمه',name:'Udio',aliases:'یودیو udio music',best:'ساخت موسیقی',why:'مناسب آزمایش سبک‌های موسیقی',free:'اعتبار رایگان محدود',url:'https://www.udio.com'},
+  {category:'صدا و ترجمه',name:'Adobe Podcast',aliases:'ادوبی پادکست enhance speech audio',best:'تمیزکردن صدای گفتار',why:'برای نویزگیری و بهبود گفتار ساده است',free:'قابلیت رایگان محدود',url:'https://podcast.adobe.com'}
+];
+</script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- ============ منطق سایت ============ -->
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa = new Intl.DateTimeFormat('fa-IR',{dateStyle:'long'});
+const faShort = new Intl.DateTimeFormat('fa-IR',{day:'numeric',month:'long'});
+const CONFIG = window.AI_ROOZ_CONFIG || {};
+const TELEGRAM_URL = CONFIG.telegramUrl || 'https://t.me/PremierePro_Tricks';
+
+$('#siteName').textContent = SITE_NAME;
+$('#authorName').textContent = AUTHOR_NAME;
+document.querySelector('meta[name="author"]').setAttribute('content', AUTHOR_NAME);
+document.title = SITE_NAME;
+$('#today').textContent = 'امروز · ' + fa.format(new Date());
+$('#year').textContent = new Intl.DateTimeFormat('fa-IR',{year:'numeric'}).format(new Date());
+
+document.querySelectorAll('a[href="https://t.me/PremierePro_Tricks"]').forEach(a=>a.href=TELEGRAM_URL);
+
+/* ---------------- شخصی‌سازی محلی ---------------- */
+const PREF_KEY = 'airooz-pref-v2';
+let personalEnabled = localStorage.getItem('airooz-personal') !== '0';
+let pref = { scores:{video:0,image:0,news:0}, queries:[], updated:null };
+try { pref = {...pref, ...JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}; pref.scores = {...{video:0,image:0,news:0}, ...(pref.scores||{})}; } catch {}
+
+let syncTimer = null;
+function savePref(){
+  pref.updated = new Date().toISOString();
+  localStorage.setItem(PREF_KEY, JSON.stringify(pref));
+  renderPersonal();
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncProfile, 1000);
+}
+function bumpInterest(cat, amount=1, query=''){
+  if(!personalEnabled) return;
+  if(cat && pref.scores[cat] !== undefined) pref.scores[cat] = Math.min(100, (pref.scores[cat]||0)+amount);
+  if(query){
+    const q = String(query).trim().slice(0,80);
+    if(q){ pref.queries = [q, ...(pref.queries||[]).filter(x=>x!==q)].slice(0,12); }
+  }
+  savePref();
+}
+
+/* ---------------- اخبار ---------------- */
+let activeCat = 'همه';
+function renderChips(){
+  const cats = ['همه', ...new Set(NEWS.map(n=>n.category).filter(Boolean))];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip ${c===activeCat?'active':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{activeCat=b.dataset.c;renderChips();renderNews(); bumpInterest('news',1);});
+}
+function renderNews(){
+  const list = NEWS.filter(n => activeCat==='همه' || n.category===activeCat)
+    .sort((a,b)=>(Number(b.pinned)-Number(a.pinned)) || String(b.date||'').localeCompare(String(a.date||'')));
+  if(!list.length){ $('#newsGrid').innerHTML = `<div class="empty">هنوز خبر خودکاری ثبت نشده است.</div>`; return; }
+  $('#newsGrid').innerHTML = list.map((n,i)=>`
+    <a class="card glass tilt ${(i===0||n.pinned)?'featured':''} reveal" href="${esc(n.url)}" target="_blank" rel="noopener" data-news-cat="${esc(n.category||'اخبار')}">
+      <span class="tag">${esc(n.category||'اخبار')}${n.pinned?'<span class="pin-badge">📌 آخرین خبر</span>':''}</span>
+      <h3>${esc(n.title)}</h3>
+      <p>${esc(n.summary||'')}</p>
+      <div class="meta"><span>${esc(n.source||'منبع')} · ${n.date?faShort.format(new Date(n.date)):''}</span><span class="go">منبع خبر <span>←</span></span></div>
+    </a>`).join('');
+  $('#newsGrid').querySelectorAll('[data-news-cat]').forEach(a=>a.addEventListener('click',()=>bumpInterest('news',2)));
+  bindEffects();
+}
+
+/* ---------------- ویدیوهای منتخب فارسی ---------------- */
+function renderSelectedVideos(){
+  const fromDaily=LEARN.filter(v=>v.cat!=='news' && (v.platform||'youtube')==='youtube').slice().sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,6);
+  const list=fromDaily.length?fromDaily:VIDEOS;
+  $('#videoGrid').innerHTML=list.map(v=>{
+    const id=v.videoId||v.id, title=v.title, by=v.channel||v.by||'';
+    return `<div class="video glass tilt reveal"><div class="thumb" data-id="${esc(id)}" data-platform="youtube"><img loading="lazy" src="https://img.youtube.com/vi/${esc(id)}/hqdefault.jpg" alt="${esc(title)}"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><h3>${esc(title)}</h3><span>${esc(by)}${v.views?` · ${new Intl.NumberFormat('fa-IR').format(v.views)} بازدید`:''}</span></div>`;
+  }).join('');
+  bindEffects();
+}
+
+function playThumb(t){
+  if(!t || t.querySelector('iframe')) return;
+  const id = encodeURIComponent(t.dataset.id || '');
+  const platform = t.dataset.platform || 'youtube';
+  const src = platform === 'aparat'
+    ? `https://www.aparat.com/video/video/embed/videohash/${id}/vt/frame`
+    : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+  const card = t.closest('.learn-card');
+  if(card?.dataset?.cat) bumpInterest(card.dataset.cat,3);
+  t.innerHTML = `<iframe src="${src}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+}
+document.addEventListener('click', e => { const t=e.target.closest('.thumb'); if(t) playThumb(t); });
+
+/* ---------------- مدل‌ها و ابزارها ---------------- */
+let toolCat='همه';
+function toolSearchText(t){return `${t.name} ${t.aliases||''} ${t.category||''} ${t.best||''} ${t.why||''} ${t.free||''}`;}
+function renderToolChips(){
+  const cats=['همه',...new Set(AI_TOOLS.map(t=>t.category))];
+  $('#toolChips').innerHTML=cats.map(c=>`<button class="chip ${c===toolCat?'active':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('#toolChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{toolCat=b.dataset.c;renderToolChips();renderTools();});
+}
+function renderTools(){
+  const list=AI_TOOLS.filter(t=>toolCat==='همه'||t.category===toolCat);
+  const top=list.filter(t=>t.rank).sort((a,b)=>a.rank-b.rank).slice(0,3);
+  $('#toolTop').innerHTML=top.map(t=>`<a class="card glass tilt reveal" href="${esc(t.url)}" target="_blank" rel="noopener"><span class="tag">رتبه ${t.rank} · ${esc(t.category)}</span><h3>${esc(t.name)} — ${esc(t.best)}</h3><p>${esc(t.why)}<br><b>${esc(t.free)}</b></p><div class="meta"><span>پیشنهاد هوش مصنوعی روز</span><span class="go">ورود <span>←</span></span></div></a>`).join('');
+  $('#linkGrid').innerHTML=list.map(t=>`<a class="lnk glass tilt reveal" href="${esc(t.url)}" target="_blank" rel="noopener"><div class="ic">${esc(t.name[0])}</div><div><h4>${esc(t.name)}</h4><p>${esc(t.category)} · ${esc(t.free)}<br>${esc(t.best)}</p></div></a>`).join('');
+  bindEffects();
+}
+
+/* ---------------- آموزش‌های روزانه ---------------- */
+const LEARN_CATS = [['all','همه'],['video','ساخت ویدیو'],['image','ساخت عکس'],['news','اخبار ویدیویی']];
+const CAT_LABEL  = { video:'ساخت ویدیو', image:'ساخت عکس', news:'اخبار ویدیویی' };
+let LEARN = [], learnCat = 'all';
+
+function renderLearnChips(){
+  $('#learnChips').innerHTML = LEARN_CATS.map(([k,t]) => `<button class="chip ${k===learnCat?'active':''}" data-c="${k}">${t}</button>`).join('');
+}
+$('#learnChips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  learnCat=b.dataset.c; renderLearnChips(); renderLearn();
+  if(learnCat!=='all') bumpInterest(learnCat,1);
+});
+
+function videoCard(v){
+  const platform = v.platform || 'youtube';
+  const mediaId = v.videoId || v.id;
+  const thumb = v.thumb || (platform==='youtube' ? `https://img.youtube.com/vi/${encodeURIComponent(mediaId)}/hqdefault.jpg` : '');
+  const platformLabel = platform==='aparat' ? 'آپارات' : 'YouTube';
+  return `<div class="video learn-card glass tilt reveal" id="v-${esc(v.id)}" data-cat="${esc(v.cat||'video')}">
+    <div class="thumb" data-id="${esc(mediaId)}" data-platform="${esc(platform)}"><span class="vtag">${esc(CAT_LABEL[v.cat]||'آموزش')}</span>${thumb?`<img loading="lazy" src="${esc(thumb)}" alt="${esc(v.title)}">`:''}<div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+    <h3>${esc(v.title)}</h3>${v.caption?`<p class="vcap">${esc(v.caption)}</p>`:''}<span>${esc(v.channel||'')} · ${platformLabel} · ${v.added?faShort.format(new Date(v.added)):''}</span>
+  </div>`;
+}
+function renderLearn(){
+  const list=LEARN.filter(v=>learnCat==='all'||v.cat===learnCat);
+  $('#learnGrid').innerHTML = list.length ? list.map(videoCard).join('') : `<div class="empty">هنوز آموزشی در این بخش ثبت نشده است. به‌زودی اینجا پر می‌شود ✨</div>`;
+  bindEffects();
+}
+
+function focusFromHash(){
+  const m=location.hash.match(/^#v-([\w-]{3,80})$/); if(!m) return;
+  const el=document.getElementById('v-'+m[1]); if(!el) return;
+  el.classList.add('in','hl'); setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),250);
+}
+
+/* ---------------- جست‌وجو و شناخت علاقه ---------------- */
+function normalizeFa(s){
+  return String(s||'').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[أإٱآ]/g,'ا').replace(/ۀ/g,'ه').replace(/ة/g,'ه').replace(/[ً-ٰٟ]/g,'').replace(/[^\p{L}\p{N}\s._+-]/gu,' ').replace(/\s+/g,' ').trim();
+}
+const SEARCH_ALIASES={
+  gemini:['جمنای','جمنایی','جمینای','جیمینای','گوگل جمنای','gemini'],chatgpt:['چت جی پی تی','چتجیپی تی','جی پی تی','chatgpt','gpt'],
+  kling:['کلینگ','kling'],hailuo:['هایلو','hailuo'],runway:['رانوی','runway'],leonardo:['لئوناردو','leonardo'],ideogram:['ایدئوگرام','ideogram'],
+  perplexity:['پرپلکسیتی','perplexity'],claude:['کلود','claude'],grok:['گراک','grok'],deepseek:['دیپ سیک','deepseek'],arena:['آرنا','lmarena','arena']
+};
+const GENERIC_WORDS=new Set(['آموزش','اموزش','فارسی','هوش','مصنوعی','رایگان','مجانی','جدید','بهترین','چیست','چیه','برای','با','در','از']);
+function expandQuery(q){
+  const n=normalizeFa(q),terms=new Set(n.split(' ').filter(Boolean));
+  for(const [key,vals] of Object.entries(SEARCH_ALIASES)){const all=[key,...vals].map(normalizeFa);if(all.some(a=>n.includes(a)))all.forEach(a=>a.split(' ').forEach(x=>terms.add(x)));}
+  return [...terms].filter(x=>x.length>1&&!GENERIC_WORDS.has(x));
+}
+function searchScore(hay,q){
+  const h=normalizeFa(hay),terms=expandQuery(q);if(!terms.length)return 0;let score=0;
+  for(const t of terms){if(h.includes(t))score+=4;else if(h.split(' ').some(w=>w.startsWith(t)||t.startsWith(w)))score+=1;}
+  return score;
+}
+function inferCatFromQuery(q){
+  const s=normalizeFa(q);
+  if(/ویدیو|کلیپ|kling|کلینگ|hailuo|هایلو|runway|رانوی|pika|veo|sora|wan|capcut/.test(s)) return 'video';
+  if(/عکس|تصویر|flux|stable|leonardo|لئوناردو|ideogram|ایدئوگرام|designer|پرامپت/.test(s)) return 'image';
+  if(/خبر|اخبار|آپدیت|مدل جدید/.test(s)) return 'news';
+  return '';
+}
+function runSearch(){
+  const q=$('#smartSearch').value.trim();if(!q){$('#searchGrid').innerHTML='';return;}
+  const cat=inferCatFromQuery(q);bumpInterest(cat,2,q);
+  const videos=LEARN.map(v=>({v,score:searchScore(`${v.title} ${v.caption||''} ${v.channel||''} ${CAT_LABEL[v.cat]||''}`,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||(b.v.views||0)-(a.v.views||0)).slice(0,8).map(x=>x.v);
+  const news=NEWS.map(n=>({n,score:searchScore(`${n.title} ${n.summary||''} ${n.category||''} ${n.source||''}`,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.n);
+  const toolMatches=AI_TOOLS.map(t=>({t,score:searchScore(toolSearchText(t),q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6).map(x=>x.t);
+  const parts=[];parts.push(...videos.map(videoCard));
+  parts.push(...news.map(n=>`<a class="card glass tilt reveal" href="${esc(n.url)}" target="_blank" rel="noopener"><span class="tag">خبر</span><h3>${esc(n.title)}</h3><p>${esc(n.summary||'')}</p></a>`));
+  parts.push(...toolMatches.map(t=>`<a class="lnk glass tilt reveal" href="${esc(t.url)}" target="_blank" rel="noopener"><div class="ic">${esc(t.name[0])}</div><div><h4>${esc(t.name)}</h4><p>${esc(t.category)} · ${esc(t.free)}<br>${esc(t.best)}</p></div></a>`));
+  $('#searchGrid').innerHTML=parts.length?parts.join(''):`<div class="empty">فعلاً نتیجه مرتبطی داخل داده‌های سایت نداریم. نام ابزار را هم امتحان کن؛ مثلاً «جمنای»، «Gemini»، «کلینگ» یا «Leonardo».</div>`;bindEffects();
+}
+$('#smartSearchBtn').onclick=runSearch;$('#smartSearch').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
+
+/* ---------------- پیشنهاد شخصی ---------------- */
+function renderPersonal(){
+  const target=$('#personalGrid'); if(!target) return;
+  if(!personalEnabled){ target.innerHTML=`<div class="empty">پیشنهاد شخصی خاموش است.</div>`; return; }
+  const score=v=>(pref.scores?.[v.cat]||0)*10 + (v.added?Date.parse(v.added)||0:0)/1e12 + Math.log10((v.views||0)+1);
+  const list=LEARN.slice().sort((a,b)=>score(b)-score(a)).slice(0,6);
+  target.innerHTML=list.length?list.map(videoCard).join(''):`<div class="empty">بعد از چند جست‌وجو یا تماشای ویدیو، پیشنهادهای شخصی اینجا ظاهر می‌شوند.</div>`;
+  bindEffects();
+}
+function updatePersonalToggle(){ $('#togglePersonal').textContent='پیشنهاد شخصی: '+(personalEnabled?'روشن':'خاموش'); }
+$('#togglePersonal').onclick=()=>{personalEnabled=!personalEnabled;localStorage.setItem('airooz-personal',personalEnabled?'1':'0');updatePersonalToggle();renderPersonal();};
+updatePersonalToggle();
+
+/* ---------------- حساب کاربری با Supabase (اختیاری) ---------------- */
+let sb=null, currentUser=null;
+if(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && window.supabase){
+  try{ sb=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey); }catch(e){ console.warn('Supabase init failed',e); }
+}
+async function refreshUser(){
+  if(!sb){ setAccountUI(null); return; }
+  const {data}=await sb.auth.getUser(); currentUser=data?.user||null; setAccountUI(currentUser);
+  if(currentUser) await loadRemoteProfile();
+}
+function setAccountUI(user){
+  $('#logoutBtn').hidden=!user;
+  $('#openLogin').hidden=!!user;
+  $('#accountTitle').textContent=user?'حساب شما فعال است':'حساب هوش مصنوعی روز';
+  $('#accountText').textContent=user?`وارد شده با ${user.email||'حساب کاربری'}. علاقه‌ها روی حساب شما ذخیره می‌شوند.`:'با ورود، می‌توانی علاقه‌هایت را بین دستگاه‌ها نگه داری و ایمیل‌های مرتبط با علاقه‌ات را دریافت کنی.';
+}
+async function loadRemoteProfile(){
+  if(!sb||!currentUser) return;
+  const {data}=await sb.from('user_preferences').select('*').eq('user_id',currentUser.id).maybeSingle();
+  if(data?.interests){ pref.scores={...pref.scores,...data.interests}; pref.queries=data.queries||pref.queries; savePref(); }
+}
+async function syncProfile(){
+  if(!sb||!currentUser||!personalEnabled) return;
+  try{
+    await sb.from('user_preferences').upsert({user_id:currentUser.id,email:currentUser.email,interests:pref.scores,queries:pref.queries||[],notify_email:$('#notifyEmail')?.checked!==false,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  }catch(e){ console.warn('Profile sync failed',e); }
+}
+$('#openLogin').onclick=()=>{$('#loginModal').classList.add('open');$('#loginModal').setAttribute('aria-hidden','false');};
+$('#closeLogin').onclick=()=>{$('#loginModal').classList.remove('open');$('#loginModal').setAttribute('aria-hidden','true');};
+$('#loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')$('#closeLogin').click();});
+$('#magicLogin').onclick=async()=>{
+  const email=$('#loginEmail').value.trim();
+  if(!email){$('#loginStatus').textContent='ایمیل را وارد کن.';return;}
+  if(!sb){$('#loginStatus').textContent='سرویس ورود هنوز در config.js تنظیم نشده است. سایت بدون ورود هم کار می‌کند.';return;}
+  $('#loginStatus').textContent='در حال ارسال لینک ورود…';
+  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+  $('#loginStatus').textContent=error?`خطا: ${error.message}`:'لینک ورود به ایمیلت ارسال شد. Inbox و Spam را بررسی کن.';
+};
+$('#googleLogin').onclick=async()=>{
+  if(!sb){$('#loginStatus').textContent='برای ورود Google ابتدا Supabase را در config.js فعال کن.';return;}
+  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  if(error) $('#loginStatus').textContent='خطا: '+error.message;
+};
+$('#logoutBtn').onclick=async()=>{if(sb)await sb.auth.signOut();currentUser=null;setAccountUI(null);};
+if(sb){ sb.auth.onAuthStateChange((_e,session)=>{currentUser=session?.user||null;setAccountUI(currentUser); if(currentUser)syncProfile();}); }
+refreshUser();
+
+/* ---------------- دستیار هوشمند / پشتیبانی ---------------- */
+$('#supportFab').onclick=()=>$('#supportPanel').classList.toggle('open');
+$('#closeSupport').onclick=()=>$('#supportPanel').classList.remove('open');
+function addBubble(text,who='ai'){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight;}
+let chatHistory=[];
+function detectAssistantIntent(message){
+  const m=normalizeFa(message);
+  if(/^(سلام|درود|hello|hi|سلام خوبی|سلام چطوری)/.test(m)) return 'greeting';
+  if(/خوبی|چطوری|چه خبر|چیکار میکنی/.test(m)) return 'smalltalk';
+  if(/آموزش|یاد بده|یادگیری|ویدیو.*(بده|نشون|نشان|پیدا)|چطور.*کار/.test(m)) return 'tutorial';
+  if(/ترجمه|ترجمه کن/.test(m)) return 'translate';
+  if(/خبر|اخبار/.test(m)) return 'news';
+  if(/تلگرام|کانال|premiere/.test(m)) return 'telegram';
+  return 'question';
+}
+function detectAssistantTool(message){
+  const m=normalizeFa(message);
+  const aliases={
+    Gemini:['gemini','جمنای','جمنایی','جمینای','جیمینای','جمرایی','جمرای','جمنی','گوگل جمنای','گوگل جمینای'],
+    ChatGPT:['chatgpt','chat gpt','چت جی پی تی','چتجیپی تی','جی پی تی'],
+    Claude:['claude','کلود','کلاد'],
+    Kling:['kling','کلینگ'],
+    Leonardo:['leonardo','لئوناردو'],
+    Runway:['runway','رانوی'],
+    Ideogram:['ideogram','ایدئوگرام'],
+    Copilot:['copilot','کوپایلت','کوپایلوت'],
+    DeepSeek:['deepseek','deep seek','دیپ سیک']
+  };
+  for(const [name,words] of Object.entries(aliases)) if(words.some(w=>m.includes(normalizeFa(w)))) return name;
+  // اگر پیام ادامه‌ی گفتگوست: آخرین ابزار صریحی که کاربر نام برده بود حفظ شود.
+  for(const h of [...chatHistory].reverse()){
+    const hm=normalizeFa(h.text||'');
+    for(const [name,words] of Object.entries(aliases)) if(words.some(w=>hm.includes(normalizeFa(w)))) return name;
+  }
+  return null;
+}
+function findTutorialsForTool(tool){
+  if(!tool) return [];
+  const keys={Gemini:['gemini','جمنای','جمینای','جیمینای','جمرایی'],ChatGPT:['chatgpt','چت جی پی تی'],Claude:['claude','کلود','کلاد'],Kling:['kling','کلینگ'],Leonardo:['leonardo','لئوناردو'],Runway:['runway','رانوی'],Ideogram:['ideogram','ایدئوگرام'],Copilot:['copilot','کوپایلت','کوپایلوت'],DeepSeek:['deepseek','دیپ سیک']}[tool]||[tool];
+  return LEARN.filter(v=>keys.some(k=>normalizeFa(`${v.title} ${v.caption||''} ${v.channel||''}`).includes(normalizeFa(k))))
+    .sort((a,b)=>(b.views||0)-(a.views||0));
+}
+function assistantLocalReply(message){
+  const m=normalizeFa(message);
+  const intent=detectAssistantIntent(message);
+  const tool=detectAssistantTool(message);
+  if(intent==='greeting') return 'سلام 👋 خوش اومدی! من دستیار «هوش مصنوعی روز» هستم. امروز دوست داری درباره چه چیزی کار کنیم؟ آموزش یک ابزار، ساخت عکس یا ویدیو، کدنویسی، ترجمه یا خبرهای هوش مصنوعی؟';
+  if(intent==='smalltalk') return 'مرسی 😄 من خوبم و آماده‌ام کمکت کنم. بگو امروز دنبال یادگیری کدوم هوش مصنوعی هستی یا چه کاری می‌خوای با AI انجام بدی؟';
+  if(intent==='tutorial'){
+    if(!tool) return 'حتماً 👌 فقط اسم ابزار یا موضوع را بگو؛ مثلاً «Gemini»، «Kling» یا «ChatGPT». من آموزش‌های فارسی موجود در خود سایت را پیدا می‌کنم.';
+    const found=findTutorialsForTool(tool);
+    if(found.length){
+      const top=found.slice(0,3);
+      return `حتماً 👌 ${top.length} آموزش فارسی مرتبط با ${tool} پیدا کردم:\n\n`+top.map((v,i)=>`${i+1}) ${v.title}\n${SITE_URL_FOR_CHAT}/#v-${v.id}`).join('\n\n')+'\n\nبا باز کردن لینک، ویدیو داخل خود سایت نمایش داده می‌شود.';
+    }
+    return `در حال حاضر آموزش فارسی «${tool}» داخل آرشیو سایت ثبت نشده. در جست‌وجوی سایت نام ${tool} را بزن؛ کارگر روزانه آموزش‌های جدید را به آرشیو اضافه می‌کند.`;
+  }
+  if(intent==='translate') return 'بله. اگر متن را همین‌جا بفرستی، وقتی دستیار آنلاین Gemini فعال باشد خودم ترجمه‌اش می‌کنم. برای پیدا کردن ابزار ترجمه داخل سایت هم «Google Translate» یا «ترجمه» را جست‌وجو کن.';
+  if(intent==='telegram') return `کانال رسمی آرمان: ${TELEGRAM_URL}`;
+  if(intent==='news') return 'بخش «اخبار روز» تازه‌ترین خبرهای ثبت‌شده را نشان می‌دهد و جدیدترین مورد بالاتر پین می‌شود. موضوع خبر را هم بگویی، دقیق‌تر راهنمایی می‌کنم.';
+  if(tool){
+    const t=AI_TOOLS.find(x=>x.name===tool || normalizeFa(x.name).includes(normalizeFa(tool)));
+    if(t) return `${t.name}: ${t.why}. وضعیت دسترسی: ${t.free}. اگر آموزش می‌خواهی فقط بنویس «آموزش ${t.name} را نشان بده».`;
+  }
+  if(/هوش مصنوعی|ai|مدل|کدنویسی|تصویر|عکس|ویدیو|صدا/.test(m)) return 'سؤالت را گرفتم. اول هدفت را مشخص می‌کنم و بعد فقط ابزار یا آموزش مرتبط با همان هدف را پیشنهاد می‌دهم. بگو دقیقاً چه خروجی می‌خواهی.';
+  return 'می‌خوام دقیق منظورت رو بگیرم 🙂 می‌تونی یک‌کم بیشتر بگی هدفت چیه؟ مثلاً دنبال آموزش هستی، می‌خوای یک ابزار مناسب پیدا کنی، یا درباره یک موضوع سؤال داری؟';
+}
+async function askAssistant(){
+  const input=$('#chatInput'); const message=input.value.trim(); if(!message)return; input.value=''; addBubble(message,'user');
+  chatHistory.push({role:'user',text:message});
+  if(!CONFIG.aiApiUrl){const local=assistantLocalReply(message);addBubble(local);chatHistory.push({role:'assistant',text:local});return;}
+  addBubble('در حال بررسی…'); const pending=$('#chatLog').lastElementChild;
+  try{
+    const r=await fetch(CONFIG.aiApiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:chatHistory.slice(-12),site:'هوش مصنوعی روز',siteUrl:SITE_URL_FOR_CHAT, tutorials:LEARN.slice(0,120).map(v=>({id:v.id,title:v.title,channel:v.channel,cat:v.cat,caption:v.caption||'',platform:v.platform||'youtube',views:v.views||0,url:`${SITE_URL_FOR_CHAT}/#v-${v.id}`})), tools:AI_TOOLS.map(t=>({name:t.name,category:t.category,best:t.best,why:t.why,free:t.free}))})});
+    if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(); const ans=j.answer||'پاسخی دریافت نشد.'; pending.textContent=ans;chatHistory.push({role:'assistant',text:ans});
+  }catch(e){const local=assistantLocalReply(message);pending.textContent=local;chatHistory.push({role:'assistant',text:local});}
+}
+$('#chatSend').onclick=askAssistant; $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')askAssistant();});
+
+/* ---------------- بارگذاری data.json ---------------- */
+async function loadData(){
+  renderLearnChips();
+  LEARN=FALLBACK_LEARN.slice();
+  NEWS=FALLBACK_NEWS.slice();
+  let loaded=false;
+  try{
+    const r=await fetch(DATA_URL,{cache:'no-store'}); if(!r.ok) throw new Error(r.status);
+    const data=await r.json();
+    if(Array.isArray(data.items) && data.items.length){ LEARN=data.items.slice(); loaded=true; }
+    if(Array.isArray(data.news) && data.news.length){ NEWS=data.news.slice(); loaded=true; }
+    LEARN.sort((a,b)=>String(b.added||'').localeCompare(String(a.added||'')));
+    if(data.updated) $('#learnUpdated').textContent='آخرین به‌روزرسانی: '+fa.format(new Date(data.updated));
+  }catch(err){
+    console.warn('data.json load failed; using built-in fallback data',err);
+    $('#learnUpdated').textContent='نمایش داده‌های اولیه سایت؛ در نسخه آنلاین روزانه تازه می‌شود.';
+  }
+  if(!loaded && location.protocol==='file:') $('#learnUpdated').textContent='پیش‌نمایش محلی — در نسخه آنلاین، آموزش‌ها و اخبار روزانه خودکار تازه می‌شوند.';
+  renderLearn();renderSelectedVideos();renderChips();renderNews();renderPersonal();focusFromHash();
+}
+
+/* ---------------- افکت‌ها ---------------- */
+function bindEffects(){
+  document.querySelectorAll('.glass').forEach(el=>{
+    if(el._b)return;el._b=true;
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');if(el.classList.contains('tilt')){el.style.setProperty('--ry',((x-.5)*-8)+'deg');el.style.setProperty('--rx',((y-.5)*8)+'deg');}});
+    el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
+  });
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+
+renderToolChips();renderTools();
+bindEffects();loadData();
+</script>
+
+<!-- ============ صحنه سه‌بعدی (Three.js) ============ -->
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+const canvas = document.getElementById('bg');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setClearColor(0x000000,0);
+const scene  = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45,1,.1,100);
+camera.position.z = 7;
+const uniforms = { uTime:{value:0} };
+const blobMat = new THREE.ShaderMaterial({
+  uniforms, transparent:true,
+  vertexShader:`
+    uniform float uTime;
+    varying vec3 vN; varying vec3 vV;
+    void main(){
+      vec3 p = position;
+      float d = sin(p.x*1.8+uTime*.9)*.18 + sin(p.y*2.2+uTime*1.1)*.16 + sin(p.z*2.6+uTime*.7)*.14;
+      p += normal*d;
+      vec4 mv = modelViewMatrix*vec4(p,1.);
+      vN = normalize(normalMatrix*normal);
+      vV = normalize(-mv.xyz);
+      gl_Position = projectionMatrix*mv;
+    }`,
+  fragmentShader:`
+    varying vec3 vN; varying vec3 vV;
+    void main(){
+      float f = pow(1.-max(dot(normalize(vN),normalize(vV)),0.),2.4);
+      vec3 core = vec3(.01,.07,.07);
+      vec3 rim  = vec3(.18,.89,.81);
+      vec3 col  = mix(core,rim,f);
+      col += vec3(.7,1.,.98)*pow(f,6.)*.6;
+      gl_FragColor = vec4(col, .35+f*.65);
+    }`
+});
+const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,48),blobMat);
+scene.add(blob);
+const ringMat = new THREE.MeshBasicMaterial({color:0x2de2cf,wireframe:true,transparent:true,opacity:.12});
+const ring = new THREE.Mesh(new THREE.TorusGeometry(2.6,.015,8,160),ringMat);
+ring.rotation.x = 1.2; scene.add(ring);
+const ring2 = ring.clone(); ring2.scale.setScalar(1.25); ring2.rotation.set(.4,.8,0); scene.add(ring2);
+const N = 350, pos = new Float32Array(N*3);
+for(let i=0;i<N;i++){
+  pos[i*3]=(Math.random()-.5)*18; pos[i*3+1]=(Math.random()-.5)*12; pos[i*3+2]=(Math.random()-.5)*10-2;
+}
+const pg = new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const points = new THREE.Points(pg,new THREE.PointsMaterial({color:0x2de2cf,size:.025,transparent:true,opacity:.6}));
+scene.add(points);
+let mx=0,my=0,scrollY=0;
+addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+addEventListener('scroll',()=>scrollY=window.scrollY/innerHeight);
+function resize(){
+  const w=innerWidth,h=innerHeight;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+addEventListener('resize',resize); resize();
+const clock = new THREE.Clock();
+function frame(){
+  const t = clock.getElapsedTime();
+  uniforms.uTime.value = reduce ? 0 : t;
+  const wide = innerWidth>820;
+  const tx = wide ? -3.0 : 0, ty = wide ? 0 : 1.6;
+  const s  = Math.max(.35, 1 - scrollY*.35);
+  blob.position.x += ((tx + mx*.6) - blob.position.x)*.05;
+  blob.position.y += ((ty - my*.4 - scrollY*.8) - blob.position.y)*.05;
+  blob.scale.setScalar(s*(wide?1:.7));
+  blob.rotation.y = t*.12; blob.rotation.x = t*.06;
+  ring.position.copy(blob.position);  ring.scale.setScalar(s*(wide?1:.7));
+  ring2.position.copy(blob.position); ring2.scale.setScalar(s*1.25*(wide?1:.7));
+  ring.rotation.z = t*.15; ring2.rotation.z = -t*.1;
+  points.rotation.y = t*.02 + mx*.1;
+  points.position.y = scrollY*.6;
+  renderer.render(scene,camera);
+  if(!reduce) requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

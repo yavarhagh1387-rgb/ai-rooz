@@ -1,0 +1,79 @@
+{
+  "updated": "2026-12-20",
+  "items": [
+    {
+      "id": "youtube:AQMsn8wG_1w",
+      "videoId": "AQMsn8wG_1w",
+      "platform": "youtube",
+      "title": "آموزش جامع هوش مصنوعی گوگل Google Gemini - قسمت اول",
+      "channel": "Hossein Mahmoodi - AI & Productivity",
+      "cat": "video",
+      "caption": "آموزش فارسی قدم‌به‌قدم Gemini؛ از پرامپت‌نویسی و کار با پاسخ‌ها تا تحلیل تصویر و تنظیمات مهم.",
+      "thumb": "https://img.youtube.com/vi/AQMsn8wG_1w/hqdefault.jpg",
+      "added": "2026-12-20",
+      "published": "2024-03-13",
+      "views": 45020,
+      "posted": true
+    },
+    {
+      "id": "youtube:ZjJ2HIl7-jU",
+      "videoId": "ZjJ2HIl7-jU",
+      "platform": "youtube",
+      "title": "ساخت ویدیو و عکس با هوش مصنوعی رایگان | آموزش CGDream و Kling AI",
+      "channel": "وب‌تینوس | آموزش طراحی سایت و سئو",
+      "cat": "video",
+      "caption": "آموزش فارسی و مرحله‌به‌مرحله برای ساخت تصویر و تبدیل آن به ویدیوی سینمایی با ابزارهای دارای استفاده رایگان.",
+      "thumb": "https://img.youtube.com/vi/ZjJ2HIl7-jU/hqdefault.jpg",
+      "added": "2026-12-20",
+      "published": "2025-03-08",
+      "views": 6845,
+      "posted": true
+    },
+    {
+      "id": "youtube:CoW3xEZA85s",
+      "videoId": "CoW3xEZA85s",
+      "platform": "youtube",
+      "title": "آموزش کامل Leonardo AI | ساخت تصویر با هوش مصنوعی",
+      "channel": "هوش آموزان | آموزش AI",
+      "cat": "image",
+      "caption": "آموزش فارسی Leonardo AI برای ساخت تصویر و آشنایی با بخش‌های اصلی ابزار.",
+      "thumb": "https://img.youtube.com/vi/CoW3xEZA85s/hqdefault.jpg",
+      "added": "2026-12-20",
+      "published": "2026-06-29",
+      "views": 279,
+      "posted": true
+    }
+  ],
+  "news": [
+    {
+      "id": "seed-google-gemini-helium",
+      "title": "گوگل Gemini Helium را برای کارهای سریع و پرتعداد معرفی کرد",
+      "summary": "Google DeepMind در ۱۸ دسامبر ۲۰۲۶ Gemini Helium را معرفی کرد؛ مدلی با تمرکز بر سرعت، کارایی و گردش‌کارهای پرتعداد.",
+      "category": "مدل‌ها",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "date": "2026-12-18",
+      "pinned": true
+    },
+    {
+      "id": "seed-openai-election-report",
+      "title": "OpenAI گزارش جهانی خود درباره استفاده و سوءاستفاده از هوش مصنوعی در انتخابات ۲۰۲۶ را منتشر کرد",
+      "summary": "OpenAI در ۱۷ دسامبر ۲۰۲۶ گزارشی از تجربه‌هایش در مقابله با سوءاستفاده و حمایت از مدافعان در چرخه‌های انتخاباتی منتشر کرد.",
+      "category": "صنعت",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/global-post-election-report/",
+      "date": "2026-12-17",
+      "pinned": false
+    },
+    {
+      "id": "seed-google-decision-2",
+      "title": "Gemini Decision 2 برای تصمیم‌گیری سریع روی متن، تصویر، صدا و ویدیو معرفی شد",
+      "summary": "گوگل در ۱۵ دسامبر ۲۰۲۶ Gemini Decision 2 را معرفی کرد؛ مدلی برای امتیازدهی و انتخاب سریع میان گزینه‌ها در ورودی‌های چندرسانه‌ای.",
+      "category": "مدل‌ها",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "date": "2026-12-15",
+      "pinned": false
+    }
+  ]
+}
