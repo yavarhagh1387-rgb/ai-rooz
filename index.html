@@ -161,7 +161,7 @@
   .chip:hover{color:var(--text)}
   .chip.active{background:var(--teal);color:#00231f;border-color:var(--teal);font-weight:700}
   /* ---------- اخبار ---------- */
-  .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+  .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
   .card{padding:28px;display:flex;flex-direction:column;gap:14px;min-height:230px}
   .tag{
     align-self:flex-start;font-size:.78rem;color:var(--teal);
@@ -183,7 +183,10 @@
   .featured p{font-size:1.02rem;max-width:700px}
   .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
   /* ---------- ویدیو ---------- */
-  .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .video-grid>*{min-width:0}
+  @media(max-width:900px){.news-grid,.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.news-grid,.video-grid{grid-template-columns:minmax(0,1fr)}}
   .video{padding:14px}
   .thumb{
     position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;cursor:pointer;background:#0a1413;
@@ -597,7 +600,7 @@ function renderNews(){
 /* ---------------- ویدیوهای منتخب فارسی ---------------- */
 let showAllVideos=false;
 function renderSelectedVideos(){
-  const fromDaily=LEARN.filter(v=>v.cat!=='news' && (v.platform||'youtube')==='youtube').slice().sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,20);
+  const fromDaily=LEARN.filter(v=>v.cat!=='news' && (v.platform||'youtube')==='youtube').slice().sort((a,b)=>(b.views||0)-(a.views||0));
   const full=fromDaily.length?fromDaily:VIDEOS;
   const list=showAllVideos?full:full.slice(0,3);
   $('#videoGrid').innerHTML=list.map(v=>{
@@ -651,7 +654,7 @@ function renderLearnChips(){
 }
 $('#learnChips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if(!b) return;
-  learnCat=b.dataset.c; renderLearnChips(); renderLearn();
+  learnCat=b.dataset.c; showAllLearn=false; renderLearnChips(); renderLearn();
   if(learnCat!=='all') bumpInterest(learnCat,1);
 });
 
@@ -674,17 +677,21 @@ function videoCard(v){
     <h3>${esc(v.title)}${pricingBadgeHtml(v)}${v.hasPersianCaptions?'<span class="lang-badge">زیرنویس فارسی</span>':''}${v.lang==='en'?'<span class="lang-badge">English</span>':''}</h3>${v.caption?`<p class="vcap">${esc(v.caption)}</p>`:''}<span>${esc(v.channel||'')} · ${platformLabel} · ${v.added?faShort.format(new Date(v.added)):''}</span>
   </div>`;
 }
-let showAllLearn=false, learnPageLimit=6;
+let showAllLearn=false;
 const ARCHIVE_CAT_ORDER=['video','image','general','news'];
 function openCategoryArchive(cat){
-  learnCat=cat; showAllLearn=true; learnPageLimit=6;
-  renderLearnChips(); renderLearn();
+  learnCat=cat;
+  showAllLearn=true;
+  renderLearnChips();
+  renderLearn();
   $('#learn')?.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function renderLearn(){
   const grid=$('#learnGrid');
   const btn=$('#learnShowAll');
   const faNum=n=>new Intl.NumberFormat('fa-IR').format(n);
+
+  // نمای «همه»: سه آموزش تازه از هر دسته، همراه با دکمه آرشیو همان دسته
   if(learnCat==='all' && !showAllLearn){
     const sections=ARCHIVE_CAT_ORDER.map(cat=>{
       const full=LEARN.filter(v=>v.cat===cat);
@@ -692,33 +699,34 @@ function renderLearn(){
       const top3=full.slice(0,3);
       return `<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px"><h3 style="margin:0;font-size:1.1rem">${esc(CAT_LABEL[cat]||cat)}</h3><button type="button" class="btn btn-ghost" data-open-cat="${cat}" style="padding:8px 16px;font-size:.82rem;margin-inline-start:0">مشاهده همه (${faNum(full.length)})</button></div>${top3.map(videoCard).join('')}`;
     }).filter(Boolean);
-    grid.innerHTML=sections.length?sections.join(''):`<div class="empty">هنوز آموزشی ثبت نشده است. به‌زودی اینجا پر می‌شود ✨</div>`;
-    grid.querySelectorAll('[data-open-cat]').forEach(b=>b.addEventListener('click',()=>openCategoryArchive(b.dataset.openCat)));
-    if(btn){ btn.hidden=true; }
+
+    grid.innerHTML=sections.length
+      ?sections.join('')
+      :`<div class="empty">هنوز آموزشی ثبت نشده است. به‌زودی اینجا پر می‌شود ✨</div>`;
+
+    grid.querySelectorAll('[data-open-cat]').forEach(b=>{
+      b.addEventListener('click',()=>openCategoryArchive(b.dataset.openCat));
+    });
+    if(btn) btn.hidden=true;
   }else{
     const full=LEARN.filter(v=>learnCat==='all'||v.cat===learnCat);
-    const list=showAllLearn?full.slice(0,learnPageLimit):full.slice(0,3);
-    grid.innerHTML=list.length?list.map(videoCard).join(''):`<div class="empty">هنوز آموزشی در این بخش ثبت نشده است. به‌زودی اینجا پر می‌شود ✨</div>`;
+    const list=showAllLearn?full:full.slice(0,3);
+
+    grid.innerHTML=list.length
+      ?list.map(videoCard).join('')
+      :`<div class="empty">هنوز آموزشی در این بخش ثبت نشده است. به‌زودی اینجا پر می‌شود ✨</div>`;
+
     if(btn){
-      if(!showAllLearn){
-        btn.hidden=full.length<=3;
-        btn.textContent=`مشاهده همه (${faNum(full.length)})`;
-      }else if(full.length>learnPageLimit){
-        btn.hidden=false;
-        btn.textContent=`نمایش بیشتر (${faNum(full.length-learnPageLimit)} مورد دیگر)`;
-      }else{
-        btn.hidden=full.length<=3;
-        btn.textContent='بازگشت به نمای خلاصه';
-      }
+      btn.hidden=full.length<=3;
+      btn.textContent=showAllLearn
+        ?'بازگشت به خلاصه'
+        :`مشاهده همه (${faNum(full.length)})`;
     }
   }
   bindEffects();
 }
 $('#learnShowAll')?.addEventListener('click',()=>{
-  const full=LEARN.filter(v=>learnCat==='all'||v.cat===learnCat);
-  if(!showAllLearn){ showAllLearn=true; learnPageLimit=6; }
-  else if(full.length>learnPageLimit){ learnPageLimit+=6; }
-  else{ showAllLearn=false; learnPageLimit=6; learnCat='all'; renderLearnChips(); }
+  showAllLearn=!showAllLearn;
   renderLearn();
 });
 
@@ -726,7 +734,7 @@ function focusFromHash(){
   const raw=decodeURIComponent(location.hash||'');
   const m=raw.match(/^#v-([\w:-]{3,100})$/); if(!m) return;
   let el=document.getElementById('v-'+m[1]);
-  if(!el){ showAllLearn=true; learnPageLimit=Math.max(LEARN.length,12); learnCat='all'; renderLearnChips(); renderLearn(); el=document.getElementById('v-'+m[1]); }
+  if(!el){ showAllLearn=true; learnCat='all'; renderLearnChips(); renderLearn(); el=document.getElementById('v-'+m[1]); }
   if(!el) return;
   el.classList.add('in','hl');
   setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),200);
