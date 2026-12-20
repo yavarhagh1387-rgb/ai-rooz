@@ -231,7 +231,7 @@
   /* ---------- فوتر ---------- */
   footer{padding:50px 0 60px;text-align:center;color:var(--muted);font-size:.88rem}
   footer .line{height:1px;background:linear-gradient(90deg,transparent,rgba(45,226,207,.4),transparent);margin-bottom:30px}
-  /* ---------- جست‌وجو، تلگرام، شخصی‌سازی و حساب ---------- */
+  /* ---------- جست‌وجو، تلگرام و شخصی‌سازی ---------- */
   .smart-search{padding:18px;display:flex;gap:12px;align-items:center}
   .smart-search input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);color:var(--text);font-family:inherit;font-size:1rem;border-radius:18px;padding:14px 18px;outline:none}
   .smart-search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,226,207,.08)}
@@ -240,14 +240,6 @@
   .telegram-card img{width:150px;height:150px;object-fit:cover;border-radius:24px;border:1px solid rgba(45,226,207,.25)}
   .telegram-card h3{font-size:1.35rem;margin-bottom:8px}.telegram-card p{color:var(--muted);margin-bottom:18px}
   .telegram-actions{display:flex;gap:10px;flex-wrap:wrap}
-  .account-card{padding:26px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
-  .account-card p{color:var(--muted)}
-  .account-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-  .preference-note{font-size:.82rem;color:var(--muted);margin-top:8px}
-  .modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.62);z-index:90;padding:20px}
-  .modal.open{display:grid}.modal-card{width:min(480px,100%);padding:26px}.modal-card h3{margin-bottom:8px}.modal-card p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
-  .modal-card input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:var(--text);font-family:inherit;border-radius:16px;padding:13px 15px;margin-bottom:12px;outline:none}
-  .modal-actions{display:flex;gap:10px;flex-wrap:wrap}.close-x{position:absolute;top:14px;left:16px;background:none;border:0;color:var(--muted);font-size:1.5rem;cursor:pointer}
   .support-fab{position:fixed;left:22px;bottom:22px;z-index:70;border:0;border-radius:999px;padding:13px 18px;font-family:inherit;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#00231f;box-shadow:0 14px 40px -12px var(--teal)}
   .support-panel{position:fixed;left:22px;bottom:82px;width:min(380px,calc(100vw - 28px));height:520px;z-index:75;display:none;flex-direction:column;padding:14px}
   .support-panel.open{display:flex}.support-head{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 12px}.support-head button{background:none;border:0;color:var(--muted);font-size:1.35rem;cursor:pointer}
@@ -255,7 +247,7 @@
   .chat-compose{display:flex;gap:8px;padding-top:10px;align-items:center}.chat-compose input[type=text]{min-width:0;flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--text);font-family:inherit;border-radius:14px;padding:11px 12px;outline:none}.chat-compose button{border:0;border-radius:14px;background:var(--teal);padding:0 16px;font-family:inherit;font-weight:800;cursor:pointer;color:#00231f}.chat-compose .chat-attach{width:42px;min-width:42px;height:42px;padding:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--text);font-size:1.1rem}.chat-attachments{display:flex;flex-wrap:wrap;gap:6px;padding:7px 3px 0}.chat-file-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 8px;border-radius:10px;background:rgba(45,226,207,.09);border:1px solid rgba(45,226,207,.2);font-size:.75rem;color:var(--text)}.chat-file-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}.chat-file-chip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 2px}.chat-upload-note{font-size:.72rem;color:var(--muted);padding:4px 3px 0}.support-panel.drag-active{outline:2px dashed var(--teal);outline-offset:-8px}
   .pin-badge{display:inline-flex;align-items:center;gap:5px;color:#00231f;background:var(--teal);font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px;margin-inline-start:8px}
   .notice{padding:12px 15px;border-radius:16px;background:rgba(45,226,207,.08);border:1px solid rgba(45,226,207,.18);color:var(--muted);font-size:.86rem}
-  @media(max-width:700px){.telegram-card{grid-template-columns:1fr;text-align:center}.telegram-card img{margin:auto}.telegram-actions{justify-content:center}.account-card{grid-template-columns:1fr}.account-actions{justify-content:flex-start}.smart-search{flex-direction:column;align-items:stretch}.support-fab{left:14px;bottom:14px}.support-panel{left:14px;bottom:72px}}
+  @media(max-width:700px){.telegram-card{grid-template-columns:1fr;text-align:center}.telegram-card img{margin:auto}.telegram-actions{justify-content:center}.smart-search{flex-direction:column;align-items:stretch}.support-fab{left:14px;bottom:14px}.support-panel{left:14px;bottom:72px}}
   /* ---------- انیمیشن ظاهر شدن ---------- */
   .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
   .reveal.in{opacity:1;transform:none}
@@ -291,7 +283,6 @@
       <a href="#learn">آموزش‌ها</a>
       <a href="#news">اخبار</a>
       <a href="#telegram">تلگرام</a>
-      <a href="#account">ورود</a>
     </div>
   </nav>
 </header>
@@ -346,7 +337,10 @@
     <div class="wrap">
       <div class="sec-head reveal"><div><small>بر اساس چیزهایی که می‌بینی و جست‌وجو می‌کنی</small><h2>پیشنهاد برای شما</h2></div></div>
       <div class="video-grid" id="personalGrid"></div>
-      <p class="updated" id="personalHint">پیشنهادها روی همین دستگاه ساخته می‌شوند. بعد از ورود، در صورت فعال بودن سرویس حساب، علاقه‌ها با حساب شما همگام می‌شوند.</p>
+      <div style="text-align:center;margin-top:18px">
+        <button type="button" class="btn btn-ghost" id="togglePersonal">پیشنهاد شخصی: روشن</button>
+      </div>
+      <p class="updated" id="personalHint">پیشنهادها بر اساس جست‌وجوها و ویدیوهایی که در همین دستگاه می‌بینی ساخته می‌شوند. برای استفاده از سایت نیازی به حساب کاربری نیست.</p>
     </div>
   </section>
 
@@ -385,25 +379,6 @@
     </div>
   </section>
 
-  <!-- ============ حساب کاربری ============ -->
-  <section id="account">
-    <div class="wrap">
-      <div class="sec-head reveal"><div><small>شخصی‌سازی اختیاری</small><h2>ورود و ثبت‌نام</h2></div></div>
-      <div class="account-card glass tilt reveal">
-        <div>
-          <h3 id="accountTitle">حساب هوش مصنوعی روز</h3>
-          <p id="accountText">با ورود، می‌توانی علاقه‌هایت را بین دستگاه‌ها نگه داری و در صورت فعال‌بودن اعلان ایمیلی، مطالب مرتبط با علاقه‌ات را دریافت کنی.</p>
-          <div class="preference-note">شناخت علاقه فقط از تعامل داخل همین سایت انجام می‌شود و می‌توانی آن را خاموش کنی.</div>
-        </div>
-        <div class="account-actions">
-          <button class="btn btn-primary" id="openLogin">ورود / ثبت‌نام</button>
-          <button class="btn btn-ghost" id="togglePersonal">پیشنهاد شخصی: روشن</button>
-          <button class="btn btn-ghost" id="logoutBtn" hidden>خروج</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ لینک‌ها ============ -->
   <section id="links">
     <div class="wrap">
@@ -417,21 +392,6 @@
     </div>
   </section>
 </main>
-
-<div class="modal" id="loginModal" aria-hidden="true">
-  <div class="modal-card glass">
-    <button class="close-x" id="closeLogin">×</button>
-    <h3>ورود به هوش مصنوعی روز</h3>
-    <p>می‌توانی با ایمیل لینک ورود دریافت کنی یا، پس از تنظیم Supabase، با حساب گوگل وارد شوی.</p>
-    <input id="loginEmail" type="email" placeholder="ایمیل شما" autocomplete="email">
-    <label style="display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.88rem;margin:4px 0 14px"><input id="notifyEmail" type="checkbox" checked style="width:auto;margin:0"> دریافت ایمیل وقتی مطلب تازه‌ای مطابق علاقه‌ام پیدا شد</label>
-    <div class="modal-actions">
-      <button class="btn btn-primary" id="magicLogin">ارسال لینک ورود</button>
-      <button class="btn btn-ghost" id="googleLogin">ورود با Google</button>
-    </div>
-    <div id="loginStatus" class="notice" style="margin-top:14px">اگر سرویس حساب هنوز تنظیم نشده باشد، سایت بدون حساب هم کامل قابل استفاده است.</div>
-  </div>
-</div>
 
 <button class="support-fab" id="supportFab">💬 پشتیبانی و هوش مصنوعی</button>
 <div class="support-panel glass" id="supportPanel">
@@ -531,7 +491,7 @@ const AI_TOOLS = [
 ];
 </script>
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+
 
 <!-- ============ منطق سایت ============ -->
 <script>
@@ -557,13 +517,10 @@ let personalEnabled = localStorage.getItem('airooz-personal') !== '0';
 let pref = { scores:{general:0,video:0,image:0,news:0}, queries:[], favorites:[], updated:null };
 try { pref = {...pref, ...JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}; pref.scores = {...{general:0,video:0,image:0,news:0}, ...(pref.scores||{})}; if(!Array.isArray(pref.favorites)) pref.favorites=[]; } catch {}
 
-let syncTimer = null;
 function savePref(){
   pref.updated = new Date().toISOString();
   localStorage.setItem(PREF_KEY, JSON.stringify(pref));
   renderPersonal();
-  clearTimeout(syncTimer);
-  syncTimer = setTimeout(syncProfile, 1000);
 }
 function bumpInterest(cat, amount=1, query=''){
   if(!personalEnabled) return;
@@ -955,71 +912,7 @@ function updatePersonalToggle(){ $('#togglePersonal').textContent='پیشنها�
 $('#togglePersonal').onclick=()=>{personalEnabled=!personalEnabled;localStorage.setItem('airooz-personal',personalEnabled?'1':'0');updatePersonalToggle();renderPersonal();};
 updatePersonalToggle();
 
-/* ---------------- حساب کاربری با Supabase (در config.js فعلاً غیرفعال؛ نیازمند supabaseUrl و supabaseAnonKey) ---------------- */
-let sb=null, currentUser=null;
-function initSupabase(){
-  if(sb || !CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey || !window.supabase) return sb;
-  try{
-    sb=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey);
-    sb.auth.onAuthStateChange((_e,session)=>{currentUser=session?.user||null;setAccountUI(currentUser); if(currentUser)loadRemoteProfile();});
-  }catch(e){ console.warn('Supabase init failed',e); }
-  return sb;
-}
-async function refreshUser(){
-  if(!sb){ setAccountUI(null); return; }
-  const {data}=await sb.auth.getUser(); currentUser=data?.user||null; setAccountUI(currentUser);
-  if(currentUser) await loadRemoteProfile();
-}
-function setAccountUI(user){
-  $('#logoutBtn').hidden=!user;
-  $('#openLogin').hidden=!!user;
-  $('#accountTitle').textContent=user?'حساب شما فعال است':'حساب هوش مصنوعی روز';
-  $('#accountText').textContent=user?`وارد شده با ${user.email||'حساب کاربری'}. علاقه‌ها روی حساب شما ذخیره می‌شوند.`:'با ورود، می‌توانی علاقه‌هایت را بین دستگاه‌ها نگه داری و ایمیل‌های مرتبط با علاقه‌ات را دریافت کنی.';
-}
-async function loadRemoteProfile(){
-  if(!sb||!currentUser) return;
-  try{
-    const {data}=await sb.from('user_preferences').select('*').eq('user_id',currentUser.id).maybeSingle();
-    if(!data) return;
-    if(data.interests){
-      const merged={...pref.scores};
-      for(const [k,v] of Object.entries(data.interests)) merged[k]=Math.max(Number(merged[k]||0),Number(v||0));
-      pref.scores=merged;
-    }
-    if(Array.isArray(data.queries)) pref.queries=[...new Set([...(pref.queries||[]),...data.queries])].slice(0,12);
-    if(Array.isArray(data.favorites)) pref.favorites=[...new Set([...(pref.favorites||[]),...data.favorites])].slice(0,50);
-    if(typeof data.notify_email==='boolean' && $('#notifyEmail')) $('#notifyEmail').checked=data.notify_email;
-    pref.updated=new Date().toISOString();
-    localStorage.setItem(PREF_KEY, JSON.stringify(pref));
-    renderPersonal();
-  }catch(e){ console.warn('Remote profile load failed',e); }
-}
-async function syncProfile(){
-  if(!sb||!currentUser||!personalEnabled) return;
-  try{
-    await sb.from('user_preferences').upsert({user_id:currentUser.id,email:currentUser.email,interests:pref.scores,queries:pref.queries||[],favorites:pref.favorites||[],notify_email:$('#notifyEmail')?.checked!==false,updated_at:new Date().toISOString()},{onConflict:'user_id'});
-  }catch(e){ console.warn('Profile sync failed',e); }
-}
-$('#notifyEmail')?.addEventListener('change',()=>syncProfile());
-$('#openLogin').onclick=()=>{$('#loginModal').classList.add('open');$('#loginModal').setAttribute('aria-hidden','false');};
-$('#closeLogin').onclick=()=>{$('#loginModal').classList.remove('open');$('#loginModal').setAttribute('aria-hidden','true');};
-$('#loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')$('#closeLogin').click();});
-$('#magicLogin').onclick=async()=>{
-  const email=$('#loginEmail').value.trim();
-  if(!email){$('#loginStatus').textContent='ایمیل را وارد کن.';return;}
-  if(!sb){$('#loginStatus').textContent='سرویس ورود هنوز در config.js تنظیم نشده است. سایت بدون ورود هم کار می‌کند.';return;}
-  $('#loginStatus').textContent='در حال ارسال لینک ورود…';
-  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
-  $('#loginStatus').textContent=error?`خطا: ${error.message}`:'لینک ورود به ایمیلت ارسال شد. Inbox و Spam را بررسی کن.';
-};
-$('#googleLogin').onclick=async()=>{
-  if(!sb){$('#loginStatus').textContent='برای ورود Google ابتدا Supabase را در config.js فعال کن.';return;}
-  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
-  if(error) $('#loginStatus').textContent='خطا: '+error.message;
-};
-$('#logoutBtn').onclick=async()=>{if(sb)await sb.auth.signOut();currentUser=null;setAccountUI(null);};
-window.addEventListener('load',()=>{initSupabase();refreshUser();});
-
+/* ---------------- ورود و ثبت‌نام حذف شده؛ شخصی‌سازی فقط محلی است ---------------- */
 /* ---------------- دستیار هوشمند / پشتیبانی ---------------- */
 $('#supportFab').onclick=()=>$('#supportPanel').classList.toggle('open');
 $('#closeSupport').onclick=()=>$('#supportPanel').classList.remove('open');
