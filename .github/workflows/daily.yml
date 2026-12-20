@@ -34,7 +34,7 @@ jobs:
           const key = process.env.YOUTUBE_API_KEY;
           if (!key) throw new Error('YouTube API Key missing');
 
-          const url = new URL('https://www.googleapis.com/youtube/v3/search');
+          const url = new URL('https://youtube.googleapis.com/youtube/v3/search');
 
           url.search = new URLSearchParams({
             part: 'snippet',
