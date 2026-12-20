@@ -18,6 +18,11 @@
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const DEFAULT_ORIGINS = ['https://yavarhagh1387-rgb.github.io'];
 const MAX_BODY_BYTES = 64 * 1024;
+const MAX_UPLOAD_TOTAL_BYTES = 40 * 1024 * 1024;
+const MAX_UPLOAD_FILE_BYTES = 25 * 1024 * 1024;
+const MAX_UPLOAD_FILES = 4;
+const MAX_TEXT_FILE_BYTES = 1024 * 1024;
+const MAX_URL_FETCH_BYTES = 1024 * 1024;
 const MAX_MESSAGE_CHARS = 2000;
 const MAX_HISTORY_TURNS = 12;
 const MAX_HISTORY_CHARS = 1500;
@@ -706,26 +711,216 @@ async function callGemini(endpoint, payload, apiKey, signal) {
   });
 }
 
+function parseFormJson(form, key, fallback) {
+  const raw = form.get(key);
+  if (typeof raw !== 'string' || !raw.trim()) return fallback;
+  try { return JSON.parse(raw); } catch { return fallback; }
+}
+
+function safeUploadName(name) {
+  return String(name || 'file').split(/[\\/]/).pop().replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 120) || 'file';
+}
+
+const UPLOAD_MIME_BY_EXT = {
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
+  heic: 'image/heic', heif: 'image/heif',
+  mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/m4a', aac: 'audio/x-aac', ogg: 'audio/ogg', flac: 'audio/flac',
+  mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime', mpeg: 'video/mpeg', mpg: 'video/mpg', flv: 'video/x-flv', wmv: 'video/wmv', '3gp': 'video/3gpp',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', odt: 'application/vnd.oasis.opendocument.text', ods: 'application/vnd.oasis.opendocument.spreadsheet', odp: 'application/vnd.oasis.opendocument.presentation',
+  pdf: 'application/pdf', txt: 'text/plain', md: 'text/markdown', csv: 'text/csv', json: 'application/json',
+  html: 'text/html', htm: 'text/html', xml: 'application/xml', rtf: 'application/rtf',
+};
+
+function getUploadMime(file) {
+  const ext = safeUploadName(file.name).split('.').pop().toLowerCase();
+  const canonical = UPLOAD_MIME_BY_EXT[ext];
+  if (!canonical) throw new Error(`فرمت فایل «${safeUploadName(file.name)}» فعلاً پشتیبانی نمی‌شود. فایل‌های تصویری، صوتی، ویدیویی، PDF و متنی را بفرست.`);
+  return canonical;
+}
+
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + chunkSize, bytes.length)));
+  }
+  return btoa(binary);
+}
+
+async function uploadGeminiFile(file, mimeType, apiKey, signal) {
+  const displayName = safeUploadName(file.name);
+  let createdFileName = '';
+  try {
+    const start = await fetch('https://generativelanguage.googleapis.com/upload/v1beta/files', {
+      method: 'POST',
+      signal,
+      headers: {
+        'x-goog-api-key': apiKey,
+        'X-Goog-Upload-Protocol': 'resumable',
+        'X-Goog-Upload-Command': 'start',
+        'X-Goog-Upload-Header-Content-Length': String(file.size),
+        'X-Goog-Upload-Header-Content-Type': mimeType,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ file: { display_name: displayName } }),
+    });
+    if (!start.ok) {
+      const error = new Error(`آماده‌سازی آپلود «${displayName}» ناموفق بود (HTTP ${start.status}).`);
+      error.status = start.status;
+      throw error;
+    }
+    const uploadUrl = start.headers.get('x-goog-upload-url') || start.headers.get('X-Goog-Upload-URL');
+    if (!uploadUrl) throw new Error(`نشانی امن آپلود فایل «${displayName}» از سرویس دریافت نشد.`);
+
+    const uploaded = await fetch(uploadUrl, {
+      method: 'POST',
+      signal,
+      headers: {
+        'X-Goog-Upload-Offset': '0',
+        'X-Goog-Upload-Command': 'upload, finalize',
+        'Content-Type': mimeType,
+      },
+      body: file,
+    });
+    if (!uploaded.ok) {
+      const error = new Error(`ارسال فایل «${displayName}» ناموفق بود (HTTP ${uploaded.status}).`);
+      error.status = uploaded.status;
+      throw error;
+    }
+    const uploadedJson = await uploaded.json();
+    let meta = uploadedJson?.file || uploadedJson;
+    createdFileName = meta?.name || '';
+    if (!meta?.uri || !meta?.name) throw new Error(`شناسه فایل «${displayName}» از سرویس دریافت نشد.`);
+
+    // Video/audio processing can remain in PROCESSING state briefly.
+    for (let attempt = 0; meta.state === 'PROCESSING' && attempt < 20; attempt++) {
+      await new Promise(resolve => setTimeout(resolve, 700));
+      const status = await fetch(`https://generativelanguage.googleapis.com/v1beta/${meta.name}`, {
+        method: 'GET', signal, headers: { 'x-goog-api-key': apiKey },
+      });
+      if (!status.ok) {
+        const error = new Error(`بررسی وضعیت فایل «${displayName}» ناموفق بود (HTTP ${status.status}).`);
+        error.status = status.status;
+        throw error;
+      }
+      const statusJson = await status.json();
+      meta = statusJson?.file || statusJson;
+      if (meta.state === 'FAILED') throw new Error(`پردازش فایل «${displayName}» در سرویس هوش مصنوعی ناموفق بود.`);
+    }
+    if (meta.state && meta.state !== 'ACTIVE') throw new Error(`پردازش فایل «${displayName}» هنوز آماده نشده است؛ کمی بعد دوباره تلاش کن.`);
+    return meta;
+  } catch (error) {
+    if (createdFileName) await deleteGeminiFiles([createdFileName], apiKey);
+    throw error;
+  }
+}
+
+async function deleteGeminiFiles(fileNames, apiKey) {
+  await Promise.all((fileNames || []).map(async name => {
+    if (!name) return;
+    try {
+      await fetch(`https://generativelanguage.googleapis.com/v1beta/${name}`, {
+        method: 'DELETE', headers: { 'x-goog-api-key': apiKey },
+      });
+    } catch {}
+  }));
+}
+
+async function buildAttachmentParts(files, apiKey, signal) {
+  if (!files.length) return { parts: [], uploadedNames: [] };
+  if (files.length > MAX_UPLOAD_FILES) throw new Error(`حداکثر ${MAX_UPLOAD_FILES} فایل را می‌توانی هم‌زمان بفرستی.`);
+  let totalBytes = 0;
+  let totalTextChars = 0;
+  const parts = [];
+  const uploadedNames = [];
+  try {
+    for (const file of files) {
+      const name = safeUploadName(file.name);
+      if (!file.size) throw new Error(`فایل «${name}» خالی است.`);
+      if (file.size > MAX_UPLOAD_FILE_BYTES) throw new Error(`حجم هر فایل باید حداکثر ۲۵ مگابایت باشد؛ «${name}» بزرگ‌تر است.`);
+      totalBytes += file.size;
+      if (totalBytes > MAX_UPLOAD_TOTAL_BYTES) throw new Error('حجم مجموع فایل‌ها نباید از ۴۰ مگابایت بیشتر شود.');
+      const mimeType = getUploadMime(file);
+      parts.push({ text: `فایل پیوست‌شده: ${name} (${mimeType}، ${Math.ceil(file.size / 1024)} کیلوبایت). محتوای واقعی فایل در بخش بعدی آمده است؛ آن را مستقیماً بررسی کن.` });
+
+      if (mimeType.startsWith('text/') || mimeType === 'application/json' || mimeType === 'application/xml' || mimeType === 'application/rtf') {
+        if (file.size > MAX_TEXT_FILE_BYTES) throw new Error(`فایل متنی «${name}» باید حداکثر ۱ مگابایت باشد.`);
+        let text = await file.text();
+        if (mimeType === 'text/html') text = text.replace(/<(script|style|noscript)[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
+        text = text.replace(/\u0000/g, '').trim();
+        totalTextChars += text.length;
+        if (totalTextChars > 60000) throw new Error('حجم مجموع متن استخراج‌شده از فایل‌ها بیش از حد مجاز است. فایل‌ها را جداگانه بفرست.');
+        parts.push({ text: `محتوای فایل «${name}»:\n${text.slice(0, 45000)}` });
+        continue;
+      }
+
+      const shouldUseFileApi = mimeType.startsWith('video/') || mimeType.startsWith('audio/') || mimeType.includes('officedocument') || mimeType.includes('opendocument') || file.size > 4 * 1024 * 1024;
+      if (shouldUseFileApi) {
+        const meta = await uploadGeminiFile(file, mimeType, apiKey, signal);
+        uploadedNames.push(meta.name);
+        parts.push({ file_data: { mime_type: mimeType, file_uri: meta.uri } });
+      } else {
+        const data = arrayBufferToBase64(await file.arrayBuffer());
+        parts.push({ inline_data: { mime_type: mimeType, data } });
+      }
+    }
+    return { parts, uploadedNames };
+  } catch (error) {
+    await deleteGeminiFiles(uploadedNames, apiKey);
+    throw error;
+  }
+}
+
+function extractUrls(message) {
+  return [...new Set((String(message || '').match(/https?:\/\/[^\s<>"'`]+/gi) || [])
+    .map(raw => raw.replace(/[),.!?،؛؟]+$/g, '')))].slice(0, 2);
+}
+
+
 async function handleChat(request, env, origin) {
   if (!env.GEMINI_API_KEY) {
     return jsonResp({ ok: false, error: 'کلید سرویس دستیار (GEMINI_API_KEY) روی سرور تنظیم نشده است.' }, 500, origin, env);
   }
 
+  const contentType = (request.headers.get('content-type') || '').toLowerCase();
+  const isMultipart = contentType.includes('multipart/form-data');
   const contentLength = Number(request.headers.get('content-length') || 0);
-  if (contentLength > MAX_BODY_BYTES) {
-    return jsonResp({ ok: false, error: 'حجم درخواست بیش از حد مجاز است.' }, 413, origin, env);
+  const maxRequestBytes = isMultipart ? MAX_UPLOAD_TOTAL_BYTES + 1024 * 1024 : MAX_BODY_BYTES;
+  if (contentLength > maxRequestBytes) {
+    return jsonResp({ ok: false, error: isMultipart ? 'حجم مجموع فایل‌ها و پیام بیش از ۴۰ مگابایت است.' : 'حجم درخواست بیش از حد مجاز است.' }, 413, origin, env);
   }
 
-  let body;
+  let body, uploadFiles = [];
   try {
-    const raw = await request.text();
-    if (raw.length > MAX_BODY_BYTES) return jsonResp({ ok: false, error: 'حجم درخواست بیش از حد مجاز است.' }, 413, origin, env);
-    body = JSON.parse(raw);
+    if (isMultipart) {
+      const form = await request.formData();
+      uploadFiles = form.getAll('files').filter(item => item && typeof item.arrayBuffer === 'function' && typeof item.name === 'string');
+      body = {
+        message: form.get('message') || '',
+        stream: form.get('stream') !== 'false',
+        history: parseFormJson(form, 'history', []),
+        tutorials: parseFormJson(form, 'tutorials', []),
+        tools: parseFormJson(form, 'tools', []),
+        siteUrl: form.get('siteUrl') || '',
+        extractedTextFiles: parseFormJson(form, 'extractedTextFiles', []),
+      };
+    } else {
+      const raw = await request.text();
+      if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) return jsonResp({ ok: false, error: 'حجم درخواست بیش از حد مجاز است.' }, 413, origin, env);
+      body = JSON.parse(raw);
+    }
   } catch {
-    return jsonResp({ ok: false, error: 'ساختار JSON درخواست نامعتبر است.' }, 400, origin, env);
+    return jsonResp({ ok: false, error: 'ساختار درخواست نامعتبر است.' }, 400, origin, env);
   }
 
-  const message = String(body?.message || '').trim();
+  const extractedFileCount = Array.isArray(body?.extractedTextFiles) ? body.extractedTextFiles.length : 0;
+  if (uploadFiles.length + extractedFileCount > MAX_UPLOAD_FILES) {
+    return jsonResp({ ok: false, error: `حداکثر ${MAX_UPLOAD_FILES} فایل را می‌توانی هم‌زمان بفرستی.` }, 400, origin, env);
+  }
+
+  let message = String(body?.message || '').trim();
+  if (!message && (uploadFiles.length || (Array.isArray(body?.extractedTextFiles) && body.extractedTextFiles.length))) message = 'لطفاً فایل‌های پیوست‌شده را بررسی و محتوای آن‌ها را تحلیل کن.';
   if (!message) return jsonResp({ ok: false, error: 'پیام خالی است.' }, 400, origin, env);
   if (message.length > MAX_MESSAGE_CHARS) {
     return jsonResp({ ok: false, error: `پیام نباید بیش از ${MAX_MESSAGE_CHARS} کاراکتر باشد.` }, 400, origin, env);
@@ -736,50 +931,65 @@ async function handleChat(request, env, origin) {
   const { prunedTutorials, prunedTools } = pruneContext(message, body?.tutorials, body?.tools);
   const contents = sanitizeHistory(body?.history, message);
   const model = String(env.GEMINI_MODEL || DEFAULT_MODEL).trim();
-
-  // Fix #2: On-demand web search ONLY when query genuinely needs live/current/external info
-  const needsWeb = shouldUseWebSearch(message, prunedTutorials, prunedTools);
-  const useGrounding = needsWeb && env.ENABLE_GEMINI_GROUNDING === '1'; // Opt-in only; avoids Free Tier 429 stalls
-
-  const endpoint = wantStream
-    ? `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`
-    : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-
-  // Part B #8: Official dynamic thinkingLevel for gemini-3.5-flash-lite
-  // Docs: https://aistudio.google.com/docs/thinking & https://docs.cloud.google.com/gemini/platform/models/capabilities/thinking
-  // Note: MINIMAL requires thought signatures in multi-turn conversations, so multi-turn floors at LOW!
-  const selectThinkingLevel = (msg, turnCount, webNeeded) => {
-    const n = normFa(msg);
-    const isComplex = /(مقایسه|تحلیل|معماری|برنامه نویسی|کدنویسی|استراتژی|چرا|چگونه|تفاوت|بهینه سازی|امنیت|مراحل|compare|analyze|architecture|optimize|debug|security|step by step)/.test(n) || n.length > 140 || webNeeded;
-    if (isComplex) return 'MEDIUM';
-    if (turnCount > 1) return 'LOW';
-    const isSimple = /^(سلام|درود|خوبی|چطوری|ممنون|مرسی|خداحافظ|hi|hello|thanks|bye)\b/.test(n) || /(ترجمه|translate)/.test(n) || n.length <= 32;
-    return isSimple ? 'MINIMAL' : 'LOW';
-  };
-  const thinkingLevel = selectThinkingLevel(message, contents.length, needsWeb);
-
-  const makePayload = (withGrounding, externalSnippets = []) => {
-    const payload = {
-      system_instruction: { parts: [{ text: buildSystemPrompt(siteUrl, prunedTutorials, prunedTools, externalSnippets) }] },
-      contents,
-      generationConfig: {
-        maxOutputTokens: 700,
-        thinkingConfig: { thinkingLevel },
-      },
-    };
-    if (withGrounding) payload.tools = [{ google_search: {} }];
-    return payload;
-  };
-
+  const hasAttachments = uploadFiles.length > 0 || (Array.isArray(body?.extractedTextFiles) && body.extractedTextFiles.length > 0);
+  const requestTimeoutMs = hasAttachments ? 150000 : UPSTREAM_TIMEOUT_MS;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
-
+  request.signal?.addEventListener('abort', () => controller.abort(), { once: true });
+  const timeout = setTimeout(() => controller.abort(), requestTimeoutMs);
+  let uploadedFileNames = [];
   let upstream;
   let groundingFallback = false;
   let fallbackSources = [];
+
   try {
-    // Item #1: When Gemini grounding is opt-in OFF (default for Free Tier), route on-demand live queries
-    // directly through fast alternative search (Tavily/Serper/Brave if configured, else Wikipedia/HN/RSS).
+    const attachmentResult = await buildAttachmentParts(uploadFiles, env.GEMINI_API_KEY, controller.signal);
+    uploadedFileNames = attachmentResult.uploadedNames;
+    const lastTurn = contents[contents.length - 1];
+    const extractedFiles = Array.isArray(body?.extractedTextFiles) ? body.extractedTextFiles.slice(0, MAX_UPLOAD_FILES) : [];
+    let extractedChars = 0;
+    for (const item of extractedFiles) {
+      const name = safeUploadName(item?.name || 'office-document');
+      const text = String(item?.text || '').trim();
+      if (!text) continue;
+      extractedChars += text.length;
+      if (extractedChars > 120000) throw new Error('حجم متن استخراج‌شده از اسناد Office بیش از حد مجاز است. اسناد را جداگانه بفرست.');
+      attachmentResult.parts.push({ text: `متن استخراج‌شده از فایل Office «${name}»:\n${text.slice(0, 90000)}` });
+    }
+    if (attachmentResult.parts.length && lastTurn?.role === 'user') lastTurn.parts.push(...attachmentResult.parts);
+
+    // Fix #2: On-demand web search ONLY when query genuinely needs live/current/external info.
+    const hasUserUrl = extractUrls(message).length > 0;
+    const explicitLiveIntent = /(?:^|\s)(اخبار|خبر|امروز|دیروز|الان|فعلی|جدیدترین|اخرین|آخرین|قیمت|تعرفه|هزینه|آپدیت|آپدیت|نسخه|منتشر|latest|news|today|current|price|pricing|release|released|update|announcement|search web|look up)(?:\s|$)/.test(normFa(message));
+    const needsWeb = shouldUseWebSearch(message, prunedTutorials, prunedTools) && (!hasUserUrl || explicitLiveIntent);
+    const useGrounding = needsWeb && env.ENABLE_GEMINI_GROUNDING === '1';
+    const endpoint = wantStream
+      ? `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`
+      : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+    const selectThinkingLevel = (msg, turnCount, webNeeded, hasFiles) => {
+      const n = normFa(msg);
+      const isComplex = hasFiles || extractUrls(msg).length > 0 || /(مقایسه|تحلیل|معماری|برنامه نویسی|کدنویسی|استراتژی|چرا|چگونه|تفاوت|بهینه سازی|امنیت|مراحل|compare|analyze|architecture|optimize|debug|security|step by step)/.test(n) || n.length > 140 || webNeeded;
+      if (isComplex) return 'MEDIUM';
+      if (turnCount > 1) return 'LOW';
+      const isSimple = /^(سلام|درود|خوبی|چطوری|ممنون|مرسی|خداحافظ|hi|hello|thanks|bye)\b/.test(n) || /(ترجمه|translate)/.test(n) || n.length <= 32;
+      return isSimple ? 'MINIMAL' : 'LOW';
+    };
+    const thinkingLevel = selectThinkingLevel(message, contents.length, needsWeb, uploadFiles.length > 0 || extractedFiles.length > 0);
+    const makePayload = (withGrounding, externalSnippets = []) => {
+      const prompt = buildSystemPrompt(siteUrl, prunedTutorials, prunedTools, externalSnippets) +
+        '\n\nاگر فایل یا متن استخراج‌شده از صفحه وب در پیام وجود دارد، فقط بر اساس محتوای واقعاً پیوست‌شده تحلیل کن؛ اگر بخشی قابل خواندن نبود، صریح بگو و درباره محتوای ندیده حدس نزن. برای ویدیو، صدا، تصویر و PDF به محتوای خود فایل توجه کن. اگر کاربر لینک عمومی داده است، از ابزار URL Context استفاده کن و اگر بازیابی لینک موفق نبود، صریحاً اعلام کن؛ هرگز محتوای صفحه را حدس نزن.';
+      const payload = {
+        system_instruction: { parts: [{ text: prompt }] },
+        contents,
+        generationConfig: { maxOutputTokens: 900, thinkingConfig: { thinkingLevel } },
+      };
+      const activeTools = [];
+      if (extractUrls(message).length) activeTools.push({ url_context: {} });
+      if (withGrounding) activeTools.push({ google_search: {} });
+      if (activeTools.length) payload.tools = activeTools;
+      return payload;
+    };
+
     let preSnippets = [];
     if (needsWeb && !useGrounding) {
       const fb = await runFallbackSearch(message, env);
@@ -787,9 +997,6 @@ async function handleChat(request, env, origin) {
       preSnippets = fb.items.map(it => ({ title: it.title, source: it.source, url: it.url, snippet: it.description }));
     }
     upstream = await callGemini(endpoint, makePayload(useGrounding, preSnippets), env.GEMINI_API_KEY, controller.signal);
-
-    // Fix #1: NEVER crash on Free Tier / unsupported grounding!
-    // If Gemini rejects grounding (400 / 403 / 429), seamlessly retry without grounding + free web fallback.
     if (useGrounding && !upstream.ok && [400, 403, 429].includes(upstream.status)) {
       groundingFallback = true;
       const fb = await runFallbackSearch(message, env);
@@ -797,118 +1004,97 @@ async function handleChat(request, env, origin) {
       const snippets = fb.items.map(it => ({ title: it.title, source: it.source, url: it.url, snippet: it.description }));
       upstream = await callGemini(endpoint, makePayload(false, snippets), env.GEMINI_API_KEY, controller.signal);
     }
-  } catch (err) {
-    clearTimeout(timeout);
-    const isTimeout = err?.name === 'AbortError';
-    return jsonResp(
-      { ok: false, error: isTimeout ? 'پاسخ دستیار بیش از حد طول کشید (Timeout).' : 'ارتباط با سرویس هوش مصنوعی برقرار نشد.' },
-      isTimeout ? 504 : 502,
-      origin,
-      env
-    );
-  }
 
-  if (!upstream.ok) {
-    clearTimeout(timeout);
-    const status = upstream.status === 429 ? 429 : 502;
-    return jsonResp(
-      { ok: false, error: status === 429 ? 'سهمیه موقت دستیار پر شده است.' : `خطا از سرویس هوش مصنوعی (HTTP ${upstream.status}).` },
-      status,
-      origin,
-      env
-    );
-  }
-
-  if (!wantStream) {
-    try {
-      const data = await upstream.json();
-      const answer = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim() || 'پاسخی دریافت نشد.';
-      return jsonResp({
-        ok: true,
-        answer,
-        model,
-        thinkingLevel,
-        webSearchRequested: needsWeb,
-        groundingFallback,
-        fallbackSources,
-        contextCount: prunedTutorials.length + prunedTools.length,
-      }, 200, origin, env);
-    } catch {
-      return jsonResp({ ok: false, error: 'خطا در خواندن پاسخ هوش مصنوعی.' }, 502, origin, env);
-    } finally {
+    if (!upstream.ok) {
+      const status = upstream.status === 429 ? 429 : 502;
+      await deleteGeminiFiles(uploadedFileNames, env.GEMINI_API_KEY);
+      uploadedFileNames = [];
       clearTimeout(timeout);
+      return jsonResp({ ok: false, error: status === 429 ? 'سهمیه موقت دستیار پر شده است.' : `خطا از سرویس هوش مصنوعی (HTTP ${upstream.status}).` }, status, origin, env);
     }
-  }
 
-  const encoder = new TextEncoder();
-  const decoder = new TextDecoder();
-  const stream = new ReadableStream({
-    async start(streamCtrl) {
-      const reader = upstream.body.getReader();
-      let buffer = '';
-      const groundingSources = new Map();
+    if (!wantStream) {
       try {
-        while (true) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split(/\r?\n/);
-          buffer = lines.pop() || '';
-          for (const line of lines) {
-            if (!line.startsWith('data:')) continue;
-            const rawJson = line.slice(5).trim();
-            if (!rawJson || rawJson === '[DONE]') continue;
-            let parsed;
-            try { parsed = JSON.parse(rawJson); } catch { continue; }
-            const chunk = (parsed?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
-            if (chunk) {
-              streamCtrl.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'chunk', text: chunk })}\n\n`));
-            }
-            const gChunks = parsed?.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
-            for (const gc of gChunks) {
-              const uri = gc?.web?.uri;
-              const title = gc?.web?.title || 'منبع وب';
-              if (uri && /^https?:\/\//i.test(uri) && !groundingSources.has(uri)) groundingSources.set(uri, title);
-            }
-          }
-        }
-        if (groundingSources.size > 0) {
-          const srcLines = '\n\nمنابع وب:\n' + [...groundingSources.entries()].slice(0, 3).map(([u, t]) => `- [${t}](${u})`).join('\n');
-          streamCtrl.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'chunk', text: srcLines })}\n\n`));
-        }
-        streamCtrl.enqueue(encoder.encode(`data: ${JSON.stringify({
-          type: 'done',
-          model,
-          thinkingLevel,
-          webSearchRequested: needsWeb,
-          grounded: groundingSources.size > 0,
-          groundingFallback,
-          fallbackSources,
-          contextCount: prunedTutorials.length + prunedTools.length,
-        })}\n\n`));
-      } catch (err) {
-        const isTimeout = err?.name === 'AbortError';
-        streamCtrl.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'error', status: isTimeout ? 504 : 502, error: isTimeout ? 'زمان پاسخ‌گویی به پایان رسید.' : 'دریافت ادامه پاسخ قطع شد.' })}\n\n`));
+        const data = await upstream.json();
+        const answer = (data?.candidates?.[0]?.content?.parts || []).map(part => part.text || '').join('').trim() || 'پاسخی دریافت نشد.';
+        return jsonResp({ ok: true, answer, model, thinkingLevel, webSearchRequested: needsWeb, groundingFallback, fallbackSources, contextCount: prunedTutorials.length + prunedTools.length, attachmentsProcessed: uploadFiles.length + extractedFiles.length }, 200, origin, env);
+      } catch {
+        return jsonResp({ ok: false, error: 'خطا در خواندن پاسخ هوش مصنوعی.' }, 502, origin, env);
       } finally {
         clearTimeout(timeout);
-        streamCtrl.close();
+        await deleteGeminiFiles(uploadedFileNames, env.GEMINI_API_KEY);
       }
-    },
-    cancel() {
-      clearTimeout(timeout);
-      controller.abort();
-    },
-  });
+    }
 
-  return new Response(stream, {
-    status: 200,
-    headers: buildHeaders(origin, env, {
-      'Content-Type': 'text/event-stream; charset=UTF-8',
-      'Cache-Control': 'no-store, no-transform',
-      'Connection': 'keep-alive',
-      'X-Accel-Buffering': 'no',
-    }),
-  });
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder();
+    const stream = new ReadableStream({
+      async start(streamCtrl) {
+        const reader = upstream.body.getReader();
+        let buffer = '';
+        const groundingSources = new Map();
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split(/\r?\n/);
+            buffer = lines.pop() || '';
+            for (const line of lines) {
+              if (!line.startsWith('data:')) continue;
+              const rawJson = line.slice(5).trim();
+              if (!rawJson || rawJson === '[DONE]') continue;
+              let parsed;
+              try { parsed = JSON.parse(rawJson); } catch { continue; }
+              const chunk = (parsed?.candidates?.[0]?.content?.parts || []).map(part => part.text || '').join('');
+              if (chunk) streamCtrl.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'chunk', text: chunk })}\n\n`));
+              const gChunks = parsed?.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+              for (const gc of gChunks) {
+                const uri = gc?.web?.uri;
+                const title = gc?.web?.title || 'منبع وب';
+                if (uri && /^https?:\/\//i.test(uri) && !groundingSources.has(uri)) groundingSources.set(uri, title);
+              }
+            }
+          }
+          if (groundingSources.size) {
+            const srcLines = '\n\nمنابع وب:\n' + [...groundingSources.entries()].slice(0, 3).map(([u, t]) => `- [${t}](${u})`).join('\n');
+            streamCtrl.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'chunk', text: srcLines })}\n\n`));
+          }
+          streamCtrl.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'done', model, thinkingLevel, webSearchRequested: needsWeb, grounded: groundingSources.size > 0, groundingFallback, fallbackSources, contextCount: prunedTutorials.length + prunedTools.length, attachmentsProcessed: uploadFiles.length + extractedFiles.length })}\n\n`));
+        } catch (err) {
+          const isTimeout = err?.name === 'AbortError';
+          streamCtrl.enqueue(encoder.encode(`data: ${JSON.stringify({ type: 'error', status: isTimeout ? 504 : 502, error: isTimeout ? 'زمان پاسخ‌گویی به پایان رسید.' : 'دریافت ادامه پاسخ قطع شد.' })}\n\n`));
+        } finally {
+          clearTimeout(timeout);
+          await deleteGeminiFiles(uploadedFileNames, env.GEMINI_API_KEY);
+          streamCtrl.close();
+        }
+      },
+      cancel() {
+        clearTimeout(timeout);
+        controller.abort();
+        void deleteGeminiFiles(uploadedFileNames, env.GEMINI_API_KEY);
+      },
+    });
+
+    return new Response(stream, {
+      status: 200,
+      headers: buildHeaders(origin, env, {
+        'Content-Type': 'text/event-stream; charset=UTF-8',
+        'Cache-Control': 'no-store, no-transform',
+        'Connection': 'keep-alive',
+        'X-Accel-Buffering': 'no',
+      }),
+    });
+  } catch (err) {
+    clearTimeout(timeout);
+    await deleteGeminiFiles(uploadedFileNames, env.GEMINI_API_KEY);
+    const isTimeout = err?.name === 'AbortError';
+    const messageText = err instanceof Error ? err.message : '';
+    const upstreamStatus = Number(err?.status || 0);
+    const responseStatus = isTimeout ? 504 : upstreamStatus === 429 ? 429 : upstreamStatus >= 500 ? 502 : 400;
+    return jsonResp({ ok: false, error: isTimeout ? 'پردازش فایل یا پاسخ دستیار بیش از حد طول کشید. فایل کوچک‌تری بفرست یا دوباره تلاش کن.' : (messageText || 'پردازش درخواست ناموفق بود.') }, responseStatus, origin, env);
+  }
 }
 
 export default {
@@ -944,6 +1130,13 @@ export default {
         },
         searchTimeoutMs: SEARCH_TIMEOUT_MS,
         distributedRateLimit: Boolean(env.RATE_LIMITER),
+        multimodal: {
+          enabled: true,
+          maxFiles: MAX_UPLOAD_FILES,
+          maxFileBytes: MAX_UPLOAD_FILE_BYTES,
+          maxTotalBytes: MAX_UPLOAD_TOTAL_BYTES,
+          processing: 'Gemini API; temporary uploads are deleted after response',
+        },
       }, 200, origin, env, 'no-store');
     }
 

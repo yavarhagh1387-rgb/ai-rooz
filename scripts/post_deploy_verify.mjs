@@ -35,6 +35,7 @@ async function checkHealth() {
     const r = await fetch(`${WORKER}/`, { headers: { Origin: ORIGIN }, signal: AbortSignal.timeout(10_000) });
     const j = await r.json();
     record('health', r.ok && Boolean(j.ok), `HTTP ${r.status} | ${(performance.now() - t0).toFixed(0)}ms | model=${j.model}`);
+    record('health:multimodal', r.ok && j.multimodal?.enabled === true && j.multimodal?.maxFiles === 4, `enabled=${Boolean(j.multimodal?.enabled)} | maxFiles=${j.multimodal?.maxFiles || 'N/A'} | maxTotal=${j.multimodal?.maxTotalBytes || 'N/A'}`);
   } catch (e) {
     record('health', false, e.message);
   }

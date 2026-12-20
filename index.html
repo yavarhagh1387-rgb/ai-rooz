@@ -249,7 +249,7 @@
   .support-panel{position:fixed;left:22px;bottom:82px;width:min(380px,calc(100vw - 28px));height:520px;z-index:75;display:none;flex-direction:column;padding:14px}
   .support-panel.open{display:flex}.support-head{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 12px}.support-head button{background:none;border:0;color:var(--muted);font-size:1.35rem;cursor:pointer}
   .chat-log{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:10px 13px;border-radius:16px;font-size:.9rem;white-space:pre-wrap}.bubble.user{align-self:flex-end;background:var(--teal);color:#00231f}.bubble.ai{align-self:flex-start;background:rgba(255,255,255,.07);color:var(--text)}
-  .chat-compose{display:flex;gap:8px;padding-top:10px}.chat-compose input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--text);font-family:inherit;border-radius:14px;padding:11px 12px;outline:none}.chat-compose button{border:0;border-radius:14px;background:var(--teal);padding:0 16px;font-family:inherit;font-weight:800;cursor:pointer;color:#00231f}
+  .chat-compose{display:flex;gap:8px;padding-top:10px;align-items:center}.chat-compose input[type=text]{min-width:0;flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--text);font-family:inherit;border-radius:14px;padding:11px 12px;outline:none}.chat-compose button{border:0;border-radius:14px;background:var(--teal);padding:0 16px;font-family:inherit;font-weight:800;cursor:pointer;color:#00231f}.chat-compose .chat-attach{width:42px;min-width:42px;height:42px;padding:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--text);font-size:1.1rem}.chat-attachments{display:flex;flex-wrap:wrap;gap:6px;padding:7px 3px 0}.chat-file-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 8px;border-radius:10px;background:rgba(45,226,207,.09);border:1px solid rgba(45,226,207,.2);font-size:.75rem;color:var(--text)}.chat-file-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}.chat-file-chip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 2px}.chat-upload-note{font-size:.72rem;color:var(--muted);padding:4px 3px 0}.support-panel.drag-active{outline:2px dashed var(--teal);outline-offset:-8px}
   .pin-badge{display:inline-flex;align-items:center;gap:5px;color:#00231f;background:var(--teal);font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px;margin-inline-start:8px}
   .notice{padding:12px 15px;border-radius:16px;background:rgba(45,226,207,.08);border:1px solid rgba(45,226,207,.18);color:var(--muted);font-size:.86rem}
   @media(max-width:700px){.telegram-card{grid-template-columns:1fr;text-align:center}.telegram-card img{margin:auto}.telegram-actions{justify-content:center}.account-card{grid-template-columns:1fr}.account-actions{justify-content:flex-start}.smart-search{flex-direction:column;align-items:stretch}.support-fab{left:14px;bottom:14px}.support-panel{left:14px;bottom:72px}}
@@ -436,7 +436,14 @@
   <div class="chat-log" id="chatLog">
     <div class="bubble ai">سلام 👋 خوش اومدی به هوش مصنوعی روز. حالت چطوره؟ امروز دوست داری درباره‌ی کدوم هوش مصنوعی حرف بزنیم، آموزش پیدا کنیم یا سؤال دیگه‌ای بپرسی؟</div>
   </div>
-  <div class="chat-compose"><input id="chatInput" placeholder="سؤالت را بنویس…"><button id="chatSend">ارسال</button></div>
+  <div class="chat-attachments" id="chatAttachments" hidden></div>
+  <div class="chat-upload-note" id="chatUploadNote">📎 عکس، صدا، ویدیو، PDF، فایل Office یا لینک · هر فایل تا ۲۵MB، مجموع ۴۰MB. تحلیل فایل ممکن است از سهمیه Gemini مصرف کند.</div>
+  <div class="chat-compose">
+    <button class="chat-attach" id="chatAttach" type="button" title="پیوست فایل" aria-label="پیوست فایل">📎</button>
+    <input id="chatFileInput" type="file" multiple hidden accept="image/*,audio/*,video/mp4,video/webm,video/quicktime,application/pdf,text/plain,text/markdown,text/csv,application/json,text/html,application/xml,application/rtf,.txt,.md,.csv,.json,.html,.htm,.xml,.rtf,.pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.mp3,.wav,.m4a,.aac,.ogg,.flac,.mp4,.webm,.mov,.mpeg,.mpg,.flv,.wmv,.3gp,.docx,.xlsx,.pptx,.odt,.ods,.odp">
+    <input id="chatInput" type="text" placeholder="سؤالت را بنویس…">
+    <button id="chatSend" type="button">ارسال</button>
+  </div>
 </div>
 
 <footer>
@@ -1089,45 +1096,154 @@ function assistantLocalReply(message){
   if(/هوش مصنوعی|ai|مدل|کدنویسی|تصویر|عکس|ویدیو|صدا/.test(m)) return 'سؤالت را گرفتم. اول هدفت را مشخص می‌کنم و بعد فقط ابزار یا آموزش مرتبط با همان هدف را پیشنهاد می‌دهم. بگو دقیقاً چه خروجی می‌خواهی.';
   return 'می‌خوام دقیق منظورت رو بگیرم 🙂 می‌تونی یک‌کم بیشتر بگی هدفت چیه؟ مثلاً دنبال آموزش هستی، می‌خوای یک ابزار مناسب پیدا کنی، یا درباره یک موضوع سؤال داری؟';
 }
-function showChatError(bubble, msg, retryText){
+function showChatError(bubble, msg, retryText, retryFiles=[]){
   bubble.className='bubble ai err';
   bubble.innerHTML=`<div>${esc(msg)}</div><button type="button" class="retry-btn">↻ تلاش مجدد</button>`;
   bubble.querySelector('.retry-btn').onclick=()=>{
     bubble.remove();
-    sendAssistantRequest(retryText);
+    sendAssistantRequest(retryText,retryFiles);
   };
   $('#chatLog').scrollTop=$('#chatLog').scrollHeight;
 }
-async function sendAssistantRequest(message){
-  const pending=addBubble('در حال بررسی…','ai');
+const CHAT_MAX_FILES=4, CHAT_MAX_FILE_BYTES=25*1024*1024, CHAT_MAX_TOTAL_BYTES=40*1024*1024;
+const CHAT_ALLOWED_EXT=new Set(['jpg','jpeg','png','webp','heic','heif','mp3','wav','m4a','aac','ogg','flac','mp4','webm','mov','mpeg','mpg','flv','wmv','3gp','pdf','txt','md','csv','json','html','htm','xml','rtf','docx','xlsx','pptx','odt','ods','odp']);
+const CHAT_OFFICE_EXT=new Set(['docx','xlsx','pptx','odt','ods','odp']);
+let selectedChatFiles=[];
+function chatFileExt(file){return String(file.name||'').split('.').pop().toLowerCase();}
+function formatChatSize(bytes){return bytes<1024*1024?`${Math.max(1,Math.round(bytes/1024))} KB`:`${(bytes/1024/1024).toFixed(1)} MB`;}
+function renderChatAttachments(){
+  const box=$('#chatAttachments'); if(!box)return;
+  box.replaceChildren();
+  box.hidden=!selectedChatFiles.length;
+  selectedChatFiles.forEach((file,index)=>{
+    const chip=document.createElement('div'); chip.className='chat-file-chip';
+    const icon=document.createElement('b'); icon.textContent=/^(png|jpe?g|webp|heic|heif)$/.test(chatFileExt(file))?'🖼️':/^(mp3|wav|m4a|aac|ogg|flac)$/.test(chatFileExt(file))?'🎙️':/^(mp4|webm|mov|mpeg|mpg|flv|wmv|3gp)$/.test(chatFileExt(file))?'🎬':chatFileExt(file)==='pdf'?'📄':CHAT_OFFICE_EXT.has(chatFileExt(file))?'📚':'📎';
+    const name=document.createElement('span'); name.textContent=`${file.name} · ${formatChatSize(file.size)}`;
+    const remove=document.createElement('button'); remove.type='button'; remove.setAttribute('aria-label','حذف فایل'); remove.textContent='×'; remove.onclick=()=>{selectedChatFiles.splice(index,1);renderChatAttachments();};
+    chip.append(icon,name,remove); box.appendChild(chip);
+  });
+  $('#chatUploadNote').textContent=selectedChatFiles.length?`${selectedChatFiles.length} فایل آماده ارسال است · حداکثر ۴ فایل · هر فایل ۲۵ مگابایت · مجموع ۴۰ مگابایت`:'📎 عکس، صدا، ویدیو، PDF، فایل Office یا لینک · هر فایل تا ۲۵MB، مجموع ۴۰MB. تحلیل فایل ممکن است از سهمیه Gemini مصرف کند.';
+}
+function addChatFiles(fileList){
+  const incoming=[...fileList];
+  for(const file of incoming){
+    const ext=chatFileExt(file);
+    if(!CHAT_ALLOWED_EXT.has(ext)){addBubble(`فرمت «${file.name}» فعلاً پشتیبانی نمی‌شود.`,'ai');continue;}
+    if(!file.size||file.size>CHAT_MAX_FILE_BYTES){addBubble(`حجم «${file.name}» باید حداکثر ۲۵ مگابایت باشد.`,'ai');continue;}
+    if(['txt','md','csv','json','html','htm','xml','rtf'].includes(ext)&&file.size>1024*1024){addBubble(`فایل متنی «${file.name}» باید حداکثر ۱ مگابایت باشد.`,'ai');continue;}
+    if(selectedChatFiles.length>=CHAT_MAX_FILES){addBubble('حداکثر ۴ فایل را می‌توانی هم‌زمان ارسال کنی.','ai');break;}
+    const total=[...selectedChatFiles,file].reduce((n,f)=>n+f.size,0);
+    if(total>CHAT_MAX_TOTAL_BYTES){addBubble('حجم مجموع فایل‌ها نباید از ۴۰ مگابایت بیشتر شود.','ai');continue;}
+    if(selectedChatFiles.some(f=>f.name===file.name&&f.size===file.size)) continue;
+    selectedChatFiles.push(file);
+  }
+  renderChatAttachments();
+}
+$('#chatAttach').onclick=()=>$('#chatFileInput').click();
+$('#chatFileInput').addEventListener('change',e=>{addChatFiles(e.target.files||[]);e.target.value='';});
+['dragenter','dragover'].forEach(type=>$('#supportPanel').addEventListener(type,e=>{if(Array.from(e.dataTransfer?.types||[]).includes('Files')){e.preventDefault();$('#supportPanel').classList.add('drag-active');}}));
+['dragleave','drop'].forEach(type=>$('#supportPanel').addEventListener(type,e=>{e.preventDefault();$('#supportPanel').classList.remove('drag-active');if(type==='drop'&&e.dataTransfer?.files?.length)addChatFiles(e.dataTransfer.files);}));
+async function unzipTextEntries(file){
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(bytes.length<22)throw new Error('فایل Office ناقص یا نامعتبر است.');
+  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  const u16=o=>view.getUint16(o,true), u32=o=>view.getUint32(o,true); let eocd=-1;
+  for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--){if(u32(i)===0x06054b50){eocd=i;break;}}
+  if(eocd<0)throw new Error('ساختار فایل فشرده Office معتبر نیست.');
+  const count=u16(eocd+10), cdOffset=u32(eocd+16);
+  if(count>5000)throw new Error('تعداد اجزای فایل Office بیش از حد مجاز است.');
+  let off=cdOffset, expandedTotal=0; const entries=new Map(); const decoder=new TextDecoder(); const ext=chatFileExt(file);
+  for(let i=0;i<count;i++){
+    if(off+46>bytes.length||u32(off)!==0x02014b50)break;
+    const flags=u16(off+8), method=u16(off+10), compSize=u32(off+20), uncompSize=u32(off+24), nameLen=u16(off+28), extraLen=u16(off+30), commentLen=u16(off+32), localOff=u32(off+42);
+    const name=decoder.decode(bytes.slice(off+46,off+46+nameLen)); off+=46+nameLen+extraLen+commentLen;
+    if(!name||name.endsWith('/'))continue;
+    const wanted=ext==='docx'?name==='word/document.xml':ext==='pptx'?/^ppt\/slides\/slide\d+\.xml$/.test(name):ext==='xlsx'?(name==='xl/sharedStrings.xml'||/^xl\/worksheets\/sheet\d+\.xml$/.test(name)):name==='content.xml';
+    if(!wanted)continue;
+    if(flags&1)throw new Error('فایل Office رمزگذاری‌شده است و قابل پردازش نیست.');
+    if(uncompSize>40*1024*1024||expandedTotal+uncompSize>40*1024*1024)throw new Error('حجم بازشده فایل Office بیش از حد مجاز است.');
+    if(localOff+30>bytes.length||u32(localOff)!==0x04034b50)throw new Error('ساختار یکی از بخش‌های فایل Office خراب است.');
+    const dataStart=localOff+30+u16(localOff+26)+u16(localOff+28);
+    if(dataStart+compSize>bytes.length)throw new Error('داده یکی از بخش‌های فایل Office ناقص است.');
+    const compressed=bytes.slice(dataStart,dataStart+compSize); let content;
+    if(method===0)content=compressed;
+    else if(method===8){
+      if(typeof DecompressionStream==='undefined')throw new Error('مرورگر فعلی از بازکردن امن فایل Office پشتیبانی نمی‌کند.');
+      const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw')); const reader=stream.getReader(); const chunks=[]; let size=0;
+      while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>40*1024*1024||expandedTotal+size>40*1024*1024){await reader.cancel();throw new Error('حجم بازشده فایل Office بیش از حد مجاز است.');}chunks.push(value);}
+      content=new Uint8Array(size);let pos=0;for(const chunk of chunks){content.set(chunk,pos);pos+=chunk.length;}
+    }else continue;
+    expandedTotal+=content.length;
+    if(expandedTotal>40*1024*1024)throw new Error('حجم بازشده فایل Office بیش از حد مجاز است.');
+    entries.set(name,decoder.decode(content));
+  }
+  return entries;
+}
+function decodeOfficeXml(value){
+  return String(value||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/<[^>]+>/g,' ')
+    .replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'")
+    .replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16)))
+    .replace(/\s+/g,' ').trim();
+}
+async function extractOfficeText(file){
+  const ext=chatFileExt(file); const entries=await unzipTextEntries(file); let output=[];
+  if(ext==='docx'){
+    const xml=entries.get('word/document.xml'); if(!xml)throw new Error('متن اصلی سند Word پیدا نشد.');
+    output=[...xml.matchAll(/<(?:[A-Za-z0-9_-]+:)?p\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?p>/g)].map(m=>decodeOfficeXml(m[1])).filter(Boolean);
+  }else if(ext==='pptx'){
+    const slides=[...entries.keys()].filter(k=>/^ppt\/slides\/slide\d+\.xml$/.test(k)).sort((a,b)=>Number(a.match(/slide(\d+)/)[1])-Number(b.match(/slide(\d+)/)[1]));
+    for(const name of slides){const xml=entries.get(name);const texts=[...xml.matchAll(/<(?:[A-Za-z0-9_-]+:)?t\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?t>/g)].map(m=>decodeOfficeXml(m[1])).filter(Boolean);if(texts.length)output.push(`اسلاید ${name.match(/slide(\d+)/)[1]}: ${texts.join(' | ')}`);}
+  }else if(ext==='xlsx'){
+    const sharedXml=entries.get('xl/sharedStrings.xml'); let shared=[];
+    if(sharedXml)shared=[...sharedXml.matchAll(/<(?:[A-Za-z0-9_-]+:)?si\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?si>/g)].map(m=>decodeOfficeXml(m[1]));
+    const sheets=[...entries.keys()].filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort((a,b)=>Number(a.match(/sheet(\d+)/)[1])-Number(b.match(/sheet(\d+)/)[1]));
+    for(const name of sheets){const xml=entries.get(name);const rows=[...xml.matchAll(/<(?:[A-Za-z0-9_-]+:)?row\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?row>/g)];for(const row of rows){const cells=[...row[1].matchAll(/<(?:[A-Za-z0-9_-]+:)?c\b([^>]*)>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?c>/g)];const vals=cells.map(c=>{const type=(c[1].match(/\bt=["']([^"']+)/)||[])[1]||'';const v=(c[2].match(/<(?:[A-Za-z0-9_-]+:)?v\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?v>/)||[])[1]||'';if(type==='s')return shared[Number(v)]||'';if(type==='inlineStr')return decodeOfficeXml(c[2]);return decodeOfficeXml(v);}).filter(Boolean);if(vals.length)output.push(vals.join(' | '));}}
+  }else{
+    const xml=entries.get('content.xml'); if(!xml)throw new Error('محتوای متنی سند OpenDocument پیدا نشد.');
+    output=[...xml.matchAll(/<(?:[A-Za-z0-9_-]+:)?p\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?p>/g)].map(m=>decodeOfficeXml(m[1])).filter(Boolean);
+    if(!output.length)output=[decodeOfficeXml(xml)];
+  }
+  const text=output.join('\n').trim();
+  if(!text)throw new Error('متن قابل استخراجی از این فایل پیدا نشد.');
+  return {name:file.name,text:text.slice(0,90000)};
+}
+async function sendAssistantRequest(message,attachments=[]){
+  const pending=addBubble(attachments.length?`در حال بارگذاری و بررسی ${attachments.length} فایل…`:'در حال بررسی…','ai');
   if(!CONFIG.aiApiUrl){
-    const local='**[حالت آفلاین — سرور دستیار تنظیم نشده]**\n\n'+assistantLocalReply(message);
+    const local=attachments.length?'برای تحلیل فایل باید نسخه آنلاین دستیار فعال باشد.':'**[حالت آفلاین — سرور دستیار تنظیم نشده]**\n\n'+assistantLocalReply(message);
     pending.innerHTML=renderChatMarkdown(local);
     chatHistory.push({role:'assistant',text:local});
     return;
   }
   const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(), 30000);
+  const timeout=setTimeout(()=>controller.abort(), attachments.length?180000:30000);
   try{
-    const r=await fetch(CONFIG.aiApiUrl,{
-      method:'POST',
-      signal:controller.signal,
-      headers:{'Content-Type':'application/json','Accept':'text/event-stream, application/json'},
-      body:JSON.stringify({
-        message,
-        stream:true,
-        history:chatHistory.slice(-12),
-        site:'هوش مصنوعی روز',
-        siteUrl:SITE_URL_FOR_CHAT,
-        tutorials:LEARN.map(v=>({v,s:searchScore(`${v.title} ${v.caption||''} ${v.channel||''} ${CAT_LABEL[v.cat]||''}`,message)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||(b.v.views||0)-(a.v.views||0)).slice(0,6).map(x=>({id:x.v.id,title:x.v.title,channel:x.v.channel,cat:x.v.cat,lang:x.v.lang||'fa',views:x.v.views||0,url:`${SITE_URL_FOR_CHAT}/#v-${x.v.id}`})),
-        tools:AI_TOOLS.map(t=>({t,s:searchScore(toolSearchText(t),message)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,6).map(x=>({name:x.t.name,category:x.t.category,best:x.t.best,why:x.t.why,free:x.t.free}))
-      })
-    });
+    const tutorials=LEARN.map(v=>({v,s:searchScore(`${v.title} ${v.caption||''} ${v.channel||''} ${CAT_LABEL[v.cat]||''}`,message)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||(b.v.views||0)-(a.v.views||0)).slice(0,6).map(x=>({id:x.v.id,title:x.v.title,channel:x.v.channel,cat:x.v.cat,lang:x.v.lang||'fa',views:x.v.views||0,url:`${SITE_URL_FOR_CHAT}/#v-${x.v.id}`}));
+    const tools=AI_TOOLS.map(t=>({t,s:searchScore(toolSearchText(t),message)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,6).map(x=>({name:x.t.name,category:x.t.category,best:x.t.best,why:x.t.why,free:x.t.free}));
+    let requestBody,headers={'Accept':'text/event-stream, application/json'};
+    if(attachments.length){
+      requestBody=new FormData();
+      requestBody.append('message',message); requestBody.append('stream','true');
+      requestBody.append('history',JSON.stringify(chatHistory.slice(-12)));
+      requestBody.append('site','هوش مصنوعی روز'); requestBody.append('siteUrl',SITE_URL_FOR_CHAT);
+      requestBody.append('tutorials',JSON.stringify(tutorials)); requestBody.append('tools',JSON.stringify(tools));
+      const binaryFiles=[], extractedTextFiles=[];
+      for(const file of attachments){
+        if(CHAT_OFFICE_EXT.has(chatFileExt(file))) extractedTextFiles.push(await extractOfficeText(file));
+        else binaryFiles.push(file);
+      }
+      requestBody.append('extractedTextFiles',JSON.stringify(extractedTextFiles));
+      binaryFiles.forEach(file=>requestBody.append('files',file,file.name));
+    }else{
+      headers['Content-Type']='application/json';
+      requestBody=JSON.stringify({message,stream:true,history:chatHistory.slice(-12),site:'هوش مصنوعی روز',siteUrl:SITE_URL_FOR_CHAT,tutorials,tools});
+    }
+    const r=await fetch(CONFIG.aiApiUrl,{method:'POST',signal:controller.signal,headers,body:requestBody});
     const ct=r.headers.get('content-type')||'';
     if(!r.ok){
       let errMsg=r.status===429?'تعداد درخواست‌ها زیاد است؛ کمی صبر کن و دوباره تلاش کن.':r.status===504?'پاسخ دستیار بیش از حد طول کشید (Timeout).':`ارتباط با دستیار دچار خطا شد (HTTP ${r.status}).`;
       try{const j=await r.json(); if(j?.error) errMsg=j.error;}catch{}
-      showChatError(pending, errMsg, message);
+      showChatError(pending, errMsg, message, attachments);
       return;
     }
     if(ct.includes('text/event-stream') && r.body){
@@ -1152,35 +1268,39 @@ async function sendAssistantRequest(message){
             pending.innerHTML=renderChatMarkdown(full);
             $('#chatLog').scrollTop=$('#chatLog').scrollHeight;
           }else if(evt.type==='error'){
-            showChatError(pending, evt.error||'دریافت ادامه پاسخ قطع شد.', message);
+            showChatError(pending, evt.error||'دریافت ادامه پاسخ قطع شد.', message, attachments);
             return;
           }
         }
       }
       if(!full.trim()){
-        showChatError(pending,'پاسخ خالی از سرور دریافت شد.',message);
+        showChatError(pending,'پاسخ خالی از سرور دریافت شد.',message,attachments);
         return;
       }
       chatHistory.push({role:'assistant',text:full});
     }else{
       const j=await r.json();
       const ans=j?.answer||'';
-      if(!ans){showChatError(pending,j?.error||'پاسخی دریافت نشد.',message);return;}
+      if(!ans){showChatError(pending,j?.error||'پاسخی دریافت نشد.',message,attachments);return;}
       pending.innerHTML=renderChatMarkdown(ans);
       chatHistory.push({role:'assistant',text:ans});
     }
   }catch(e){
-    const msg=e?.name==='AbortError'?'زمان پاسخ‌گویی به پایان رسید (Timeout).':'خطا در ارتباط با سرور دستیار. اتصال اینترنت را بررسی کن.';
-    showChatError(pending, msg, message);
+    const msg=e?.name==='AbortError'?'زمان پردازش به پایان رسید (Timeout).':(e?.message||'خطا در ارتباط با سرور دستیار. اتصال اینترنت را بررسی کن.');
+    showChatError(pending, msg, message, attachments);
   }finally{
     clearTimeout(timeout);
   }
 }
 async function askAssistant(){
-  const input=$('#chatInput'); const message=input.value.trim(); if(!message)return; input.value='';
-  addBubble(message,'user');
+  const input=$('#chatInput'); const typed=input.value.trim(); const files=selectedChatFiles.slice();
+  if(!typed&&!files.length)return;
+  const message=typed||(files.length?'لطفاً فایل‌های پیوست‌شده را بررسی و محتوای آن‌ها را تحلیل کن.':'');
+  input.value=''; selectedChatFiles=[]; renderChatAttachments();
+  const userText=files.length?`${message}\n\n📎 فایل‌های پیوست‌شده: ${files.map(f=>f.name).join('، ')}`:message;
+  addBubble(userText,'user');
   chatHistory.push({role:'user',text:message});
-  await sendAssistantRequest(message);
+  await sendAssistantRequest(message,files);
 }
 $('#chatSend').onclick=askAssistant; $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')askAssistant();});
 
