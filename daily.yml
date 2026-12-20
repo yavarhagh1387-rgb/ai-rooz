@@ -1,0 +1,62 @@
+name: Daily AI Rooz Archive Update
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-archive-update
+  cancel-in-progress: false
+
+jobs:
+  update-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Update data.json archive & Telegram queue
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: node scripts/update_archive.mjs
+
+      - name: Validate data.json & pending_telegram.json
+        run: |
+          node -e "
+            const fs=require('fs');
+            const d=JSON.parse(fs.readFileSync('data.json','utf8'));
+            if(!Array.isArray(d.items)||!Array.isArray(d.news)) throw new Error('Invalid data.json schema');
+            if(fs.existsSync('pending_telegram.json')) {
+              const p=JSON.parse(fs.readFileSync('pending_telegram.json','utf8'));
+              if(!Array.isArray(p)) throw new Error('Invalid pending_telegram.json schema');
+            }
+            console.log('VALID:', d.items.length, 'items,', d.news.length, 'news');
+          "
+
+      - name: Commit and push updated archive & Telegram retry queue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          if [ -f pending_telegram.json ]; then
+            git add pending_telegram.json
+          fi
+          if git diff --cached --quiet; then
+            echo "No changes to data.json or pending_telegram.json."
+            exit 0
+          fi
+          git commit -m "chore(archive): daily AI Rooz update"
+          git push
