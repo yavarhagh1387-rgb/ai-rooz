@@ -1140,6 +1140,40 @@ export default {
       }, 200, origin, env, 'no-store');
     }
 
+    // Short-lived token for browser-to-Gemini Live audio sessions. The API key never leaves this Worker.
+    if (request.method === 'POST' && path === '/live-token') {
+      const rl = await checkRateLimitDistributed(clientIp, 'chat', env);
+      if (!rl.allowed) return jsonResp({ ok: false, error: 'درخواست‌های صوتی زیاد است؛ کمی بعد دوباره تلاش کن.' }, 429, origin, env);
+      if (!env.GEMINI_API_KEY) return jsonResp({ ok: false, error: 'کلید Gemini روی سرور تنظیم نشده است.' }, 503, origin, env);
+      const liveSetup = {
+        model: 'models/gemini-4-live',
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } } },
+        },
+        systemInstruction: { parts: [{ text: 'You are Hoosh Masnooi Rooz, a warm, helpful multilingual voice assistant. Speak naturally and fluently in Persian (Iranian Farsi) whenever the user speaks Persian. Reply with audio directly, not by asking the user to read text. Keep answers concise unless asked for detail. You may understand and answer other languages too. Do not claim to be human.' }] },
+        inputAudioTranscription: {},
+        outputAudioTranscription: {},
+      };
+      try {
+        const tokenResponse = await fetch('https://generativelanguage.googleapis.com/v1beta/auth_tokens', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+          body: JSON.stringify({ uses: 1, bidiGenerateContentSetup: liveSetup }),
+        });
+        const tokenData = await tokenResponse.json().catch(() => ({}));
+        if (!tokenResponse.ok) {
+          const detail = tokenData?.error?.message || 'Gemini Live token request failed.';
+          return jsonResp({ ok: false, error: detail, upstreamStatus: tokenResponse.status }, tokenResponse.status === 429 ? 429 : 502, origin, env);
+        }
+        const token = tokenData?.name || tokenData?.token;
+        if (!token) return jsonResp({ ok: false, error: 'Gemini پاسخ معتبر برای ساخت توکن صوتی برنگرداند.' }, 502, origin, env);
+        return jsonResp({ ok: true, token, model: 'gemini-4-live', expiresAt: tokenData?.expireTime || null }, 200, origin, env);
+      } catch (error) {
+        return jsonResp({ ok: false, error: 'اتصال به سرویس مکالمه زنده برقرار نشد.' }, 502, origin, env);
+      }
+    }
+
     if (request.method === 'GET' && path === '/search') {
       const rl = await checkRateLimitDistributed(clientIp, 'search', env);
       if (!rl.allowed) {
