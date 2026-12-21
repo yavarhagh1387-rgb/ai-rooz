@@ -13,13 +13,25 @@
   const root=document.documentElement;
   let previous=-999, hue;
   try { previous=Number(localStorage.getItem('airooz-theme-hue')||-999); } catch(e) {}
-  do { hue=Math.floor(Math.random()*360); } while(Math.abs(hue-previous)<24 || Math.abs(hue-previous)>336);
+  // Avoid repeating a nearby hue, but never loop when there is no previous saved hue.
+  if(Number.isFinite(previous) && previous >= 0 && previous < 360){
+    let attempts=0;
+    do {
+      hue=Math.floor(Math.random()*360);
+      const distance=Math.min(Math.abs(hue-previous),360-Math.abs(hue-previous));
+      if(distance>=24) break;
+    } while(++attempts<12);
+    if(hue == null) hue=(previous+137)%360;
+  }else{
+    hue=Math.floor(Math.random()*360);
+  }
   const rgb=(h,s,l)=>{
     s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l);
     const f=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)))));
     return `${f(0)},${f(8)},${f(4)}`;
   };
   const accent=`hsl(${hue} 82% 62%)`, deep=`hsl(${hue} 78% 38%)`, light=`hsl(${hue} 95% 88%)`;
+  root.style.setProperty('--theme-hue',String(hue));
   root.style.setProperty('--teal',accent);
   root.style.setProperty('--teal-2',deep);
   root.style.setProperty('--theme-rgb',rgb(hue,82,62));
@@ -300,20 +312,27 @@
     padding:12px 15px;
     box-shadow:0 0 10px rgba(65,105,255,.12);
   }
+  @property --ai-orbit-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
   .bubble.ai.thinking::before{
     content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;
-    background:conic-gradient(from 0deg,#ff315d 0deg,#ff9d36 52deg,#ffe34d 104deg,#43e68b 156deg,#27d8f2 208deg,#5275ff 260deg,#bc55ff 312deg,#ff315d 360deg);
+    background:conic-gradient(from var(--ai-orbit-angle),
+      hsl(calc(var(--theme-hue,180) + 0) 95% 62%) 0deg,
+      transparent 72deg,
+      hsl(calc(var(--theme-hue,180) + 115) 95% 62%) 145deg,
+      transparent 220deg,
+      hsl(calc(var(--theme-hue,180) + 235) 95% 62%) 300deg,
+      hsl(calc(var(--theme-hue,180) + 360) 95% 62%) 360deg);
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
     -webkit-mask-composite:xor;mask-composite:exclude;
-    animation:ai-rgb-orbit 2.8s linear infinite;pointer-events:none;z-index:-1;
-    filter:drop-shadow(0 0 5px rgba(93,132,255,.55));z-index:0;
+    animation:ai-rgb-orbit 2.8s linear infinite;pointer-events:none;
+    filter:drop-shadow(0 0 5px rgba(var(--theme-rgb),.55));z-index:0;
   }
   .thinking-label,.thinking-dots{position:relative;z-index:1}
   .thinking-label{display:inline-block;margin-inline-end:7px;color:rgba(245,248,255,.92);font-size:.86rem}
   .thinking-dots{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;height:17px}
   .thinking-dots i{display:block;width:6px;height:6px;border-radius:50%;background:#f7fbff;box-shadow:0 0 8px rgba(255,255,255,.85);animation:ai-dot-bounce .78s ease-in-out infinite}
   .thinking-dots i:nth-child(2){animation-delay:.16s}.thinking-dots i:nth-child(3){animation-delay:.32s}
-  @keyframes ai-rgb-orbit{to{transform:rotate(360deg)}}
+  @keyframes ai-rgb-orbit{to{--ai-orbit-angle:360deg}}
   @keyframes ai-dot-bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-7px);opacity:1}}
   .bubble-speak{display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:5px 10px;border-radius:999px;border:1px solid rgba(var(--theme-rgb),.28);background:rgba(var(--theme-rgb),.10);color:var(--text);font-family:inherit;font-size:.75rem;font-weight:600;cursor:pointer}
   .bubble-speak:hover{background:rgba(var(--theme-rgb),.18)}
