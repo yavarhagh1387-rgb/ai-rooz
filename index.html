@@ -272,6 +272,38 @@
   .telegram-card h3{font-size:1.35rem;margin-bottom:8px}.telegram-card p{color:var(--muted);margin-bottom:18px}
   .telegram-actions{display:flex;gap:10px;flex-wrap:wrap}
   .support-fab{position:fixed;left:22px;bottom:22px;z-index:70;border:0;border-radius:999px;padding:13px 18px;font-family:inherit;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#00231f;box-shadow:0 14px 40px -12px var(--teal)}
+
+  /* حباب خوش‌آمدگویی Liquid Glass؛ دکمه شناور اصلی بدون تغییر */
+  .support-greeting{
+    position:fixed;left:22px;bottom:91px;z-index:74;width:min(350px,calc(100vw - 44px));
+    padding:20px 20px 18px;direction:rtl;text-align:right;line-height:2;font-size:.93rem;font-weight:600;color:#f4fbff;
+    background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(225,244,255,.12) 42%,rgba(12,105,196,.27));
+    border:1px solid rgba(255,255,255,.42);border-radius:27px 27px 27px 12px;
+    box-shadow:0 22px 65px rgba(0,12,35,.34),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(50,164,255,.12);
+    -webkit-backdrop-filter:blur(24px) saturate(175%);backdrop-filter:blur(24px) saturate(175%);
+    transform:scale(.10) rotate(-18deg);transform-origin:18px calc(100% + 10px);opacity:0;visibility:hidden;pointer-events:none;isolation:isolate;overflow:visible;
+  }
+  .support-greeting::before{content:"✦  دستیار هوش مصنوعی روز";display:block;width:max-content;max-width:100%;margin:0 0 9px auto;padding:4px 11px;border-radius:999px;color:#eaf7ff;font-size:.72rem;font-weight:800;background:linear-gradient(110deg,rgba(0,133,255,.34),rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  .support-greeting::after{content:"";position:absolute;left:17px;bottom:-10px;width:21px;height:21px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(27,135,220,.28));border-left:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35);transform:rotate(-45deg);border-radius:0 0 0 6px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);z-index:-1}
+  .support-greeting.show{visibility:visible;opacity:1;pointer-events:auto;animation:greeting-liquid-pop .78s cubic-bezier(.16,1.18,.28,1) forwards}
+  .support-greeting.hide{visibility:visible;opacity:0;transform:scale(.1) rotate(-18deg);transition:opacity .24s ease,transform .32s cubic-bezier(.4,0,.8,.2);pointer-events:none}
+  @keyframes greeting-liquid-pop{0%{opacity:0;transform:scale(.10) rotate(-18deg);filter:blur(8px)}55%{opacity:1;transform:scale(1.045) rotate(2deg);filter:blur(0)}78%{transform:scale(.985) rotate(-.6deg)}100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}}
+
+  /* نشانگر فکرکردن RGB؛ در همان حباب پاسخ دستیار، هم در پنل پشتیبانی و هم چت */
+  .bubble.ai{position:relative;isolation:isolate}
+  .bubble.ai.thinking{border:1px solid rgba(255,255,255,.16);background:rgba(20,25,36,.62);padding:12px 15px;overflow:visible;box-shadow:0 0 18px rgba(65,105,255,.10)}
+  .bubble.ai.thinking::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from 0deg,#ff315d,#ff9d36,#ffe34d,#43e68b,#27d8f2,#5275ff,#bc55ff,#ff315d);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ai-rgb-orbit 2.6s linear infinite;filter:drop-shadow(0 0 5px rgba(93,132,255,.62));pointer-events:none}
+  .thinking-label{display:inline-block;margin-inline-end:7px;color:rgba(245,248,255,.88);font-size:.86rem}
+  .thinking-dots{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;height:16px}
+  .thinking-dots i{display:block;width:5px;height:5px;border-radius:50%;background:#f2f5ff;box-shadow:0 0 7px rgba(255,255,255,.6);animation:ai-dot-bounce .85s ease-in-out infinite}
+  .thinking-dots i:nth-child(2){animation-delay:.13s}.thinking-dots i:nth-child(3){animation-delay:.26s}
+  @keyframes ai-rgb-orbit{to{transform:rotate(360deg)}}
+  @keyframes ai-dot-bounce{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-6px);opacity:1}}
+  .bubble-speak{display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:5px 10px;border-radius:999px;border:1px solid rgba(var(--theme-rgb),.28);background:rgba(var(--theme-rgb),.10);color:var(--text);font-family:inherit;font-size:.75rem;font-weight:600;cursor:pointer}
+  .bubble-speak:hover{background:rgba(var(--theme-rgb),.18)}
+  .bubble-speak.is-speaking{box-shadow:0 0 0 2px rgba(var(--theme-rgb),.18),0 0 16px rgba(var(--theme-rgb),.2)}
+  @media(prefers-reduced-motion:reduce){.support-greeting.show{animation:none;opacity:1;transform:none}.bubble.ai.thinking::before,.thinking-dots i{animation:none}}
+
   .support-panel{position:fixed;left:22px;bottom:82px;width:min(380px,calc(100vw - 28px));height:520px;z-index:75;display:none;flex-direction:column;padding:14px}
   .support-panel.open{display:flex}.support-head{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 12px}.support-head button{background:none;border:0;color:var(--muted);font-size:1.35rem;cursor:pointer}
   .chat-log{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:10px 13px;border-radius:16px;font-size:.9rem;white-space:pre-wrap}.bubble.user{align-self:flex-end;background:var(--teal);color:#00231f}.bubble.ai{align-self:flex-start;background:rgba(255,255,255,.07);color:var(--text)}
@@ -586,6 +618,7 @@
 </div>
 
 <button class="support-fab" id="supportFab">💬 پشتیبانی و هوش مصنوعی</button>
+<div class="support-greeting" id="supportGreeting" role="status" aria-live="polite"></div>
 <div class="support-panel glass" id="supportPanel">
   <div class="support-head"><b>دستیار هوش مصنوعی روز</b><button id="closeSupport">×</button></div>
   <div class="chat-log" id="chatLog">
@@ -1120,6 +1153,25 @@ if(navToggle){
   }));
 }
 const supportPanel=$('#supportPanel');
+const supportGreeting=$('#supportGreeting');
+const supportGreetingText='سلام 👋 خوش اومدی به هوش مصنوعی روز. حالت چطوره؟ امروز دوست داری درباره‌ی کدوم هوش مصنوعی حرف بزنیم، آموزش پیدا کنیم یا سؤال دیگه‌ای بپرسی؟';
+let greetingTimer=null,typingTimer=null;
+function hideSupportGreeting(){
+  if(!supportGreeting || !supportGreeting.classList.contains('show')) return;
+  supportGreeting.classList.remove('show');supportGreeting.classList.add('hide');
+  clearTimeout(greetingTimer);clearInterval(typingTimer);
+  setTimeout(()=>{supportGreeting.classList.remove('hide');supportGreeting.textContent='';},320);
+}
+function showSupportGreeting(){
+  if(!supportGreeting || supportPanel.classList.contains('open')) return;
+  clearTimeout(greetingTimer);clearInterval(typingTimer);supportGreeting.textContent='';
+  supportGreeting.classList.remove('hide');supportGreeting.classList.add('show');let i=0;
+  typingTimer=setInterval(()=>{supportGreeting.textContent+=supportGreetingText.charAt(i++);if(i>=supportGreetingText.length)clearInterval(typingTimer);},32);
+  greetingTimer=setTimeout(hideSupportGreeting,10000);
+}
+window.addEventListener('load',()=>setTimeout(showSupportGreeting,900));
+document.addEventListener('pointerdown',event=>{if(supportGreeting?.classList.contains('show')&&!supportGreeting.contains(event.target)&&!$('#supportFab').contains(event.target))hideSupportGreeting();});
+window.addEventListener('scroll',hideSupportGreeting,{passive:true});
 function syncSupportViewport(){
   if(!supportPanel.classList.contains('open')||!window.visualViewport||!matchMedia('(max-width:700px)').matches)return;
   const vv=window.visualViewport;
@@ -1135,7 +1187,7 @@ function syncSupportViewport(){
 }
 function openSupportPanel(){supportPanel.classList.add('open');setTimeout(syncSupportViewport,80);}
 function closeSupportPanel(){supportPanel.classList.remove('open');supportPanel.style.top='';supportPanel.style.bottom='';supportPanel.style.height='';supportPanel.style.maxHeight='';}
-$('#supportFab').onclick=()=>supportPanel.classList.contains('open')?closeSupportPanel():openSupportPanel();
+$('#supportFab').onclick=()=>{hideSupportGreeting();supportPanel.classList.contains('open')?closeSupportPanel():openSupportPanel();};
 $('#closeSupport').onclick=closeSupportPanel;
 const chatInputEl=$('#chatInput');
 chatInputEl.addEventListener('focus',()=>setTimeout(syncSupportViewport,120));
@@ -1160,6 +1212,27 @@ function addBubble(text,who='ai',isMarkdown=false){
   $('#chatLog').scrollTop=$('#chatLog').scrollHeight;
   return d;
 }
+function plainAssistantText(value){const box=document.createElement('div');box.innerHTML=renderChatMarkdown(value||'');return (box.textContent||'').trim();}
+function speakAssistantText(value,button){
+  if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){addBubble('پخش صوتی در این مرورگر پشتیبانی نمی‌شود.','ai');return;}
+  const synth=window.speechSynthesis;
+  if(button?.classList.contains('is-speaking')){synth.cancel();button.classList.remove('is-speaking');button.textContent='🔊 شنیدن پاسخ';return;}
+  synth.cancel();document.querySelectorAll('.bubble-speak.is-speaking').forEach(b=>{b.classList.remove('is-speaking');b.textContent='🔊 شنیدن پاسخ';});
+  const textToRead=plainAssistantText(value);if(!textToRead)return;
+  const utterance=new SpeechSynthesisUtterance(textToRead);
+  const isPersian=/[\u0600-\u06FF]/.test(textToRead);utterance.lang=isPersian?'fa-IR':'en-US';utterance.rate=isPersian?0.92:1;utterance.pitch=1;
+  const voices=synth.getVoices();
+  if(voices.length){const preferred=isPersian?voices.find(v=>/^fa(-|$)/i.test(v.lang))||voices.find(v=>/persian|فارسی/i.test(v.name)):voices.find(v=>/^en(-|$)/i.test(v.lang));if(preferred)utterance.voice=preferred;}
+  utterance.onstart=()=>{if(button){button.classList.add('is-speaking');button.textContent='⏹ توقف پخش';}};
+  const reset=()=>{if(button){button.classList.remove('is-speaking');button.textContent='🔊 شنیدن پاسخ';}};utterance.onend=reset;utterance.onerror=reset;
+  synth.speak(utterance);
+}
+function addSpeakControl(bubble,value){
+  if(!bubble||bubble.querySelector('.bubble-speak'))return;
+  const btn=document.createElement('button');btn.type='button';btn.className='bubble-speak';btn.textContent='🔊 شنیدن پاسخ';btn.setAttribute('aria-label','پخش صوتی پاسخ دستیار');
+  btn.addEventListener('click',()=>speakAssistantText(value,btn));bubble.appendChild(btn);
+}
+addSpeakControl(document.querySelector('#chatLog .bubble.ai'), document.querySelector('#chatLog .bubble.ai')?.textContent||'');
 let chatHistory=[];
 function detectAssistantIntent(message){
   const m=normalizeFa(message);
@@ -1335,10 +1408,12 @@ async function extractOfficeText(file){
   return {name:file.name,text:text.slice(0,90000)};
 }
 async function sendAssistantRequest(message,attachments=[]){
-  const pending=addBubble(attachments.length?`در حال بارگذاری و بررسی ${attachments.length} فایل…`:'در حال بررسی…','ai');
+  const pending=addBubble('','ai');
+  pending.classList.add('thinking');
+  pending.innerHTML='<span class="thinking-label">در حال فکر کردن</span><span class="thinking-dots" aria-label="در حال پردازش"><i></i><i></i><i></i></span>';
   if(!CONFIG.aiApiUrl){
     const local=attachments.length?'برای تحلیل فایل باید نسخه آنلاین دستیار فعال باشد.':'**[حالت آفلاین — سرور دستیار تنظیم نشده]**\n\n'+assistantLocalReply(message);
-    pending.innerHTML=renderChatMarkdown(local);
+    pending.classList.remove('thinking');pending.innerHTML=renderChatMarkdown(local);addSpeakControl(pending,local);
     chatHistory.push({role:'assistant',text:local});
     return;
   }
@@ -1377,7 +1452,7 @@ async function sendAssistantRequest(message,attachments=[]){
       const reader=r.body.getReader();
       const decoder=new TextDecoder();
       let buf='', full='';
-      pending.textContent='';
+      pending.classList.remove('thinking');pending.textContent='';
       while(true){
         const {value,done}=await reader.read();
         if(done) break;
@@ -1405,12 +1480,13 @@ async function sendAssistantRequest(message,attachments=[]){
         return;
       }
       chatHistory.push({role:'assistant',text:full});
+      addSpeakControl(pending,full);
     }else{
       const j=await r.json();
       const ans=j?.answer||'';
       if(!ans){showChatError(pending,j?.error||'پاسخی دریافت نشد.',message,attachments);return;}
-      pending.innerHTML=renderChatMarkdown(ans);
-      chatHistory.push({role:'assistant',text:ans});
+      pending.classList.remove('thinking');pending.innerHTML=renderChatMarkdown(ans);
+      chatHistory.push({role:'assistant',text:ans});addSpeakControl(pending,ans);
     }
   }catch(e){
     const msg=e?.name==='AbortError'?'زمان پردازش به پایان رسید (Timeout).':(e?.message||'خطا در ارتباط با سرور دستیار. اتصال اینترنت را بررسی کن.');
