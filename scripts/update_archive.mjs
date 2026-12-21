@@ -482,6 +482,31 @@ function mergeNews(existing, incoming, cap = 30) {
   return out.slice(0, cap);
 }
 
+
+async function enqueueTelegramApproval(items, contentApiUrl, ingestSecret, siteUrl) {
+  if (!items.length) return { inserted: 0 };
+  const base = String(contentApiUrl || '').replace(/\/+$/, '');
+  if (!base || !ingestSecret) return { inserted: 0, skipped: true };
+  const candidates = items.map(item => {
+    const built = buildTelegramPayload(item, '', siteUrl);
+    return {
+      item_key: String(item.videoId || item.id || ''),
+      title: item.title || '',
+      caption: built.caption,
+      thumb: item.thumb || (item.videoId ? `https://img.youtube.com/vi/${encodeURIComponent(item.videoId)}/hqdefault.jpg` : ''),
+      site_url: built.siteLink,
+    };
+  }).filter(x => x.item_key);
+  const r = await fetch(`${base}/api/ingest/telegram`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Ingest-Secret': ingestSecret },
+    body: JSON.stringify({ items: candidates }),
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!r.ok) throw new Error(`Approval queue HTTP ${r.status}: ${(await r.text()).slice(0,300)}`);
+  return await r.json();
+}
+
 async function main() {
   const args = new Set(process.argv.slice(2));
   const dryRun = args.has('--dry-run');
@@ -512,33 +537,28 @@ async function main() {
   const counts = Object.fromEntries(Object.keys(PER_RUN_TARGETS).map(c => [c, mergedItems.filter(x => x.cat === c).length]));
   console.log(`[SUMMARY] videos=${mergedItems.length} ${JSON.stringify(counts)} | news=${mergedNews.length} | newly_added=${newItems.length} | pending_tg=${pendingQueue.length}`);
 
-  const tgToken = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
-  const tgChat = (process.env.TELEGRAM_CHAT_ID || '').trim();
   const toNotify = [...pendingQueue, ...newItems];
 
   if (dryRun) {
-    if (toNotify.length) {
-      await sendTelegramBatch(toNotify, 'DRY', 'DRY', process.env.SITE_URL, { dryRun: true });
-    }
-    console.log('[DRY-RUN] No files written and no live Telegram messages sent.');
+    console.log(`[DRY-RUN] ${toNotify.length} item(s) would be queued for manager approval; no live Telegram messages sent.`);
     return;
   }
 
-  let nextPending = pendingQueue;
-  if (tgToken && tgChat && toNotify.length) {
-    const res = await sendTelegramBatch(toNotify, tgToken, tgChat, process.env.SITE_URL, { dryRun: false });
-    nextPending = res.failed.filter(x => x.attempts <= 5);
-    console.log(`[TELEGRAM] sent=${res.sent.length} failed_queued=${nextPending.length}`);
-  } else if (newItems.length) {
-    const mergedPending = [...pendingQueue];
-    const pKeys = new Set(mergedPending.map(x => String(x.videoId || x.id)));
-    for (const it of newItems) {
-      const k = String(it.videoId || it.id);
-      if (!pKeys.has(k)) {
-        mergedPending.push({ id: it.id, videoId: it.videoId, title: it.title, caption: it.caption || '', channel: it.channel || '', thumb: it.thumb || '', pricingTier: it.pricingTier || null, attempts: 0 });
-      }
+  // انتشار مستقیم به کانال عمداً غیرفعال است. هر مورد ابتدا وارد صف تأیید مدیر می‌شود.
+  let nextPending = [];
+  const contentApiUrl = (process.env.CONTENT_API_URL || '').trim();
+  const ingestSecret = (process.env.CONTENT_INGEST_SECRET || '').trim();
+  if (toNotify.length && contentApiUrl && ingestSecret) {
+    try {
+      const result = await enqueueTelegramApproval(toNotify, contentApiUrl, ingestSecret, process.env.SITE_URL);
+      console.log(`[TELEGRAM-APPROVAL] queued=${result.inserted || 0}; direct publishing disabled.`);
+    } catch (e) {
+      console.warn(`[WARN] Approval queue failed: ${e.message}`);
+      nextPending = toNotify;
     }
-    nextPending = mergedPending;
+  } else if (toNotify.length) {
+    console.log('[INFO] CONTENT_API_URL / CONTENT_INGEST_SECRET not configured; keeping items in local pending queue.');
+    nextPending = toNotify;
   }
 
   await savePendingTelegram(nextPending);
