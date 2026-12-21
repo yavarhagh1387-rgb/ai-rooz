@@ -16,90 +16,49 @@ jobs:
   update-archive:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
-      - name: Set up Node.js 24
-        uses: actions/setup-node@v7
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '20'
 
-      - name: Verify YouTube API Key
-        env:
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: |
-          node --input-type=module <<'NODE'
-          const key = process.env.YOUTUBE_API_KEY;
-          if (!key) throw new Error('YouTube API Key missing');
-
-          const url = new URL('https://youtube.googleapis.com/youtube/v3/search');
-
-          url.search = new URLSearchParams({
-            part: 'snippet',
-            type: 'video',
-            maxResults: '1',
-            q: 'آموزش هوش مصنوعی فارسی',
-            key
-          });
-
-          const response = await fetch(url);
-          const data = await response.json();
-
-          if (!response.ok) {
-            console.error(data.error);
-            throw new Error(`YouTube API HTTP ${response.status}`);
-          }
-
-          console.log('YouTube API SUCCESS:', data.items?.length);
-          NODE
-
-      - name: Update archive
+      - name: Update data.json archive & Telegram queue
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SITE_URL: ${{ secrets.SITE_URL }}
+          CONTENT_API_URL: ${{ secrets.CONTENT_API_URL }}
+          CONTENT_INGEST_SECRET: ${{ secrets.CONTENT_INGEST_SECRET }}
         run: node scripts/update_archive.mjs
 
-      - name: Validate archive
+      - name: Validate data.json & pending_telegram.json
         run: |
           node -e "
-            const fs = require('fs');
-            const d = JSON.parse(fs.readFileSync('data.json','utf8'));
-
-            if (!Array.isArray(d.items) || !Array.isArray(d.news)) {
-              throw new Error('Invalid archive');
+            const fs=require('fs');
+            const d=JSON.parse(fs.readFileSync('data.json','utf8'));
+            if(!Array.isArray(d.items)||!Array.isArray(d.news)) throw new Error('Invalid data.json schema');
+            if(fs.existsSync('pending_telegram.json')) {
+              const p=JSON.parse(fs.readFileSync('pending_telegram.json','utf8'));
+              if(!Array.isArray(p)) throw new Error('Invalid pending_telegram.json schema');
             }
-
-            const counts = {};
-
-            for (const item of d.items) {
-              const cat = item.cat || 'unknown';
-              counts[cat] = (counts[cat] || 0) + 1;
-            }
-
-            console.log('TOTAL VIDEOS:', d.items.length);
-            console.log('CATEGORY COUNTS:', JSON.stringify(counts));
-            console.log('TOTAL NEWS:', d.news.length);
+            console.log('VALID:', d.items.length, 'items,', d.news.length, 'news');
           "
 
-      - name: Commit and push archive
+      - name: Commit and push updated archive & Telegram retry queue
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           git add data.json
-
           if [ -f pending_telegram.json ]; then
             git add pending_telegram.json
           fi
-
           if git diff --cached --quiet; then
-            echo "No archive changes."
+            echo "No changes to data.json or pending_telegram.json."
             exit 0
           fi
-
           git commit -m "chore(archive): daily AI Rooz update"
           git push
