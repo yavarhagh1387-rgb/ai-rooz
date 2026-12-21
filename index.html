@@ -8,23 +8,25 @@
 <meta name="author" content="آرمان">
 <meta name="theme-color" content="#05080a">
 <script>
-/* AI ROOZ: one simple automatic accent theme per page load */
+/* AI ROOZ: continuously varied accent hue (not limited to a fixed 7-color palette) */
 (function(){
-  const themes=['turquoise','emerald','ocean','violet','gold','red','orange'];
-  let previous='';
-  try { previous=localStorage.getItem('airooz-theme-last')||''; } catch(e) {}
-  const choices=themes.filter(t=>t!==previous);
-  const next=choices[Math.floor(Math.random()*choices.length)]||'turquoise';
-  document.documentElement.dataset.theme=themes.includes(previous)?previous:'turquoise';
-  window.__airoozNextTheme=next;
-  try { localStorage.setItem('airooz-theme-last',next); } catch(e) {}
-  document.addEventListener('DOMContentLoaded',()=>{
-    requestAnimationFrame(()=>{
-      document.documentElement.classList.add('theme-transition');
-      document.documentElement.dataset.theme=next;
-      setTimeout(()=>document.documentElement.classList.remove('theme-transition'),650);
-    });
-  },{once:true});
+  const root=document.documentElement;
+  let previous=-999, hue;
+  try { previous=Number(localStorage.getItem('airooz-theme-hue')||-999); } catch(e) {}
+  do { hue=Math.floor(Math.random()*360); } while(Math.abs(hue-previous)<24 || Math.abs(hue-previous)>336);
+  const rgb=(h,s,l)=>{
+    s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l);
+    const f=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)))));
+    return `${f(0)},${f(8)},${f(4)}`;
+  };
+  const accent=`hsl(${hue} 82% 62%)`, deep=`hsl(${hue} 78% 38%)`, light=`hsl(${hue} 95% 88%)`;
+  root.style.setProperty('--teal',accent);
+  root.style.setProperty('--teal-2',deep);
+  root.style.setProperty('--theme-rgb',rgb(hue,82,62));
+  root.style.setProperty('--theme-rgb-2',rgb(hue,78,38));
+  root.style.setProperty('--theme-light',light);
+  window.__airoozThemeHue=hue;
+  try { localStorage.setItem('airooz-theme-hue',String(hue)); } catch(e) {}
 })();
 </script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPgogIDxyYWRpYWxHcmFkaWVudCBpZD0ib3JiIiBjeD0iMzIlIiBjeT0iMjglIiByPSI3MiUiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWFmZmZmIi8+CiAgICA8c3RvcCBvZmZzZXQ9Ii4yOCIgc3RvcC1jb2xvcj0iIzlhZmZmNSIvPgogICAgPHN0b3Agb2Zmc2V0PSIuNjIiIHN0b3AtY29sb3I9IiMzNWU5ZGMiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4YWViYyIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPGZpbHRlciBpZD0iZ2xvdyIgeD0iLTEwMCUiIHk9Ii0xMDAlIiB3aWR0aD0iMzAwJSIgaGVpZ2h0PSIzMDAlIj4KICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjUiIHJlc3VsdD0iYmx1ciIvPgogICAgPGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJibHVyIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPgogIDwvZmlsdGVyPgo8L2RlZnM+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI5IiBmaWxsPSIjMDYxMDEzIi8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE5IiBmaWxsPSIjMjBlN2RjIiBvcGFjaXR5PSIuMjIiIGZpbHRlcj0idXJsKCNnbG93KSIvPgo8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMi41IiBmaWxsPSJ1cmwoI29yYikiIGZpbHRlcj0idXJsKCNnbG93KSIvPgo8L3N2Zz4=">
@@ -289,26 +291,70 @@
   .support-greeting.hide{visibility:visible;opacity:0;transform:scale(.1) rotate(-18deg);transition:opacity .24s ease,transform .32s cubic-bezier(.4,0,.8,.2);pointer-events:none}
   @keyframes greeting-liquid-pop{0%{opacity:0;transform:scale(.10) rotate(-18deg);filter:blur(8px)}55%{opacity:1;transform:scale(1.045) rotate(2deg);filter:blur(0)}78%{transform:scale(.985) rotate(-.6deg)}100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}}
 
-  /* نشانگر فکرکردن RGB؛ در همان حباب پاسخ دستیار، هم در پنل پشتیبانی و هم چت */
+  /* نشانگر فکرکردن: حباب ثابت می‌ماند؛ فقط هاله‌ی RGB روی قاب ۳۶۰ درجه می‌چرخد. */
   .bubble.ai{position:relative;isolation:isolate}
-  .bubble.ai.thinking{border:1px solid rgba(255,255,255,.16);background:rgba(20,25,36,.62);padding:12px 15px;overflow:visible;box-shadow:0 0 18px rgba(65,105,255,.10)}
-  .bubble.ai.thinking::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from 0deg,#ff315d,#ff9d36,#ffe34d,#43e68b,#27d8f2,#5275ff,#bc55ff,#ff315d);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ai-rgb-orbit 2.6s linear infinite;filter:drop-shadow(0 0 5px rgba(93,132,255,.62));pointer-events:none}
-  .thinking-label{display:inline-block;margin-inline-end:7px;color:rgba(245,248,255,.88);font-size:.86rem}
-  .thinking-dots{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;height:16px}
-  .thinking-dots i{display:block;width:5px;height:5px;border-radius:50%;background:#f2f5ff;box-shadow:0 0 7px rgba(255,255,255,.6);animation:ai-dot-bounce .85s ease-in-out infinite}
-  .thinking-dots i:nth-child(2){animation-delay:.13s}.thinking-dots i:nth-child(3){animation-delay:.26s}
+  .bubble.ai.thinking{
+    position:relative;isolation:isolate;overflow:visible;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(20,25,36,.94);
+    padding:12px 15px;
+    box-shadow:0 0 10px rgba(65,105,255,.12);
+  }
+  .bubble.ai.thinking::before{
+    content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;
+    background:conic-gradient(from 0deg,#ff315d 0deg,#ff9d36 52deg,#ffe34d 104deg,#43e68b 156deg,#27d8f2 208deg,#5275ff 260deg,#bc55ff 312deg,#ff315d 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    animation:ai-rgb-orbit 2.8s linear infinite;pointer-events:none;z-index:-1;
+    filter:drop-shadow(0 0 5px rgba(93,132,255,.55));z-index:0;
+  }
+  .thinking-label,.thinking-dots{position:relative;z-index:1}
+  .thinking-label{display:inline-block;margin-inline-end:7px;color:rgba(245,248,255,.92);font-size:.86rem}
+  .thinking-dots{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;height:17px}
+  .thinking-dots i{display:block;width:6px;height:6px;border-radius:50%;background:#f7fbff;box-shadow:0 0 8px rgba(255,255,255,.85);animation:ai-dot-bounce .78s ease-in-out infinite}
+  .thinking-dots i:nth-child(2){animation-delay:.16s}.thinking-dots i:nth-child(3){animation-delay:.32s}
   @keyframes ai-rgb-orbit{to{transform:rotate(360deg)}}
-  @keyframes ai-dot-bounce{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-6px);opacity:1}}
+  @keyframes ai-dot-bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-7px);opacity:1}}
   .bubble-speak{display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:5px 10px;border-radius:999px;border:1px solid rgba(var(--theme-rgb),.28);background:rgba(var(--theme-rgb),.10);color:var(--text);font-family:inherit;font-size:.75rem;font-weight:600;cursor:pointer}
   .bubble-speak:hover{background:rgba(var(--theme-rgb),.18)}
   .bubble-speak.is-speaking{box-shadow:0 0 0 2px rgba(var(--theme-rgb),.18),0 0 16px rgba(var(--theme-rgb),.2)}
-  @media(prefers-reduced-motion:reduce){.support-greeting.show{animation:none;opacity:1;transform:none}.bubble.ai.thinking::before,.thinking-dots i{animation:none}}
+  @media(prefers-reduced-motion:reduce){.support-greeting.show{animation:none;opacity:1;transform:none}.bubble.ai.thinking,.thinking-dots i{animation:none}}
 
   .support-panel{position:fixed;left:22px;bottom:82px;width:min(380px,calc(100vw - 28px));height:520px;z-index:75;display:none;flex-direction:column;padding:14px}
   .support-panel.open{display:flex}.support-head{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 12px}.support-head button{background:none;border:0;color:var(--muted);font-size:1.35rem;cursor:pointer}
   .chat-log{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:10px 13px;border-radius:16px;font-size:.9rem;white-space:pre-wrap}.bubble.user{align-self:flex-end;background:var(--teal);color:#00231f}.bubble.ai{align-self:flex-start;background:rgba(255,255,255,.07);color:var(--text)}
   .chat-compose{display:flex;gap:8px;padding-top:10px;align-items:center}.chat-compose input[type=text]{min-width:0;flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--text);font-family:inherit;border-radius:14px;padding:11px 12px;outline:none}.chat-compose button{border:0;border-radius:14px;background:var(--teal);padding:0 16px;font-family:inherit;font-weight:800;cursor:pointer;color:#00231f}.chat-compose .chat-attach{width:42px;min-width:42px;height:42px;padding:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--text);font-size:1.1rem}.chat-attachments{display:flex;flex-wrap:wrap;gap:6px;padding:7px 3px 0}.chat-file-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 8px;border-radius:10px;background:rgba(var(--theme-rgb),.09);border:1px solid rgba(var(--theme-rgb),.2);font-size:.75rem;color:var(--text)}.chat-file-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}.chat-file-chip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 2px}.chat-upload-note{font-size:.72rem;color:var(--muted);padding:4px 3px 0}.support-panel.drag-active{outline:2px dashed var(--teal);outline-offset:-8px}
   .pin-badge{display:inline-flex;align-items:center;gap:5px;color:#00231f;background:var(--teal);font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px;margin-inline-start:8px}
+
+  /* Compact assistant: clean composer; file upload is reserved for the dedicated assistant page. */
+  .support-panel:not(.assistant-page-mode) .chat-attach,
+  .support-panel:not(.assistant-page-mode) #chatFileInput,
+  .support-panel:not(.assistant-page-mode) .chat-attachments,
+  .support-panel:not(.assistant-page-mode) .chat-upload-note{display:none!important}
+  .chat-compose textarea#chatInput{min-width:0;flex:1;min-height:44px;max-height:38vh;resize:none;overflow-y:auto;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--text);font:inherit;font-size:16px;line-height:1.7;border-radius:14px;padding:9px 12px;outline:none;white-space:pre-wrap;overflow-wrap:anywhere}
+  .chat-compose textarea#chatInput:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(var(--theme-rgb),.10)}
+  .assistant-chat-mount{width:100%;}
+  .support-panel.assistant-page-mode{position:relative;inset:auto;width:100%;height:min(690px,calc(100dvh - 230px));min-height:480px;max-height:none;display:flex;margin:18px 0 28px;padding:18px;border-radius:28px;z-index:1;}
+  .support-panel.assistant-page-mode .chat-log{flex:1;min-height:220px;max-height:none;}
+  .support-panel.assistant-page-mode .chat-attach,
+  .support-panel.assistant-page-mode .chat-upload-note{display:block!important}
+  .support-panel.assistant-page-mode .chat-attachments{display:flex!important}
+  .support-panel.assistant-page-mode .chat-compose textarea#chatInput{max-height:24vh}
+  @media(max-width:640px){
+    .support-panel.assistant-page-mode{height:calc(100dvh - 205px);min-height:420px;margin:12px 0 22px;padding:12px;border-radius:22px}
+    .support-panel.assistant-page-mode .chat-compose{gap:6px;flex-wrap:wrap}
+    .support-panel.assistant-page-mode .chat-compose textarea#chatInput{flex-basis:100%;order:1}
+    .support-panel.assistant-page-mode .chat-compose .chat-attach{order:0}
+    .support-panel.assistant-page-mode .chat-compose .chat-mic{order:2}
+    .support-panel.assistant-page-mode .chat-compose #chatSend{order:3}
+  }
+  /* Each load gets a fresh, continuous accent hue and independently varied icon motion. */
+  @keyframes icon-drift-a{0%,100%{transform:translate3d(0,0,0) rotate(0)}35%{transform:translate3d(0,-3px,0) rotate(4deg)}70%{transform:translate3d(1px,1px,0) rotate(-3deg)}}
+  @keyframes icon-drift-b{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(9deg) scale(1.08)}}
+  @keyframes icon-drift-c{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-4px) scale(1.04)}65%{transform:translateY(2px) scale(.98)}}
+  .airooz-motion-icon{animation-name:icon-drift-a;animation-duration:var(--motion-duration,5s);animation-delay:var(--motion-delay,0s);animation-timing-function:ease-in-out;animation-iteration-count:infinite;transform-origin:center;will-change:transform}
+  .airooz-motion-icon.motion-b{animation-name:icon-drift-b}.airooz-motion-icon.motion-c{animation-name:icon-drift-c}
+
   .notice{padding:12px 15px;border-radius:16px;background:rgba(var(--theme-rgb),.08);border:1px solid rgba(var(--theme-rgb),.18);color:var(--muted);font-size:.86rem}
   @media(max-width:700px){.telegram-card{grid-template-columns:1fr;text-align:center}.telegram-card img{margin:auto}.telegram-actions{justify-content:center}.smart-search{flex-direction:column;align-items:stretch}.support-fab{left:14px;bottom:14px}.support-panel{left:14px;bottom:72px}}
   /* ---------- انیمیشن ظاهر شدن ---------- */
@@ -383,6 +429,7 @@
     <div class="links" id="siteLinks">
       <a href="#learn">آموزش‌ها</a>
       <a href="#news">اخبار</a>
+      <a href="#/assistant">گفت‌وگو با هوش مصنوعی</a>
       <a href="#/tools">مدل‌ها و ابزارها</a>
       <a href="#/special">آموزش‌های ویژه</a>
       <a href="#telegram">تلگرام</a>
@@ -503,6 +550,15 @@
     <div class="route-topbar glass">
       <button class="btn btn-ghost" id="routeHome" type="button">← بازگشت به خانه</button>
       <div><small id="routeEyebrow">هوش مصنوعی روز</small><h1 id="routeTitle">—</h1></div>
+    </div>
+
+    <div id="assistantRoute" class="route-page" hidden>
+      <div class="route-intro glass">
+        <span class="tag">دستیار هوشمند</span>
+        <h2>گفت‌وگو با هوش مصنوعی</h2>
+        <p>برای پرسش‌های متنی، بررسی فایل‌ها، تحلیل تصویر و ادامه مکالمه از این صفحه استفاده کن.</p>
+      </div>
+      <div id="assistantChatMount" class="assistant-chat-mount"></div>
     </div>
 
     <div id="specialRoute" class="route-page" hidden>
@@ -630,7 +686,7 @@
   <div class="chat-compose">
     <button class="chat-attach" id="chatAttach" type="button" title="پیوست فایل" aria-label="پیوست فایل">📎</button>
     <input id="chatFileInput" type="file" multiple hidden accept="image/*,audio/*,video/mp4,video/webm,video/quicktime,application/pdf,text/plain,text/markdown,text/csv,application/json,text/html,application/xml,application/rtf,.txt,.md,.csv,.json,.html,.htm,.xml,.rtf,.pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.mp3,.wav,.m4a,.aac,.ogg,.flac,.mp4,.webm,.mov,.mpeg,.mpg,.flv,.wmv,.3gp,.docx,.xlsx,.pptx,.odt,.ods,.odp">
-    <input id="chatInput" type="text" placeholder="سؤالت را بنویس…" autocomplete="off" enterkeyhint="send">
+    <textarea id="chatInput" rows="1" placeholder="سؤالت را بنویس…" autocomplete="off" enterkeyhint="send"></textarea>
     <button class="chat-mic" id="chatMic" type="button" title="تبدیل گفتار به متن" aria-label="شروع گفتار به متن">🎙️</button>
     <button id="chatSend" type="button">ارسال</button>
   </div>
@@ -1169,7 +1225,7 @@ function showSupportGreeting(){
   typingTimer=setInterval(()=>{supportGreeting.textContent+=supportGreetingText.charAt(i++);if(i>=supportGreetingText.length)clearInterval(typingTimer);},32);
   greetingTimer=setTimeout(hideSupportGreeting,10000);
 }
-window.addEventListener('load',()=>setTimeout(showSupportGreeting,900));
+window.addEventListener('load',()=>setTimeout(()=>{hideSupportGreeting();openSupportPanel();},1050),{once:true});
 document.addEventListener('pointerdown',event=>{if(supportGreeting?.classList.contains('show')&&!supportGreeting.contains(event.target)&&!$('#supportFab').contains(event.target))hideSupportGreeting();});
 window.addEventListener('scroll',hideSupportGreeting,{passive:true});
 function syncSupportViewport(){
@@ -1190,6 +1246,8 @@ function closeSupportPanel(){supportPanel.classList.remove('open');supportPanel.
 $('#supportFab').onclick=()=>{hideSupportGreeting();supportPanel.classList.contains('open')?closeSupportPanel():openSupportPanel();};
 $('#closeSupport').onclick=closeSupportPanel;
 const chatInputEl=$('#chatInput');
+function resizeChatInput(){chatInputEl.style.height='auto';chatInputEl.style.height=Math.min(chatInputEl.scrollHeight,Math.round(window.innerHeight*.38))+'px';}
+chatInputEl.addEventListener('input',resizeChatInput);resizeChatInput();
 chatInputEl.addEventListener('focus',()=>setTimeout(syncSupportViewport,120));
 chatInputEl.addEventListener('blur',()=>setTimeout(syncSupportViewport,220));
 if(window.visualViewport){window.visualViewport.addEventListener('resize',syncSupportViewport);window.visualViewport.addEventListener('scroll',syncSupportViewport);}
@@ -1213,19 +1271,54 @@ function addBubble(text,who='ai',isMarkdown=false){
   return d;
 }
 function plainAssistantText(value){const box=document.createElement('div');box.innerHTML=renderChatMarkdown(value||'');return (box.textContent||'').trim();}
+function getPersianVoice(){
+  const voices=window.speechSynthesis?.getVoices?.()||[];
+  return voices.find(v=>/^fa(-|_|$)/i.test(v.lang))||voices.find(v=>/persian|فارسی/i.test(v.name+' '+v.lang))||null;
+}
 function speakAssistantText(value,button){
-  if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){addBubble('پخش صوتی در این مرورگر پشتیبانی نمی‌شود.','ai');return;}
+  if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+    addBubble('پخش صوتی در این مرورگر پشتیبانی نمی‌شود. از Chrome یا Edge به‌روز استفاده کن.','ai');return;
+  }
   const synth=window.speechSynthesis;
   if(button?.classList.contains('is-speaking')){synth.cancel();button.classList.remove('is-speaking');button.textContent='🔊 شنیدن پاسخ';return;}
   synth.cancel();document.querySelectorAll('.bubble-speak.is-speaking').forEach(b=>{b.classList.remove('is-speaking');b.textContent='🔊 شنیدن پاسخ';});
   const textToRead=plainAssistantText(value);if(!textToRead)return;
-  const utterance=new SpeechSynthesisUtterance(textToRead);
-  const isPersian=/[\u0600-\u06FF]/.test(textToRead);utterance.lang=isPersian?'fa-IR':'en-US';utterance.rate=isPersian?0.92:1;utterance.pitch=1;
-  const voices=synth.getVoices();
-  if(voices.length){const preferred=isPersian?voices.find(v=>/^fa(-|$)/i.test(v.lang))||voices.find(v=>/persian|فارسی/i.test(v.name)):voices.find(v=>/^en(-|$)/i.test(v.lang));if(preferred)utterance.voice=preferred;}
-  utterance.onstart=()=>{if(button){button.classList.add('is-speaking');button.textContent='⏹ توقف پخش';}};
-  const reset=()=>{if(button){button.classList.remove('is-speaking');button.textContent='🔊 شنیدن پاسخ';}};utterance.onend=reset;utterance.onerror=reset;
-  synth.speak(utterance);
+  const isPersian=/[\u0600-\u06FF]/.test(textToRead);
+  let started=false;
+  const reset=()=>{if(button){button.classList.remove('is-speaking');button.textContent='🔊 شنیدن پاسخ';}};
+  const launch=()=>{
+    if(started)return;started=true;
+    const voice=isPersian?getPersianVoice():(synth.getVoices().find(v=>/^en(-|_|$)/i.test(v.lang))||null);
+    if(isPersian&&!voice){
+      addBubble('روی این دستگاه صدای فارسی نصب یا فعال نیست؛ برای جلوگیری از خواندن انگلیسی، پخش متوقف شد. یک صدای Persian / فارسی در تنظیمات سیستم نصب کن و صفحه را دوباره باز کن.','ai');return;
+    }
+    // قطعه‌بندی متن‌های بلند، تا موتور گفتار مرورگر وسط پاسخ متوقف نشود.
+    const chunks=textToRead.match(/[^.!؟?\n]+[.!؟?]?\s*/g)||[textToRead];
+    const queue=[];let part='';
+    for(const sentence of chunks){
+      if((part+sentence).length>190&&part){queue.push(part.trim());part='';}
+      part+=sentence;
+    }
+    if(part.trim())queue.push(part.trim());
+    let index=0;
+    const speakNext=()=>{
+      if(index>=queue.length){reset();return;}
+      const utterance=new SpeechSynthesisUtterance(queue[index++]);
+      utterance.lang=isPersian?'fa-IR':'en-US';utterance.rate=isPersian?.88:1;utterance.pitch=1;
+      if(voice)utterance.voice=voice;
+      utterance.onstart=()=>{if(button){button.classList.add('is-speaking');button.textContent='⏹ توقف پخش';}};
+      utterance.onend=speakNext;
+      utterance.onerror=()=>{reset();addBubble('پخش صدا با خطا مواجه شد. صدای انتخاب‌شده را در تنظیمات دستگاه بررسی کن.','ai');};
+      synth.speak(utterance);
+    };
+    speakNext();
+  };
+  // بعضی مرورگرها فهرست صداها را با تأخیر برمی‌گردانند.
+  if(isPersian&&!getPersianVoice()){
+    const onVoices=()=>{synth.removeEventListener?.('voiceschanged',onVoices);launch();};
+    synth.addEventListener?.('voiceschanged',onVoices);
+    setTimeout(()=>{synth.removeEventListener?.('voiceschanged',onVoices);launch();},1100);
+  }else launch();
 }
 function addSpeakControl(bubble,value){
   if(!bubble||bubble.querySelector('.bubble-speak'))return;
@@ -1499,13 +1592,13 @@ async function askAssistant(){
   const input=$('#chatInput'); const typed=input.value.trim(); const files=selectedChatFiles.slice();
   if(!typed&&!files.length)return;
   const message=typed||(files.length?'لطفاً فایل‌های پیوست‌شده را بررسی و محتوای آن‌ها را تحلیل کن.':'');
-  input.value=''; input.blur(); setTimeout(syncSupportViewport,220); selectedChatFiles=[]; renderChatAttachments();
+  input.value=''; input.style.height='44px'; input.blur(); setTimeout(syncSupportViewport,220); selectedChatFiles=[]; renderChatAttachments();
   const userText=files.length?`${message}\n\n📎 فایل‌های پیوست‌شده: ${files.map(f=>f.name).join('، ')}`:message;
   addBubble(userText,'user');
   chatHistory.push({role:'user',text:message});
   await sendAssistantRequest(message,files);
 }
-$('#chatSend').onclick=askAssistant; $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')askAssistant();});
+$('#chatSend').onclick=askAssistant; $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAssistant();}});
 let activeSpeechRecognition=null;
 $('#chatMic').addEventListener('click',()=>{
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1569,6 +1662,8 @@ function bindEffects(){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 
 renderToolChips();renderTools();
+// Give interface icons a fresh motion profile on every full page load.
+(()=>{const icons=[...document.querySelectorAll('svg,.logo i,.support-fab,.chat-mic,.chat-attach,.play,.lnk .ic,.date-pill b')];icons.forEach((el,index)=>{el.classList.add('airooz-motion-icon');const variant=['','motion-b','motion-c'][Math.floor(Math.random()*3)];if(variant)el.classList.add(variant);el.style.setProperty('--motion-duration',(3.4+Math.random()*5.8).toFixed(2)+'s');el.style.setProperty('--motion-delay',(-Math.random()*4).toFixed(2)+'s');});})();
 bindEffects();loadData();
 </script>
 
@@ -1587,13 +1682,25 @@ bindEffects();loadData();
     return data;
   };
   const authHeaders=(extra={})=>({Authorization:`Bearer ${sessionStorage.getItem('aiRoozAdminToken')||''}`,...extra});
+  const supportPanelEl=$id('supportPanel');
+  const returnCompactChat=()=>{if(supportPanelEl.parentElement!==document.body)document.body.appendChild(supportPanelEl);supportPanelEl.classList.remove('assistant-page-mode');supportPanelEl.classList.remove('open');};
   const showOnlyRoute = page => {
+    if(page!=='assistantRoute')returnCompactChat();
     document.querySelector('main#top').hidden=true;
     $id('routeShell').hidden=false;
-    ['specialRoute','toolsRoute','adminRoute'].forEach(id=>$id(id).hidden=id!==page);
+    ['assistantRoute','specialRoute','toolsRoute','adminRoute'].forEach(id=>$id(id).hidden=id!==page);
     scrollTo({top:0,behavior:'smooth'});
   };
-  const showHome = () => { document.querySelector('main#top').hidden=false; $id('routeShell').hidden=true; };
+  const showHome = () => { returnCompactChat();document.querySelector('main#top').hidden=false; $id('routeShell').hidden=true; };
+  function renderAssistantRoute(){
+    showOnlyRoute('assistantRoute');
+    $id('routeTitle').textContent='گفت‌وگو با هوش مصنوعی';
+    $id('routeEyebrow').textContent='پرسش، پاسخ و بررسی فایل';
+    const mount=$id('assistantChatMount');
+    if(supportPanelEl.parentElement!==mount)mount.appendChild(supportPanelEl);
+    supportPanelEl.classList.add('assistant-page-mode','open');
+    supportPanelEl.style.top='';supportPanelEl.style.bottom='';supportPanelEl.style.height='';supportPanelEl.style.maxHeight='';
+  }
   $id('routeHome').onclick=()=>{location.hash='#top';showHome();setTimeout(()=>document.querySelector('#top')?.scrollIntoView({behavior:'smooth'}),20)};
 
   async function renderSpecial(){
@@ -1663,7 +1770,7 @@ bindEffects();loadData();
   $id('chatSend').addEventListener('click',interceptFeedback,true);
   $id('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&feedbackIntent(e.currentTarget.value))interceptFeedback(e)},true);
 
-  async function handleRoute(){const h=location.hash;if(h==='#/special')return renderSpecial();if(h==='#/tools')return renderToolsRoute();if(h==='#/admin')return openAdmin();showHome();}
+  async function handleRoute(){const h=location.hash;if(h==='#/assistant')return renderAssistantRoute();if(h==='#/special')return renderSpecial();if(h==='#/tools')return renderToolsRoute();if(h==='#/admin')return openAdmin();showHome();}
   addEventListener('hashchange',handleRoute); handleRoute();
 })();
 </script>
