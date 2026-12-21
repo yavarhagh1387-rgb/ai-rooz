@@ -391,8 +391,10 @@
   @keyframes icon-drift-a{0%,100%{transform:translate3d(0,0,0) rotate(0)}35%{transform:translate3d(0,-3px,0) rotate(4deg)}70%{transform:translate3d(1px,1px,0) rotate(-3deg)}}
   @keyframes icon-drift-b{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(9deg) scale(1.08)}}
   @keyframes icon-drift-c{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-4px) scale(1.04)}65%{transform:translateY(2px) scale(.98)}}
-  .airooz-motion-icon{animation-name:icon-drift-a;animation-duration:var(--motion-duration,5s);animation-delay:var(--motion-delay,0s);animation-timing-function:ease-in-out;animation-iteration-count:infinite;transform-origin:center;will-change:transform}
-  .airooz-motion-icon.motion-b{animation-name:icon-drift-b}.airooz-motion-icon.motion-c{animation-name:icon-drift-c}
+  .airooz-motion-icon{transform-origin:center;will-change:transform;backface-visibility:hidden}
+  .fallback-glow{animation:ambientHueDrift 24s ease-in-out infinite alternate,ambientSpectrum 95s linear infinite}
+  @keyframes ambientSpectrum{from{filter:hue-rotate(0deg) saturate(1.08)}to{filter:hue-rotate(360deg) saturate(1.22)}}
+  @media(prefers-reduced-motion:reduce){.fallback-glow{animation:none}.airooz-motion-icon{animation:none!important}}
 
   .notice{padding:12px 15px;border-radius:16px;background:rgba(var(--theme-rgb),.08);border:1px solid rgba(var(--theme-rgb),.18);color:var(--muted);font-size:.86rem}
   @media(max-width:700px){.telegram-card{grid-template-columns:1fr;text-align:center}.telegram-card img{margin:auto}.telegram-actions{justify-content:center}.smart-search{flex-direction:column;align-items:stretch}.support-fab{left:14px;bottom:14px}.support-panel{left:14px;bottom:72px}}
@@ -1710,8 +1712,10 @@ function bindEffects(){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 
 renderToolChips();renderTools();
-// Give interface icons a fresh motion profile on every full page load.
-(()=>{const icons=[...document.querySelectorAll('svg,.logo i,.support-fab,.chat-mic,.chat-attach,.play,.lnk .ic,.date-pill b')];icons.forEach((el,index)=>{el.classList.add('airooz-motion-icon');const variant=['','motion-b','motion-c'][Math.floor(Math.random()*3)];if(variant)el.classList.add(variant);el.style.setProperty('--motion-duration',(3.4+Math.random()*5.8).toFixed(2)+'s');el.style.setProperty('--motion-delay',(-Math.random()*4).toFixed(2)+'s');});})();
+// Procedural motion: each icon receives its own randomized infinite trajectory on every visit.
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const icons=[...document.querySelectorAll('svg,.logo i,.support-fab,.chat-mic,.chat-attach,.play,.lnk .ic,.date-pill b')];const rnd=(a,b)=>a+Math.random()*(b-a);icons.forEach((el)=>{el.classList.add('airooz-motion-icon');const x=rnd(-5,5),y=rnd(-8,8),r=rnd(-13,13),sc=rnd(.97,1.08),sk=rnd(-3,3);const frames=[{transform:'translate3d(0,0,0) rotate(0deg) scale(1)'},{transform:`translate3d(${x}px,${-y}px,0) rotate(${r}deg) scale(${sc})`,offset:rnd(.22,.42)},{transform:`translate3d(${-x*.65}px,${y*.45}px,0) rotate(${-r*.72}deg) skew(${sk}deg) scale(${1+(1-sc)*.5})`,offset:rnd(.58,.78)},{transform:'translate3d(0,0,0) rotate(0deg) scale(1)'}];el.animate(frames,{duration:rnd(2600,10500),delay:rnd(-6500,0),iterations:Infinity,easing:['ease-in-out','cubic-bezier(.45,0,.55,1)','ease'][Math.floor(Math.random()*3)]});});})();
+// Keep the accent palette moving through the complete 360-degree spectrum without a fixed seven-theme list.
+(()=>{const root=document.documentElement;let h=Number(window.__airoozThemeHue)||Math.random()*360;const setHue=v=>{h=(v+360)%360;root.style.setProperty('--theme-hue',String(h));root.style.setProperty('--teal',`hsl(${h} 82% 62%)`);root.style.setProperty('--teal-2',`hsl(${h} 78% 38%)`);root.style.setProperty('--theme-light',`hsl(${h} 95% 88%)`);const f=(n)=>{const k=(n+h/30)%12,a=.82*.38;const l=.62;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,Math.min(9-k,1)))))};root.style.setProperty('--theme-rgb',`${f(0)},${f(8)},${f(4)}`);};let start=performance.now();const tick=now=>{const elapsed=(now-start)/1000;setHue((window.__airoozThemeHue||h)+elapsed*2.1);requestAnimationFrame(tick)};requestAnimationFrame(tick);})();
 bindEffects();loadData();
 </script>
 
