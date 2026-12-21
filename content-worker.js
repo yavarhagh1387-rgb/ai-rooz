@@ -70,7 +70,7 @@ export default {
       }
 
       if(url.pathname==='/api/admin/login' && request.method==='POST'){
-        const b=await parseJson(request);if(!env.ADMIN_PASSWORD || text(b.password)!==env.ADMIN_PASSWORD)return done(json({error:'رمز نادرست است'},401));return done(json({ok:true,token:await signToken(env)}));
+        const b=await parseJson(request), allowedEmail=text(env.ADMIN_EMAIL||'yavarhagh1387@gmail.com').toLowerCase(), email=text(b.email).toLowerCase();if(email!==allowedEmail || !env.ADMIN_PASSWORD || text(b.password)!==env.ADMIN_PASSWORD)return done(json({error:'ایمیل یا رمز نادرست است'},401));return done(json({ok:true,token:await signToken(env)}));
       }
       if(url.pathname.startsWith('/api/admin/') && !(await needAdmin(request,env)))return done(json({error:'Unauthorized'},401));
 

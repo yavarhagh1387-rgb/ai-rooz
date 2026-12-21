@@ -446,9 +446,10 @@
       <div id="adminLoginBox" class="admin-login glass">
         <span class="tag">فقط مدیر</span>
         <h2>پنل مدیریت هوش مصنوعی روز</h2>
-        <p>رمز مدیریت فقط برای ورود مدیر است و در مرورگر ذخیره دائمی نمی‌شود.</p>
+        <p>ورود مدیریت فقط برای حساب مدیر مجاز است.</p>
         <div class="admin-login-row">
-          <input id="adminPassword" type="password" placeholder="رمز مدیریت">
+          <input id="adminEmail" type="email" inputmode="email" autocomplete="username" placeholder="ایمیل مدیر">
+          <input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز مدیریت">
           <button class="btn btn-primary" id="adminLoginBtn" type="button">ورود</button>
         </div>
         <p class="admin-msg" id="adminLoginMsg"></p>
@@ -553,7 +554,6 @@
   <div class="wrap">
     <div class="line"></div>
     © <span id="year"></span> — طراحی و مدیریت: <span id="authorName">آرمان</span>
-    <button type="button" class="admin-footer-link" id="openAdminFromFooter">پنل مدیریت</button>
   </div>
 </footer>
 
@@ -1405,7 +1405,6 @@ bindEffects();loadData();
   };
   const showHome = () => { document.querySelector('main#top').hidden=false; $id('routeShell').hidden=true; };
   $id('routeHome').onclick=()=>{location.hash='#top';showHome();setTimeout(()=>document.querySelector('#top')?.scrollIntoView({behavior:'smooth'}),20)};
-  $id('openAdminFromFooter').onclick=()=>{ location.hash='#/admin'; };
 
   async function renderSpecial(){
     showOnlyRoute('specialRoute'); $id('routeTitle').textContent='آموزش‌های ویژه'; $id('routeEyebrow').textContent='محتوای اختصاصی';
@@ -1440,7 +1439,7 @@ bindEffects();loadData();
   const adminToken=()=>sessionStorage.getItem('aiRoozAdminToken')||'';
   function setAdminLoggedIn(ok){$id('adminLoginBox').hidden=ok;$id('adminDashboard').hidden=!ok;if(ok){loadAdminContent();loadAdminFeedback();loadAdminTools();loadTelegramQueue();}}
   async function openAdmin(){showOnlyRoute('adminRoute');$id('routeTitle').textContent='پنل مدیریت';$id('routeEyebrow').textContent='فقط مدیر';setAdminLoggedIn(Boolean(adminToken()));}
-  $id('adminLoginBtn').onclick=async()=>{const msg=$id('adminLoginMsg');msg.textContent='در حال ورود…';try{const d=await api('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$id('adminPassword').value})});sessionStorage.setItem('aiRoozAdminToken',d.token);$id('adminPassword').value='';msg.textContent='';setAdminLoggedIn(true)}catch(e){msg.textContent=e.message==='CONTENT_API_NOT_CONFIGURED'?'ابتدا سرویس محتوای Cloudflare را راه‌اندازی کن.':'رمز مدیریت درست نیست یا سرویس در دسترس نیست.'}};
+  $id('adminLoginBtn').onclick=async()=>{const msg=$id('adminLoginMsg');msg.textContent='در حال ورود…';try{const email=$id('adminEmail').value.trim().toLowerCase();const d=await api('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:$id('adminPassword').value})});sessionStorage.setItem('aiRoozAdminToken',d.token);$id('adminPassword').value='';msg.textContent='';setAdminLoggedIn(true)}catch(e){msg.textContent=e.message==='CONTENT_API_NOT_CONFIGURED'?'ابتدا سرویس محتوای Cloudflare را راه‌اندازی کن.':'ایمیل یا رمز مدیریت درست نیست.'}};
   $id('adminLogout').onclick=()=>{sessionStorage.removeItem('aiRoozAdminToken');setAdminLoggedIn(false)};
   $id('adminTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;$id('adminTabs').querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('[data-admin-panel]').forEach(p=>p.hidden=p.dataset.adminPanel!==b.dataset.tab)});
 
