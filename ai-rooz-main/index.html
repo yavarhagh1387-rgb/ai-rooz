@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هوش مصنوعی روز</title>
+<meta name="description" content="اخبار، ویدیوها و آموزش‌های روزانه‌ی فارسی دنیای هوش مصنوعی">
+<meta name="author" content="آرمان">
+<meta name="theme-color" content="#05080a">
+<script>
+/* AI ROOZ: fresh, algorithmic accent colors on every visit (360° hue + varied saturation/lightness). */
+(function(){
+  const root=document.documentElement;
+  let previous=null, hue=0;
+  try {
+    const stored=localStorage.getItem('airooz-theme-hue');
+    const parsed=stored===null?NaN:Number(stored);
+    if(Number.isFinite(parsed) && parsed>=0 && parsed<360) previous=parsed;
+  } catch(e) {}
+  hue=Math.floor(Math.random()*360);
+  if(previous!==null){
+    let tries=0;
+    while(tries++<24){
+      const raw=Math.abs(hue-previous);
+      const distance=Math.min(raw,360-raw);
+      if(distance>=28) break;
+      hue=Math.floor(Math.random()*360);
+    }
+  }
+  const saturation=68+Math.floor(Math.random()*23); // 68–90%
+  const lightness=55+Math.floor(Math.random()*10);  // 55–64%
+  const deepLightness=31+Math.floor(Math.random()*9);
+  const lightLightness=84+Math.floor(Math.random()*8);
+  const rgb=(h,s,l)=>{
+    s/=100;l/=100;
+    const k=n=>(n+h/30)%12;
+    const a=s*Math.min(l,1-l);
+    const f=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)))));
+    return `${f(0)},${f(8)},${f(4)}`;
+  };
+  const accent=`hsl(${hue} ${saturation}% ${lightness}%)`;
+  const deep=`hsl(${hue} ${Math.max(60,saturation-5)}% ${deepLightness}%)`;
+  const light=`hsl(${hue} ${Math.min(98,saturation+7)}% ${lightLightness}%)`;
+  root.style.setProperty('--teal',accent);
+  root.style.setProperty('--teal-2',deep);
+  root.style.setProperty('--theme-rgb',rgb(hue,saturation,lightness));
+  root.style.setProperty('--theme-rgb-2',rgb(hue,Math.max(60,saturation-5),deepLightness));
+  root.style.setProperty('--theme-light',light);
+  root.style.setProperty('--airooz-hue',String(hue));
+  window.__airoozThemeHue=hue;
+  try { localStorage.setItem('airooz-theme-hue',String(hue)); } catch(e) {}
+})();</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPgogIDxyYWRpYWxHcmFkaWVudCBpZD0ib3JiIiBjeD0iMzIlIiBjeT0iMjglIiByPSI3MiUiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWFmZmZmIi8+CiAgICA8c3RvcCBvZmZzZXQ9Ii4yOCIgc3RvcC1jb2xvcj0iIzlhZmZmNSIvPgogICAgPHN0b3Agb2Zmc2V0PSIuNjIiIHN0b3AtY29sb3I9IiMzNWU5ZGMiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4YWViYyIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPGZpbHRlciBpZD0iZ2xvdyIgeD0iLTEwMCUiIHk9Ii0xMDAlIiB3aWR0aD0iMzAwJSIgaGVpZ2h0PSIzMDAlIj4KICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjUiIHJlc3VsdD0iYmx1ciIvPgogICAgPGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJibHVyIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPgogIDwvZmlsdGVyPgo8L2RlZnM+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI5IiBmaWxsPSIjMDYxMDEzIi8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE5IiBmaWxsPSIjMjBlN2RjIiBvcGFjaXR5PSIuMjIiIGZpbHRlcj0idXJsKCNnbG93KSIvPgo8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMi41IiBmaWxsPSJ1cmwoI29yYikiIGZpbHRlcj0idXJsKCNnbG93KSIvPgo8L3N2Zz4=">
+<link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPgogIDxyYWRpYWxHcmFkaWVudCBpZD0ib3JiIiBjeD0iMzIlIiBjeT0iMjglIiByPSI3MiUiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWFmZmZmIi8+CiAgICA8c3RvcCBvZmZzZXQ9Ii4yOCIgc3RvcC1jb2xvcj0iIzlhZmZmNSIvPgogICAgPHN0b3Agb2Zmc2V0PSIuNjIiIHN0b3AtY29sb3I9IiMzNWU5ZGMiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4YWViYyIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPGZpbHRlciBpZD0iZ2xvdyIgeD0iLTEwMCUiIHk9Ii0xMDAlIiB3aWR0aD0iMzAwJSIgaGVpZ2h0PSIzMDAlIj4KICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjUiIHJlc3VsdD0iYmx1ciIvPgogICAgPGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJibHVyIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPgogIDwvZmlsdGVyPgo8L2RlZnM+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI5IiBmaWxsPSIjMDYxMDEzIi8+CjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE5IiBmaWxsPSIjMjBlN2RjIiBvcGFjaXR5PSIuMjIiIGZpbHRlcj0idXJsKCNnbG93KSIvPgo8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMi41IiBmaWxsPSJ1cmwoI29yYikiIGZpbHRlcj0idXJsKCNnbG93KSIvPgo8L3N2Zz4=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04070a;
+    --teal:#2de2cf;
+    --teal-2:#0fb9a8;
+    --teal-dim:rgba(var(--theme-rgb),.14);
+    --theme-rgb:45,226,207;
+    --theme-rgb-2:15,185,168;
+    --theme-light:#b8fff7;
+    --text:#e9f6f5;
+    --muted:#8fa7a6;
+    --radius:26px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark}
+  body{
+    font-family:'Vazirmatn',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.9;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--teal);color:#001a17}
+  /* ---------- پس‌زمینه سه‌بعدی ---------- */
+  #bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
+  .fallback-glow{
+    position:fixed;inset:0;z-index:-3;
+    background:
+      radial-gradient(600px 400px at 20% 30%,rgba(var(--theme-rgb),.18),transparent 70%),
+      radial-gradient(500px 500px at 85% 80%,rgba(var(--theme-rgb-2),.12),transparent 70%),
+      var(--bg);
+  }
+  .vignette{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.65) 100%);
+  }
+  /* ---------- شیشه مایع ---------- */
+  .glass{
+    --mx:50%;--my:0%;
+    position:relative;
+    background:
+      linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(var(--theme-rgb),.05));
+    -webkit-backdrop-filter:blur(22px) saturate(170%) brightness(1.05);
+    backdrop-filter:blur(22px) saturate(170%) brightness(1.05);
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:var(--radius);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.28),
+      inset 0 -1px 0 rgba(0,0,0,.5),
+      inset 0 0 30px rgba(var(--theme-rgb),.04),
+      0 24px 60px -20px rgba(0,0,0,.8);
+    overflow:hidden;
+    transition:transform .25s ease,border-color .3s ease,box-shadow .3s ease;
+  }
+  .glass::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(260px circle at var(--mx) var(--my),rgba(var(--theme-rgb),.20),transparent 70%);
+    opacity:0;transition:opacity .3s;
+  }
+  .glass:hover::before{opacity:1}
+  .glass:hover{border-color:rgba(var(--theme-rgb),.35)}
+  .glass::after{
+    content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
+    opacity:.6;pointer-events:none;
+  }
+  .tilt{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  /* ---------- چیدمان ---------- */
+  .wrap{width:min(1120px,92%);margin-inline:auto}
+  section{padding:90px 0}
+  /* ---------- هدر ---------- */
+  header{
+    position:fixed;top:16px;left:0;right:0;z-index:50;
+    display:flex;justify-content:center;pointer-events:none;
+  }
+  nav{
+    pointer-events:auto;
+    display:flex;align-items:center;gap:28px;
+    padding:10px 14px 10px 26px;
+    border-radius:999px;
+    width:min(760px,92%);
+    justify-content:space-between;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .logo i{
+    width:12px;height:12px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,var(--theme-light),var(--teal) 50%,var(--teal-2));
+    box-shadow:0 0 14px var(--teal);
+  }
+  .links{display:flex;gap:6px}
+  .links a{
+    padding:7px 16px;border-radius:999px;font-size:.92rem;color:var(--muted);
+    transition:.25s;
+  }
+  .links a:hover{color:var(--text);background:var(--teal-dim)}
+  /* ---------- هیرو ---------- */
+  .hero{
+    min-height:100svh;display:flex;align-items:center;padding-top:110px;
+  }
+  .hero-inner{max-width:620px}
+  .date-pill{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:6px 18px;border-radius:999px;font-size:.9rem;color:var(--teal);
+    margin-bottom:26px;
+  }
+  .date-pill b{
+    width:8px;height:8px;border-radius:50%;background:var(--teal);
+    box-shadow:0 0 0 0 var(--teal);animation:pulse 2s infinite;
+  }
+  @keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  h1{
+    font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;line-height:1.35;letter-spacing:-.5px;
+  }
+  .grad{
+    background:linear-gradient(120deg,var(--theme-light),var(--teal) 45%,var(--teal-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--muted);font-size:1.12rem;margin:22px 0 38px;max-width:480px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 30px;border-radius:999px;font-weight:700;font-size:.98rem;
+    transition:.3s;cursor:pointer;border:0;font-family:inherit;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#00231f;
+    box-shadow:0 10px 40px -10px var(--teal),inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 50px -8px var(--teal)}
+  .btn-ghost{margin-inline-start:12px;color:var(--text);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+  .scroll-hint{
+    position:absolute;bottom:30px;left:50%;translate:-50% 0;
+    width:26px;height:42px;border-radius:20px;border:1.5px solid rgba(255,255,255,.25);
+  }
+  .scroll-hint::after{
+    content:"";position:absolute;top:8px;left:50%;width:3px;height:8px;margin-left:-1.5px;
+    border-radius:3px;background:var(--teal);animation:wheel 1.8s infinite;
+  }
+  @keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+  /* ---------- تیتر بخش‌ها ---------- */
+  .sec-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:38px}
+  .sec-head h2{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800}
+  .sec-head small{display:block;color:var(--teal);font-size:.85rem;font-weight:500;margin-bottom:4px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    font-family:inherit;font-size:.88rem;color:var(--muted);cursor:pointer;
+    padding:7px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.03);transition:.25s;
+  }
+  .chip:hover{color:var(--text)}
+  .chip.active{background:var(--teal);color:#00231f;border-color:var(--teal);font-weight:700}
+  /* ---------- اخبار ---------- */
+  .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .card{padding:28px;display:flex;flex-direction:column;gap:14px;min-height:230px}
+  .tag{
+    align-self:flex-start;font-size:.78rem;color:var(--teal);
+    padding:2px 12px;border-radius:999px;background:var(--teal-dim);
+  }
+  .card h3{font-size:1.15rem;line-height:1.7;font-weight:700}
+  .card p{color:var(--muted);font-size:.93rem;flex:1}
+  .meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);
+    padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+  .meta .go{color:var(--teal);display:flex;gap:6px;align-items:center;transition:.25s}
+  .card:hover .go{gap:12px}
+  .featured{
+    grid-column:1/-1;padding:44px;min-height:280px;justify-content:center;
+    background:
+      radial-gradient(500px 250px at 10% 0%,rgba(var(--theme-rgb),.16),transparent 70%),
+      linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+  }
+  .featured h3{font-size:clamp(1.4rem,3vw,2rem);max-width:760px}
+  .featured p{font-size:1.02rem;max-width:700px}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+  /* ---------- ویدیو ---------- */
+  .video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .video-grid>*{min-width:0}
+  @media(max-width:900px){.news-grid,.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.news-grid,.video-grid{grid-template-columns:minmax(0,1fr)}}
+  .video{padding:14px}
+  .thumb{
+    position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;cursor:pointer;background:#0a1413;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;filter:saturate(.9) brightness(.85)}
+  .video:hover .thumb img{transform:scale(1.06)}
+  .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .play{
+    position:absolute;top:50%;left:50%;translate:-50% -50%;
+    width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px rgba(0,0,0,.5),0 0 30px rgba(var(--theme-rgb),.3);
+    transition:.3s;
+  }
+  .thumb:hover .play{scale:1.12;background:rgba(var(--theme-rgb),.35)}
+  .play svg{width:24px;height:24px;fill:#fff;margin-right:-3px}
+  .video h3{font-size:1rem;margin:16px 8px 4px}
+  .video span{display:block;margin:0 8px 8px;color:var(--muted);font-size:.85rem}
+  /* ---------- آموزش‌های روزانه ---------- */
+  .learn-card .vtag{
+    position:absolute;top:10px;right:10px;z-index:2;font-size:.74rem;color:#00231f;font-weight:700;
+    padding:1px 12px;border-radius:999px;background:var(--teal);
+  }
+  .learn-card .vcap{
+    margin:0 8px 6px;color:var(--muted);font-size:.86rem;line-height:1.8;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .learn-card.hl{border-color:var(--teal);box-shadow:0 0 0 2px rgba(var(--theme-rgb),.45),0 24px 60px -20px rgba(0,0,0,.8)}
+  .updated{margin-top:26px;text-align:center;color:var(--muted);font-size:.82rem}
+  /* ---------- لینک‌ها ---------- */
+  .link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .lnk{padding:24px;display:flex;align-items:center;gap:16px}
+  .lnk .ic{
+    flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+    background:var(--teal-dim);color:var(--teal);font-weight:800;font-size:1.1rem;
+    border:1px solid rgba(var(--theme-rgb),.25);
+  }
+  .lnk h4{font-size:1rem}
+  .lnk p{font-size:.84rem;color:var(--muted);line-height:1.6}
+  /* ---------- فوتر ---------- */
+  footer{padding:50px 0 60px;text-align:center;color:var(--muted);font-size:.88rem}
+  footer .line{height:1px;background:linear-gradient(90deg,transparent,rgba(var(--theme-rgb),.4),transparent);margin-bottom:30px}
+  /* ---------- جست‌وجو، تلگرام و شخصی‌سازی ---------- */
+  .smart-search{padding:18px;display:flex;gap:12px;align-items:center}
+  .smart-search input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);color:var(--text);font-family:inherit;font-size:1rem;border-radius:18px;padding:14px 18px;outline:none}
+  .smart-search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(var(--theme-rgb),.08)}
+  .smart-search button{flex:none}
+  .telegram-card{padding:22px;display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
+  .telegram-card img{width:150px;height:150px;object-fit:cover;border-radius:24px;border:1px solid rgba(var(--theme-rgb),.25)}
+  .telegram-card h3{font-size:1.35rem;margin-bottom:8px}.telegram-card p{color:var(--muted);margin-bottom:18px}
+  .telegram-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .support-fab{position:fixed;left:22px;bottom:22px;z-index:70;border:0;border-radius:999px;padding:13px 18px;font-family:inherit;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#00231f;box-shadow:0 14px 40px -12px var(--teal)}
+
+  /* حباب خوش‌آمدگویی Liquid Glass؛ دکمه شناور اصلی بدون تغییر */
+  .support-greeting{
+    position:fixed;left:22px;bottom:91px;z-index:74;width:min(350px,calc(100vw - 44px));
+    padding:20px 20px 18px;direction:rtl;text-align:right;line-height:2;font-size:.93rem;font-weight:600;color:#f4fbff;
+    background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(225,244,255,.12) 42%,rgba(12,105,196,.27));
+    border:1px solid rgba(255,255,255,.42);border-radius:27px 27px 27px 12px;
+    box-shadow:0 22px 65px rgba(0,12,35,.34),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(50,164,255,.12);
+    -webkit-backdrop-filter:blur(24px) saturate(175%);backdrop-filter:blur(24px) saturate(175%);
+    transform:scale(.10) rotate(-18deg);transform-origin:18px calc(100% + 10px);opacity:0;visibility:hidden;pointer-events:none;isolation:isolate;overflow:visible;
+  }
+  .support-greeting::before{content:"✦  دستیار هوش مصنوعی روز";display:block;width:max-content;max-width:100%;margin:0 0 9px auto;padding:4px 11px;border-radius:999px;color:#eaf7ff;font-size:.72rem;font-weight:800;background:linear-gradient(110deg,rgba(0,133,255,.34),rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  .support-greeting::after{content:"";position:absolute;left:17px;bottom:-10px;width:21px;height:21px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(27,135,220,.28));border-left:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35);transform:rotate(-45deg);border-radius:0 0 0 6px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);z-index:-1}
+  .support-greeting.show{visibility:visible;opacity:1;pointer-events:auto;animation:greeting-liquid-pop .78s cubic-bezier(.16,1.18,.28,1) forwards}
+  .support-greeting.hide{visibility:visible;opacity:0;transform:scale(.1) rotate(-18deg);transition:opacity .24s ease,transform .32s cubic-bezier(.4,0,.8,.2);pointer-events:none}
+  @keyframes greeting-liquid-pop{0%{opacity:0;transform:scale(.10) rotate(-18deg);filter:blur(8px)}55%{opacity:1;transform:scale(1.045) rotate(2deg);filter:blur(0)}78%{transform:scale(.985) rotate(-.6deg)}100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}}
+
+  /* نشانگر انتظار: خود حباب و گوشه‌ها کاملاً ثابت‌اند؛ فقط رنگ نور روی حاشیه ۳۶۰ درجه حرکت می‌کند. */
+  @property --ai-orbit-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+  .bubble.ai{position:relative;isolation:isolate}
+  .bubble.ai.thinking{
+    position:relative;isolation:isolate;overflow:visible;
+    border:1.5px solid transparent;
+    border-radius:18px;
+    background:
+      linear-gradient(rgba(20,25,36,.97),rgba(20,25,36,.97)) padding-box,
+      conic-gradient(from var(--ai-orbit-angle),#ff315d,#ff9d36,#ffe34d,#43e68b,#27d8f2,#5275ff,#bc55ff,#ff315d) border-box;
+    padding:12px 15px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.045),0 0 18px rgba(var(--theme-rgb),.13);
+    animation:ai-rgb-orbit 3.4s linear infinite;
+  }
+  .bubble.ai.thinking::after{
+    content:"";position:absolute;inset:-4px;border-radius:inherit;
+    background:conic-gradient(from var(--ai-orbit-angle),#ff315d,#ff9d36,#ffe34d,#43e68b,#27d8f2,#5275ff,#bc55ff,#ff315d);
+    filter:blur(10px);opacity:.42;z-index:-1;pointer-events:none;
+  }
+  .thinking-label,.thinking-dots{position:relative;z-index:1}
+  .thinking-label{display:inline-block;margin-inline-end:7px;color:rgba(245,248,255,.92);font-size:.86rem}
+  .thinking-dots{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;height:17px}
+  .thinking-dots i{display:block;width:6px;height:6px;border-radius:50%;background:#f7fbff;box-shadow:0 0 8px rgba(255,255,255,.85);animation:ai-dot-bounce .78s ease-in-out infinite}
+  .thinking-dots i:nth-child(2){animation-delay:.16s}.thinking-dots i:nth-child(3){animation-delay:.32s}
+  @keyframes ai-rgb-orbit{to{--ai-orbit-angle:360deg}}
+  @keyframes ai-dot-bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-7px);opacity:1}}
+  .bubble-speak{display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:5px 10px;border-radius:999px;border:1px solid rgba(var(--theme-rgb),.28);background:rgba(var(--theme-rgb),.10);color:var(--text);font-family:inherit;font-size:.75rem;font-weight:600;cursor:pointer}
+  .bubble-speak:hover{background:rgba(var(--theme-rgb),.18)}
+  .bubble-speak.is-speaking{box-shadow:0 0 0 2px rgba(var(--theme-rgb),.18),0 0 16px rgba(var(--theme-rgb),.2)}
+  @media(prefers-reduced-motion:reduce){.support-greeting.show{animation:none;opacity:1;transform:none}.support-panel.open,.support-panel.open .chat-log .bubble.ai:first-child{animation:none!important}.bubble.ai.thinking,.thinking-dots i{animation:none}}
+
+  .support-panel{position:fixed;left:22px;bottom:82px;width:min(380px,calc(100vw - 28px));height:520px;z-index:75;display:none;flex-direction:column;padding:14px;transform-origin:bottom left}
+  .support-panel.open{display:flex;animation:support-panel-arrive .68s cubic-bezier(.18,.82,.22,1) both}
+  .support-panel.open .chat-log .bubble.ai:first-child{animation:support-welcome-arrive .72s .18s cubic-bezier(.18,.82,.22,1) both}
+  @keyframes support-panel-arrive{0%{opacity:0;transform:translate3d(0,24px,0) scale(.94);filter:blur(8px)}72%{opacity:1;transform:translate3d(0,-3px,0) scale(1.012);filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+  @keyframes support-welcome-arrive{0%{opacity:0;transform:translateY(10px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  .support-head{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 12px}.support-head button{background:none;border:0;color:var(--muted);font-size:1.35rem;cursor:pointer}
+  .chat-log{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:10px 13px;border-radius:16px;font-size:.9rem;white-space:pre-wrap}.bubble.user{align-self:flex-end;background:var(--teal);color:#00231f}.bubble.ai{align-self:flex-start;background:rgba(255,255,255,.07);color:var(--text)}
+  .chat-compose{display:flex;gap:8px;padding-top:10px;align-items:center}.chat-compose input[type=text]{min-width:0;flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--text);font-family:inherit;border-radius:14px;padding:11px 12px;outline:none}.chat-compose button{border:0;border-radius:14px;background:var(--teal);padding:0 16px;font-family:inherit;font-weight:800;cursor:pointer;color:#00231f}.chat-compose .chat-attach{width:42px;min-width:42px;height:42px;padding:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--text);font-size:1.1rem}.chat-attachments{display:flex;flex-wrap:wrap;gap:6px;padding:7px 3px 0}.chat-file-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 8px;border-radius:10px;background:rgba(var(--theme-rgb),.09);border:1px solid rgba(var(--theme-rgb),.2);font-size:.75rem;color:var(--text)}.chat-file-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}.chat-file-chip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 2px}.chat-upload-note{font-size:.72rem;color:var(--muted);padding:4px 3px 0}.support-panel.drag-active{outline:2px dashed var(--teal);outline-offset:-8px}
+  .pin-badge{display:inline-flex;align-items:center;gap:5px;color:#00231f;background:var(--teal);font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px;margin-inline-start:8px}
+
+  /* Compact assistant: clean composer; file upload is reserved for the dedicated assistant page. */
+  .support-panel:not(.assistant-page-mode) .chat-attach,
+  .support-panel:not(.assistant-page-mode) #chatFileInput,
+  .support-panel:not(.assistant-page-mode) .chat-attachments,
+  .support-panel:not(.assistant-page-mode) .chat-upload-note{display:none!important}
+  .chat-compose textarea#chatInput{min-width:0;flex:1;min-height:44px;max-height:42vh;resize:none;overflow-y:auto;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--text);font:inherit;font-size:16px;line-height:1.7;border-radius:14px;padding:9px 12px;outline:none;white-space:pre-wrap;overflow-wrap:anywhere}
+  .chat-compose textarea#chatInput:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(var(--theme-rgb),.10)}
+  .assistant-chat-mount{width:100%;}
+  .support-panel.assistant-page-mode{position:relative;inset:auto;width:100%;height:min(690px,calc(100dvh - 230px));min-height:480px;max-height:none;display:flex;margin:18px 0 28px;padding:18px;border-radius:28px;z-index:1;}
+  .support-panel.assistant-page-mode .chat-log{flex:1;min-height:220px;max-height:none;}
+  .support-panel.assistant-page-mode .chat-attach,
+  .support-panel.assistant-page-mode .chat-upload-note{display:block!important}
+  .support-panel.assistant-page-mode .chat-attachments{display:flex!important}
+  .support-panel.assistant-page-mode .chat-compose textarea#chatInput{max-height:24vh}
+  @media(max-width:640px){
+    .support-panel.assistant-page-mode{height:calc(100dvh - 205px);min-height:420px;margin:12px 0 22px;padding:12px;border-radius:22px}
+    .support-panel.assistant-page-mode .chat-compose{gap:6px;flex-wrap:wrap}
+    .support-panel.assistant-page-mode .chat-compose textarea#chatInput{flex-basis:100%;order:1}
+    .support-panel.assistant-page-mode .chat-compose .chat-attach{order:0}
+    .support-panel.assistant-page-mode .chat-compose .chat-mic{order:2}
+    .support-panel.assistant-page-mode .chat-compose #chatSend{order:3}
+  }
+  /* Each load gets a fresh, continuous accent hue and independently varied icon motion. */
+  @keyframes icon-drift-random{
+    0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+    23%{transform:translate3d(var(--motion-x),calc(var(--motion-y) * -1),0) rotate(var(--motion-rotation)) scale(var(--motion-scale))}
+    49%{transform:translate3d(calc(var(--motion-x) * -1),var(--motion-y),0) rotate(calc(var(--motion-rotation) * -.72)) scale(1)}
+    76%{transform:translate3d(calc(var(--motion-x) * .35),calc(var(--motion-y) * .5),0) rotate(calc(var(--motion-rotation) * .42)) scale(var(--motion-scale))}
+  }
+  .airooz-motion-icon{
+    animation:icon-drift-random var(--motion-duration,5s) var(--motion-delay,0s) ease-in-out infinite;
+    transform-origin:center;will-change:transform
+  }
+  @media(prefers-reduced-motion:reduce){.airooz-motion-icon{animation:none!important;will-change:auto}}
+
+  .notice{padding:12px 15px;border-radius:16px;background:rgba(var(--theme-rgb),.08);border:1px solid rgba(var(--theme-rgb),.18);color:var(--muted);font-size:.86rem}
+  @media(max-width:700px){.telegram-card{grid-template-columns:1fr;text-align:center}.telegram-card img{margin:auto}.telegram-actions{justify-content:center}.smart-search{flex-direction:column;align-items:stretch}.support-fab{left:14px;bottom:14px}.support-panel{left:14px;bottom:72px}}
+  /* ---------- انیمیشن ظاهر شدن ---------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:640px){
+    .featured{padding:28px}
+    .btn-ghost{margin:12px 0 0}
+    section{padding:70px 0}
+  }
+  .bubble a{color:var(--teal);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+  .bubble.err{border:1px solid rgba(255,112,107,.45);background:rgba(255,112,107,.10);color:#ffd5d3}
+  .retry-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(var(--theme-rgb),.45);background:rgba(var(--theme-rgb),.12);color:var(--teal);font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+  .retry-btn:hover{background:rgba(var(--theme-rgb),.24)}
+  .search-status{grid-column:1/-1;font-size:.84rem;color:var(--muted);padding:4px 6px}
+  .lang-badge{display:inline-flex;align-items:center;font-size:.72rem;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted);margin-inline-start:6px}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+
+  /* ---------- صفحات داخلی + پنل مدیریت ---------- */
+  .route-shell{padding:118px 0 70px;min-height:100vh;position:relative;z-index:8}
+  .route-wrap{display:grid;gap:22px}.route-topbar{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:82px;z-index:20}
+  .route-topbar h1{font-size:1.4rem;margin-top:3px}.route-topbar small{color:var(--teal)}
+  .route-intro{padding:28px;margin-bottom:22px}.route-intro h2{font-size:2rem;margin:9px 0}.route-intro p{color:var(--muted)}
+  .special-card{overflow:hidden}.special-media{aspect-ratio:16/9;background:#030706;border-radius:20px;overflow:hidden;margin-bottom:16px;display:grid;place-items:center}.special-media img,.special-media video{width:100%;height:100%;object-fit:cover}.special-media audio{width:92%}
+  .special-card .special-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.special-body{white-space:pre-wrap;color:var(--muted);line-height:2}
+  .feedback-shortcut{margin:8px 3px 0;border:1px solid rgba(var(--theme-rgb),.28);background:rgba(var(--theme-rgb),.08);color:var(--teal);padding:9px 12px;border-radius:13px;font-family:inherit;font-weight:700;cursor:pointer}
+  .feedback-modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);display:grid;place-items:center;padding:18px}.feedback-modal[hidden]{display:none}.feedback-card{width:min(620px,100%);padding:28px;position:relative;display:grid;gap:14px}.feedback-card label,.admin-grid-form label{display:grid;gap:7px;color:var(--muted);font-size:.88rem}.feedback-card input,.feedback-card textarea,.feedback-card select,.admin-grid-form input,.admin-grid-form textarea,.admin-grid-form select,.admin-login input{width:100%;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);color:var(--text);border-radius:14px;padding:12px;font:inherit;outline:none}.feedback-close{position:absolute;left:18px;top:16px;border:0;background:none;color:var(--muted);font-size:1.5rem;cursor:pointer}
+  .admin-footer-link{margin-inline-start:10px;border:0;background:none;color:var(--muted);font:inherit;font-size:.8rem;cursor:pointer;text-decoration:underline;text-decoration-style:dotted}
+  .admin-login{padding:30px;max-width:620px;margin:0 auto}.admin-login h2{margin:10px 0}.admin-login p{color:var(--muted)}.admin-login-row{display:flex;gap:10px;margin-top:18px}.admin-login-row input{flex:1}.admin-msg{min-height:20px;color:var(--muted);margin-top:8px}.admin-head{padding:22px;display:flex;justify-content:space-between;align-items:center;gap:18px}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.admin-panel{padding:26px}.admin-panel h3{font-size:1.3rem;margin-bottom:18px}.admin-panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.admin-grid-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.admin-grid-form .wide{grid-column:1/-1}.checkline{display:flex!important;grid-column:1/-1;align-items:center;grid-template-columns:auto 1fr!important}.checkline input{width:auto!important}.admin-actions{display:flex;gap:12px;align-items:center;margin-top:18px}.admin-list{display:grid;gap:12px;margin-top:16px}.admin-item{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);border-radius:16px;padding:16px}.admin-item h4{margin-bottom:5px}.admin-item p{color:var(--muted);font-size:.86rem;line-height:1.8}.admin-item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.admin-item-actions button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--text);border-radius:10px;padding:7px 11px;font:inherit;cursor:pointer}.admin-item-actions .danger{color:#ff9b97;border-color:rgba(255,112,107,.3)}
+  .status-new{color:#ffd67a}.status-resolved{color:#78efcf}.status-published{color:#78efcf}.status-rejected{color:#ff9b97}
+  @media(max-width:760px){.route-topbar{top:70px;align-items:flex-start}.route-topbar h1{font-size:1.1rem}.admin-grid-form{grid-template-columns:1fr}.admin-grid-form .wide{grid-column:auto}.admin-login-row{flex-direction:column}}
+
+
+  /* Dark controls everywhere: prevent white native dropdown menus and unreadable options. */
+  input,textarea,select{color:var(--text);color-scheme:dark}
+  select,select option,select optgroup{background-color:#07100f!important;color:#f3fbfa!important}
+  input:focus,textarea:focus,select:focus{border-color:var(--teal)!important;outline:none}
+  .chat-compose input[type=text]{font-size:16px;line-height:1.5;min-height:44px}
+  .nav-toggle{display:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(var(--theme-rgb),.25);background:rgba(var(--theme-rgb),.10);color:var(--teal);font-size:1.25rem;cursor:pointer;place-items:center}
+  .chat-compose .chat-mic{width:42px;min-width:42px;height:42px;padding:0;background:rgba(var(--theme-rgb),.12);border:1px solid rgba(var(--theme-rgb),.30);color:var(--teal);font-size:1.05rem}
+  .chat-compose .chat-mic.recording{background:rgba(255,80,90,.18);border-color:rgba(255,100,110,.65);color:#ff9aa2;animation:micPulse 1.1s infinite}
+  @keyframes micPulse{50%{box-shadow:0 0 0 7px rgba(255,90,100,.10)}}
+  @media(max-width:640px){
+    nav{width:calc(100% - 24px);padding:9px 12px;gap:8px;flex-wrap:wrap;border-radius:22px}
+    .nav-toggle{display:grid;flex:none}
+    .links{display:none;flex:1 0 100%;width:100%;flex-direction:column;gap:2px;padding-top:7px;border-top:1px solid rgba(var(--theme-rgb),.18)}
+    .links.open{display:flex}
+    .links a{display:block!important;width:100%;padding:8px 12px;text-align:right}
+    .support-panel{left:12px;right:12px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom));height:min(520px,calc(100dvh - 108px));max-height:calc(100dvh - 108px);padding:12px}
+    .chat-compose{gap:6px}
+    .chat-compose .chat-attach,.chat-compose .chat-mic{width:40px;min-width:40px;height:42px}
+    .chat-compose button#chatSend{padding:0 12px;white-space:nowrap}
+    input,textarea,select{font-size:16px!important}
+  }
+  body,.glass,.support-fab,.btn,.lnk .ic,.date-pill,.learn-card,.video,.notice,.feedback-shortcut{transition:background-color .5s ease,border-color .5s ease,box-shadow .5s ease,color .5s ease}
+  html.theme-transition body,html.theme-transition .fallback-glow,html.theme-transition .glass,html.theme-transition .grad,html.theme-transition .logo i,html.theme-transition .btn,html.theme-transition .support-fab,html.theme-transition .links a,html.theme-transition .date-pill,html.theme-transition .lnk .ic,html.theme-transition .learn-card,html.theme-transition .play,html.theme-transition .notice,html.theme-transition .feedback-shortcut{transition:color .5s ease,background .5s ease,background-color .5s ease,background-image .5s ease,border-color .5s ease,box-shadow .5s ease!important}
+</style>
+</head>
+<body>
+<div class="fallback-glow"></div>
+<canvas id="bg"></canvas>
+<div class="vignette"></div>
+
+<!-- ============ هدر ============ -->
+<header>
+  <nav class="glass">
+    <a href="#top" class="logo"><i></i><span id="siteName">هوش مصنوعی روز</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="نمایش منو" aria-expanded="false">☰</button>
+    <div class="links" id="siteLinks">
+      <a href="#learn">آموزش‌ها</a>
+      <a href="#news">اخبار</a>
+      <a href="#/assistant">گفت‌وگو با هوش مصنوعی</a>
+      <a href="#/tools">مدل‌ها و ابزارها</a>
+      <a href="#/special">آموزش‌های ویژه</a>
+      <a href="#telegram">تلگرام</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ هیرو ============ -->
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="date-pill glass"><b></b><span id="today">—</span></div>
+        <h1>دنیای <span class="grad">هوش مصنوعی</span>،<br>هر روز، ساده و دقیق</h1>
+        <p>هر روز تازه‌ترین آموزش‌های فارسی ساخت ویدیو و عکس با هوش مصنوعی رایگان، همراه با اخبار و منابع مهم.</p>
+        <a href="#learn" class="btn btn-primary">آموزش‌های امروز ↓</a>
+        <a href="#news" class="btn btn-ghost">اخبار</a>
+      </div>
+    </div>
+    <div class="scroll-hint"></div>
+  </section>
+
+  <!-- ============ جست‌وجوی هوشمند ============ -->
+  <section id="discover" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><small>پیدا کردن سریع</small><h2>دنبال چه چیزی هستی؟</h2></div></div>
+      <div class="smart-search glass reveal">
+        <input id="smartSearch" type="search" placeholder="مثلاً: آموزش فارسی Kling، ساخت عکس رایگان، اخبار ویدیو..." autocomplete="off">
+        <button id="smartSearchBtn" class="btn btn-primary">جست‌وجو</button>
+      </div>
+      <div class="video-grid" id="searchGrid" style="margin-top:22px"></div>
+    </div>
+  </section>
+
+  <!-- ============ کانال تلگرام ============ -->
+  <section id="telegram" style="padding-top:0">
+    <div class="wrap">
+      <div class="telegram-card glass tilt reveal">
+        <img src="assets/arman.webp" alt="آرمان - مدیر هوش مصنوعی روز" loading="lazy" width="150" height="150" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'%3E%3Cdefs%3E%3CradialGradient id='g' cx='30%25' cy='30%25'%3E%3Cstop offset='0%25' stop-color='%23b8fff7'/%3E%3Cstop offset='50%25' stop-color='%232de2cf'/%3E%3Cstop offset='100%25' stop-color='%23052120'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='150' height='150' rx='24' fill='%23071413'/%3E%3Ccircle cx='75' cy='75' r='44' fill='url(%23g)' opacity='.9'/%3E%3Ctext x='75' y='88' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='700' fill='%23001e1a'%3E%D8%A2%3C/text%3E%3C/svg%3E';">
+        <div>
+          <span class="tag">کانال رسمی</span>
+          <h3>آموزش‌های بیشتر را در تلگرام دنبال کن</h3>
+          <p>کانال <b>@PremierePro_Tricks</b>؛ آموزش‌های فارسی، ابزارهای کاربردی و مطالب تازه‌ی هوش مصنوعی.</p>
+          <div class="telegram-actions">
+            <a class="btn btn-primary" href="https://t.me/PremierePro_Tricks" target="_blank" rel="noopener">ورود به تلگرام ↗</a>
+            <a class="btn btn-ghost" href="#learn">دیدن آموزش‌های سایت</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ پیشنهاد برای شما ============ -->
+  <section id="forYou" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><small>بر اساس چیزهایی که می‌بینی و جست‌وجو می‌کنی</small><h2>پیشنهاد برای شما</h2></div></div>
+      <div class="video-grid" id="personalGrid"></div>
+      <div style="text-align:center;margin-top:18px">
+        <button type="button" class="btn btn-ghost" id="togglePersonal">پیشنهاد شخصی: روشن</button>
+      </div>
+      <p class="updated" id="personalHint">پیشنهادها بر اساس جست‌وجوها و ویدیوهایی که در همین دستگاه می‌بینی ساخته می‌شوند. برای استفاده از سایت نیازی به حساب کاربری نیست.</p>
+    </div>
+  </section>
+
+  <!-- ============ آموزش‌های روزانه (خودکار) ============ -->
+  <section id="learn">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><small>هر روز خودکار به‌روز می‌شود</small><h2>آموزش‌های روزانه‌ی فارسی</h2></div>
+        <div class="chips" id="learnChips"></div>
+      </div>
+      <div class="video-grid" id="learnGrid"></div>
+      <div style="text-align:center;margin-top:22px"><button type="button" class="btn btn-ghost" id="learnShowAll" hidden style="margin-inline-start:0">مشاهده همه</button></div>
+      <p class="updated" id="learnUpdated"></p>
+    </div>
+  </section>
+
+  <!-- ============ اخبار ============ -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><small>تازه‌ترین‌ها</small><h2>اخبار روز</h2></div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ ویدیو ============ -->
+  <section id="videos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><small>ببینید و یاد بگیرید</small><h2>ویدیوهای منتخب</h2></div>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+      <div style="text-align:center;margin-top:22px"><button type="button" class="btn btn-ghost" id="videoShowAll" hidden style="margin-inline-start:0">مشاهده همه</button></div>
+    </div>
+  </section>
+
+  <!-- ============ لینک‌ها ============ -->
+  <section id="links">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><small>ابزارهایی که رایگان‌اند یا سهمیه/اعتبار رایگان دارند</small><h2>مدل‌ها و ابزارهای هوش مصنوعی</h2></div>
+        <div class="chips" id="toolChips"></div>
+      </div>
+      <div class="news-grid" id="toolTop"></div>
+      <p class="updated">رتبه‌ها پیشنهاد «هوش مصنوعی روز» هستند و با تغییر مدل‌ها و پلن‌های رایگان ممکن است عوض شوند.</p>
+      <div class="link-grid" id="linkGrid" style="margin-top:24px"></div>
+    </div>
+  </section>
+</main>
+
+
+<!-- ============ صفحات داخلی هوش مصنوعی روز ============ -->
+<section class="route-shell" id="routeShell" hidden>
+  <div class="wrap route-wrap">
+    <div class="route-topbar glass">
+      <button class="btn btn-ghost" id="routeHome" type="button">← بازگشت به خانه</button>
+      <div><small id="routeEyebrow">هوش مصنوعی روز</small><h1 id="routeTitle">—</h1></div>
+    </div>
+
+    <div id="assistantRoute" class="route-page" hidden>
+      <div class="route-intro glass">
+        <span class="tag">دستیار هوشمند</span>
+        <h2>گفت‌وگو با هوش مصنوعی</h2>
+        <p>برای پرسش‌های متنی، بررسی فایل‌ها، تحلیل تصویر و ادامه مکالمه از این صفحه استفاده کن.</p>
+      </div>
+      <div id="assistantChatMount" class="assistant-chat-mount"></div>
+    </div>
+
+    <div id="specialRoute" class="route-page" hidden>
+      <div class="route-intro glass">
+        <span class="tag">اختصاصی</span>
+        <h2>آموزش‌های ویژه</h2>
+        <p>آموزش‌هایی که مستقیماً توسط آرمان و تیم «هوش مصنوعی روز» منتشر شده‌اند.</p>
+      </div>
+      <div class="video-grid" id="specialGrid"></div>
+      <div class="empty glass" id="specialEmpty" hidden>هنوز آموزش ویژه‌ای منتشر نشده است.</div>
+    </div>
+
+    <div id="toolsRoute" class="route-page" hidden>
+      <div class="route-intro glass">
+        <span class="tag">راهنمای انتخاب</span>
+        <h2>مدل‌ها و ابزارهای هوش مصنوعی</h2>
+        <p>ابزارهای برتر، سرویس‌های رایگان و ابزارهایی که اعتبار یا سهمیه رایگان دارند.</p>
+      </div>
+      <div class="chips" id="routeToolChips"></div>
+      <div class="news-grid" id="routeToolTop"></div>
+      <div class="link-grid" id="routeToolGrid"></div>
+    </div>
+
+    <div id="adminRoute" class="route-page" hidden>
+      <div id="adminLoginBox" class="admin-login glass">
+        <span class="tag">فقط مدیر</span>
+        <h2>پنل مدیریت هوش مصنوعی روز</h2>
+        <p>ورود مدیریت فقط برای حساب مدیر مجاز است.</p>
+        <div class="admin-login-row">
+          <input id="adminEmail" type="email" inputmode="email" autocomplete="username" placeholder="ایمیل مدیر">
+          <input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز مدیریت">
+          <button class="btn btn-primary" id="adminLoginBtn" type="button">ورود</button>
+        </div>
+        <p class="admin-msg" id="adminLoginMsg"></p>
+      </div>
+
+      <div id="adminDashboard" hidden>
+        <div class="admin-head glass">
+          <div><span class="tag">مدیریت</span><h2>داشبورد آرمان</h2></div>
+          <button class="btn btn-ghost" id="adminLogout" type="button">خروج از پنل</button>
+        </div>
+        <div class="admin-tabs" id="adminTabs">
+          <button class="chip active" data-tab="publish">➕ انتشار آموزش</button>
+          <button class="chip" data-tab="content">🎬 آموزش‌های ویژه</button>
+          <button class="chip" data-tab="feedback">💬 انتقاد و پیشنهاد</button>
+          <button class="chip" data-tab="tools">🤖 مدل‌ها و ابزارها</button>
+          <button class="chip" data-tab="telegram">📢 تلگرام</button>
+        </div>
+
+        <div class="admin-panel glass" data-admin-panel="publish">
+          <h3>انتشار آموزش ویژه</h3>
+          <div class="admin-grid-form">
+            <label>عنوان<input id="cmsTitle" type="text" placeholder="مثلاً آموزش کامل Gemini"></label>
+            <label>نوع محتوا<select id="cmsKind"><option value="video">ویدیو</option><option value="audio">صدا</option><option value="image">تصویر</option><option value="article">متن / مقاله</option><option value="link">لینک آموزشی</option></select></label>
+            <label class="wide">توضیح<textarea id="cmsDescription" rows="4" placeholder="توضیح کوتاه آموزش"></textarea></label>
+            <label>فایل اصلی (حداکثر ۹۵MB)<input id="cmsMediaFile" type="file" accept="video/*,audio/*,image/*,.pdf,.zip"></label>
+            <label>کاور<input id="cmsCoverFile" type="file" accept="image/*"></label>
+            <label class="wide">لینک خارجی (اختیاری)<input id="cmsExternalUrl" type="url" placeholder="https://..."></label>
+            <label class="wide">متن آموزش (اختیاری)<textarea id="cmsBody" rows="6" placeholder="برای مقاله یا توضیحات تکمیلی"></textarea></label>
+            <label class="checkline"><input id="cmsPublished" type="checkbox" checked> همین حالا برای عموم منتشر شود</label>
+          </div>
+          <div class="admin-actions"><button class="btn btn-primary" id="cmsPublishBtn" type="button">🚀 انتشار</button><span id="cmsPublishStatus"></span></div>
+        </div>
+
+        <div class="admin-panel glass" data-admin-panel="content" hidden>
+          <div class="admin-panel-title"><h3>آموزش‌های ویژه</h3><button class="btn btn-ghost" id="adminReloadContent" type="button">تازه‌سازی</button></div>
+          <div class="admin-list" id="adminContentList"></div>
+        </div>
+
+        <div class="admin-panel glass" data-admin-panel="feedback" hidden>
+          <div class="admin-panel-title"><h3>صندوق انتقاد و پیشنهاد</h3><button class="btn btn-ghost" id="adminReloadFeedback" type="button">تازه‌سازی</button></div>
+          <div class="admin-list" id="adminFeedbackList"></div>
+        </div>
+
+        <div class="admin-panel glass" data-admin-panel="tools" hidden>
+          <h3>افزودن مدل یا ابزار</h3>
+          <div class="admin-grid-form">
+            <label>نام<input id="toolNameAdmin" type="text"></label>
+            <label>دسته‌بندی<input id="toolCategoryAdmin" type="text" placeholder="عمومی، تصویر، ویدیو..."></label>
+            <label class="wide">توضیح<textarea id="toolDescriptionAdmin" rows="3"></textarea></label>
+            <label>پلن رایگان<input id="toolFreeAdmin" type="text" placeholder="مثلاً ۱۰ اعتبار روزانه"></label>
+            <label>رتبه<input id="toolRankAdmin" type="number" min="1" max="999"></label>
+            <label class="wide">لینک رسمی<input id="toolUrlAdmin" type="url" placeholder="https://..."></label>
+          </div>
+          <div class="admin-actions"><button class="btn btn-primary" id="toolSaveAdmin" type="button">ثبت ابزار</button><span id="toolSaveStatus"></span></div>
+          <div class="admin-list" id="adminToolsList"></div>
+        </div>
+
+        <div class="admin-panel glass" data-admin-panel="telegram" hidden>
+          <div class="admin-panel-title"><h3>مطالب منتظر تأیید تلگرام</h3><button class="btn btn-ghost" id="adminReloadTelegram" type="button">تازه‌سازی</button></div>
+          <p class="updated" style="text-align:right;margin:0 0 16px">هیچ مطلبی بدون زدن «تأیید و انتشار» به کانال ارسال نمی‌شود.</p>
+          <div class="admin-list" id="adminTelegramList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ فرم انتقاد و پیشنهاد ============ -->
+<div class="feedback-modal" id="feedbackModal" hidden>
+  <div class="feedback-card glass">
+    <button class="feedback-close" id="feedbackClose" type="button">×</button>
+    <span class="tag">ارتباط با مدیر</span>
+    <h2>انتقاد یا پیشنهاد</h2>
+    <p>پیامت مستقیماً در پنل مدیریت آرمان ثبت می‌شود.</p>
+    <label>موضوع<select id="feedbackCategory"><option>پیشنهاد</option><option>گزارش خطا</option><option>انتقاد از محتوا</option><option>پیشنهاد آموزشی</option><option>سایر</option></select></label>
+    <label>نام (اختیاری)<input id="feedbackName" type="text"></label>
+    <label>راه ارتباطی (اختیاری)<input id="feedbackContact" type="text" placeholder="ایمیل یا تلگرام"></label>
+    <label>پیام<textarea id="feedbackMessage" rows="6" placeholder="پیامت را اینجا بنویس..."></textarea></label>
+    <button class="btn btn-primary" id="feedbackSubmit" type="button">ارسال برای مدیر</button>
+    <p id="feedbackStatus" class="admin-msg"></p>
+  </div>
+</div>
+
+<button class="support-fab" id="supportFab">💬 پشتیبانی و هوش مصنوعی</button>
+<div class="support-greeting" id="supportGreeting" role="status" aria-live="polite"></div>
+<div class="support-panel glass" id="supportPanel">
+  <div class="support-head"><b>دستیار هوش مصنوعی روز</b><button id="closeSupport">×</button></div>
+  <div class="chat-log" id="chatLog">
+    <div class="bubble ai">سلام 👋 خوش اومدی به هوش مصنوعی روز. حالت چطوره؟ امروز دوست داری درباره‌ی کدوم هوش مصنوعی حرف بزنیم، آموزش پیدا کنیم یا سؤال دیگه‌ای بپرسی؟</div>
+  </div>
+  <div class="chat-attachments" id="chatAttachments" hidden></div>
+  <div class="chat-upload-note" id="chatUploadNote">📎 عکس، صدا، ویدیو، PDF، فایل Office یا لینک · هر فایل تا ۲۵MB، مجموع ۴۰MB. تحلیل فایل ممکن است از سهمیه Gemini مصرف کند.</div>
+  <button class="feedback-shortcut" id="feedbackShortcut" type="button">💡 ارسال انتقاد یا پیشنهاد به مدیر</button>
+  <div class="chat-compose">
+    <button class="chat-attach" id="chatAttach" type="button" title="پیوست فایل" aria-label="پیوست فایل">📎</button>
+    <input id="chatFileInput" type="file" multiple hidden accept="image/*,audio/*,video/mp4,video/webm,video/quicktime,application/pdf,text/plain,text/markdown,text/csv,application/json,text/html,application/xml,application/rtf,.txt,.md,.csv,.json,.html,.htm,.xml,.rtf,.pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.mp3,.wav,.m4a,.aac,.ogg,.flac,.mp4,.webm,.mov,.mpeg,.mpg,.flv,.wmv,.3gp,.docx,.xlsx,.pptx,.odt,.ods,.odp">
+    <textarea id="chatInput" rows="1" placeholder="سؤالت را بنویس…" autocomplete="off" enterkeyhint="send"></textarea>
+    <button class="chat-mic" id="chatMic" type="button" title="ضبط و ارسال گفتار فارسی" aria-label="ضبط و ارسال گفتار فارسی">🎙️</button>
+    <button id="chatSend" type="button">ارسال</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="line"></div>
+    © <span id="year"></span> — طراحی و مدیریت: <span id="authorName">آرمان</span>
+  </div>
+</footer>
+
+<!-- =====================================================================
+     ✏️  بخش ویرایش محتوا (اخبار، ویدیوهای ثابت، لینک‌ها)
+     آموزش‌های روزانه از فایل data.json خوانده می‌شوند و نیازی به ویرایش دستی ندارند
+     ===================================================================== -->
+<script>
+const SITE_NAME = "هوش مصنوعی روز";
+const AUTHOR_NAME = "آرمان";
+const DATA_URL  = "data.json";   // خروجی خودکار کارگر روزانه
+const SITE_URL_FOR_CHAT = "https://yavarhagh1387-rgb.github.io/ai-rooz";
+const daysAgo = n => { const d=new Date(); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); };
+let NEWS = [];
+const VIDEOS = [
+  { id:"ZjJ2HIl7-jU", title:"ساخت ویدیو و عکس با هوش مصنوعی رایگان | آموزش CGDream و Kling AI", by:"وب‌تینوس | آموزش طراحی سایت و سئو", views:6845 },
+  { id:"jq6XbKeEikM", title:"ساخت ویدیو فارسی رایگان با هوش مصنوعی Grok | راهنمای قدم‌به‌قدم", by:"Aydin Daryan", views:3413 },
+  { id:"CoW3xEZA85s", title:"آموزش کامل Leonardo AI | ساخت تصویر با هوش مصنوعی", by:"هوش آموزان | آموزش AI", views:279 },
+];
+const FALLBACK_LEARN = [
+  { id:'youtube:AQMsn8wG_1w', videoId:'AQMsn8wG_1w', platform:'youtube', title:'آموزش جامع هوش مصنوعی گوگل Google Gemini - قسمت اول', channel:'Hossein Mahmoodi - AI & Productivity', cat:'general', caption:'آموزش فارسی قدم‌به‌قدم Gemini؛ از پرامپت‌نویسی و کار با پاسخ‌ها تا تحلیل تصویر و تنظیمات مهم.', thumb:'https://img.youtube.com/vi/AQMsn8wG_1w/hqdefault.jpg', added:'2026-12-20', published:'2024-03-13', views:45020, posted:true },
+  { id:'youtube:ZjJ2HIl7-jU', videoId:'ZjJ2HIl7-jU', platform:'youtube', title:'ساخت ویدیو و عکس با هوش مصنوعی رایگان | آموزش CGDream و Kling AI', channel:'وب‌تینوس | آموزش طراحی سایت و سئو', cat:'video', caption:'آموزش فارسی و مرحله‌به‌مرحله برای ساخت تصویر و تبدیل آن به ویدیوی سینمایی با ابزارهای دارای استفاده رایگان.', thumb:'https://img.youtube.com/vi/ZjJ2HIl7-jU/hqdefault.jpg', added:'2026-12-20', published:'2025-03-08', views:6845, posted:true },
+  { id:'youtube:CoW3xEZA85s', videoId:'CoW3xEZA85s', platform:'youtube', title:'آموزش کامل Leonardo AI | ساخت تصویر با هوش مصنوعی', channel:'هوش آموزان | آموزش AI', cat:'image', caption:'آموزش فارسی Leonardo AI برای ساخت تصویر و آشنایی با بخش‌های اصلی ابزار.', thumb:'https://img.youtube.com/vi/CoW3xEZA85s/hqdefault.jpg', added:'2026-12-20', published:'2026-06-29', views:279, posted:true }
+];
+const FALLBACK_NEWS = [
+  {id:'seed-google-gemini-helium',title:'گوگل Gemini Helium را برای کارهای سریع و پرتعداد معرفی کرد',summary:'Google DeepMind در ۱۸ دسامبر ۲۰۲۶ Gemini Helium را معرفی کرد؛ مدلی با تمرکز بر سرعت، کارایی و گردش‌کارهای پرتعداد.',category:'مدل‌ها',source:'Google',url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',date:'2026-12-18',pinned:true},
+  {id:'seed-google-decision-2',title:'Gemini Decision 2 برای تصمیم‌گیری سریع روی متن، تصویر، صدا و ویدیو معرفی شد',summary:'گوگل در ۱۵ دسامبر ۲۰۲۶ Gemini Decision 2 را معرفی کرد؛ مدلی برای امتیازدهی و انتخاب سریع میان گزینه‌ها در ورودی‌های چندرسانه‌ای.',category:'مدل‌ها',source:'Google',url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/',date:'2026-12-15',pinned:false},
+  {id:'seed-openai-election-report',title:'OpenAI گزارش جهانی خود درباره استفاده و سوءاستفاده از هوش مصنوعی در انتخابات ۲۰۲۶ را منتشر کرد',summary:'OpenAI در ۱۷ دسامبر ۲۰۲۶ گزارشی از تجربه‌هایش در مقابله با سوءاستفاده و حمایت از مدافعان در چرخه‌های انتخاباتی منتشر کرد.',category:'صنعت',source:'OpenAI',url:'https://openai.com/index/global-post-election-report/',date:'2026-12-17',pinned:false}
+];
+
+const AI_TOOLS = [
+  {rank:1,category:'عمومی',name:'ChatGPT',aliases:'چت جی پی تی chat gpt openai',best:'انتخاب عمومی برای اکثر کاربران',why:'چت، فایل، وب، تصویر و کارهای روزمره در یک محیط',free:'پلن رایگان',url:'https://chatgpt.com'},
+  {rank:2,category:'عمومی',name:'Gemini',aliases:'جمنای جمنایی جمینای جیمینای گوگل gemini google',best:'مناسب کاربران اکوسیستم Google',why:'گفتگو، جست‌وجو، فایل و ابزارهای گوگل',free:'دسترسی رایگان با محدودیت',url:'https://gemini.google.com'},
+  {rank:3,category:'عمومی',name:'Claude',aliases:'کلود آنتروپیک claude anthropic',best:'مناسب نوشتن و تحلیل متن‌های بلند',why:'پاسخ‌های تمیز، تحلیل و کار با اسناد',free:'پلن رایگان',url:'https://claude.ai'},
+  {category:'مقایسه مدل‌ها',name:'Arena',aliases:'lmarena chat arena lmsys آرنا',best:'مقایسه چند مدل با یک پرامپت',why:'مدل‌ها را کنار هم مقایسه می‌کنی و رتبه‌بندی عمومی دارد',free:'شروع رایگان',url:'https://arena.ai'},
+  {category:'جست‌وجو و تحقیق',name:'Perplexity',aliases:'پرپلکسیتی perplexity search research',best:'پاسخ همراه با منبع',why:'برای تحقیق سریع و دیدن منابع مناسب است',free:'پلن رایگان',url:'https://www.perplexity.ai'},
+  {category:'عمومی',name:'Microsoft Copilot',aliases:'کوپایلت کوپایلوت copilot microsoft bing',best:'مناسب وب و کاربران مایکروسافت',why:'چت و ابزارهای عمومی',free:'دسترسی رایگان',url:'https://copilot.microsoft.com'},
+  {category:'عمومی',name:'DeepSeek',aliases:'دیپ سیک deep seek deepseek',best:'استدلال و چت عمومی',why:'دسترسی وبی ساده و مدل‌های قدرتمند',free:'دسترسی رایگان وب',url:'https://chat.deepseek.com'},
+  {category:'عمومی',name:'Kimi',aliases:'کیمی moonshot kimi',best:'اسناد بلند و جست‌وجو',why:'برای متن طولانی و کارهای پژوهشی کاربردی است',free:'دسترسی رایگان با محدودیت',url:'https://kimi.com'},
+  {category:'عمومی',name:'Le Chat',aliases:'مسترال mistral le chat',best:'چت سریع و مدل‌های Mistral',why:'رابط ساده و مناسب کارهای عمومی',free:'پلن رایگان',url:'https://chat.mistral.ai'},
+  {category:'عمومی',name:'Qwen Chat',aliases:'کوئن qwen alibaba',best:'مدل‌های چندزبانه و ابزارهای متنوع',why:'برای متن، تصویر و کدنویسی گزینه‌های متنوع دارد',free:'دسترسی رایگان با محدودیت',url:'https://chat.qwen.ai'},
+  {category:'عمومی',name:'Grok',aliases:'گراک grok xai x ai',best:'گفتگو و قابلیت‌های چندرسانه‌ای',why:'برای چت و برخی قابلیت‌های تصویر و ویدیو',free:'دسترسی رایگان محدود',url:'https://grok.com'},
+  {category:'عمومی',name:'Duck.ai',aliases:'داک duck ai duckduckgo',best:'چت ساده با تمرکز بیشتر بر حریم خصوصی',why:'دسترسی ساده به چند مدل',free:'رایگان با محدودیت',url:'https://duck.ai'},
+  {category:'عمومی',name:'Poe',aliases:'پو poe quora',best:'چند مدل در یک اپ',why:'برای امتحان چند بات و مدل مختلف مناسب است',free:'اعتبار یا پیام رایگان محدود',url:'https://poe.com'},
+  {category:'عمومی',name:'HuggingChat',aliases:'هاگینگ چت huggingchat hugging face',best:'مدل‌های متن‌باز',why:'برای امتحان مدل‌های آزاد و جامعه متن‌باز',free:'رایگان با محدودیت',url:'https://huggingface.co/chat'},
+  {rank:1,category:'تصویر',name:'Leonardo AI',aliases:'لئوناردو leonardo image عکس تصویر',best:'گزینه قوی با سهمیه روزانه برای تصویر',why:'توکن روزانه رایگان و ابزارهای متنوع تصویر',free:'۱۵۰ توکن سریع در روز',url:'https://leonardo.ai'},
+  {rank:2,category:'تصویر',name:'Microsoft Designer',aliases:'بینگ ایمیج کریتور bing image creator designer copilot image',best:'ساده برای ساخت تصویر از متن',why:'ورود آسان و مناسب کاربران عمومی',free:'دسترسی رایگان با محدودیت',url:'https://designer.microsoft.com/image-creator'},
+  {rank:3,category:'تصویر',name:'Ideogram',aliases:'ایدئوگرام ideogram image text',best:'مناسب متن داخل تصویر و پوستر',why:'برای تایپوگرافی و طراحی گرافیکی کاربردی است',free:'پلن رایگان محدود',url:'https://ideogram.ai'},
+  {category:'تصویر',name:'Adobe Firefly',aliases:'ادوبی فایرفلای firefly adobe',best:'ساخت و ویرایش تصویر',why:'مناسب تولید و ویرایش خلاقانه',free:'اعتبار رایگان محدود',url:'https://firefly.adobe.com'},
+  {category:'تصویر',name:'Playground',aliases:'پلی گراند playground image ai',best:'تولید و ویرایش تصویر',why:'رابط سریع برای آزمایش ایده‌های تصویری',free:'استفاده رایگان محدود',url:'https://playground.com'},
+  {category:'تصویر',name:'Tensor.Art',aliases:'تنسور آرت tensor art stable diffusion flux',best:'مدل‌های جامعه و Flux/Stable Diffusion',why:'مدل‌های فراوان و اعتبار رایگان',free:'اعتبار رایگان محدود',url:'https://tensor.art'},
+  {category:'تصویر',name:'Civitai',aliases:'سیویتای civitai stable diffusion flux',best:'مدل‌ها و ورک‌فلوهای جامعه',why:'منبع بزرگ مدل‌های تولید تصویر',free:'بخش زیادی رایگان یا اعتباری',url:'https://civitai.com'},
+  {category:'تصویر',name:'Mage.Space',aliases:'میج اسپیس mage space stable diffusion',best:'تولید تصویر با مدل‌های مختلف',why:'برای آزمایش سریع مدل‌های تصویری مناسب است',free:'دسترسی رایگان محدود',url:'https://www.mage.space'},
+  {category:'تصویر',name:'PicLumen',aliases:'پیک لومن piclumen image',best:'ساخت تصویر سریع',why:'برای تولید روزمره تصویر رابط ساده‌ای دارد',free:'اعتبار رایگان محدود',url:'https://www.piclumen.com'},
+  {category:'تصویر',name:'Recraft',aliases:'ریکرفت recraft vector design',best:'گرافیک و وکتور',why:'برای طراحی، آیکون و گرافیک برند کاربردی است',free:'پلن رایگان محدود',url:'https://www.recraft.ai'},
+  {rank:1,category:'ویدیو',name:'Kling AI',aliases:'کلینگ kling video ویدیو',best:'گزینه قوی برای تصویر به ویدیو',why:'کیفیت حرکت خوب و سهمیه یا اعتبار رایگان محدود',free:'اعتبار رایگان محدود',url:'https://klingai.com'},
+  {rank:2,category:'ویدیو',name:'Hailuo AI',aliases:'هایلو hailuo minimax video',best:'حرکت طبیعی و تصویر به ویدیو',why:'برای کلیپ کوتاه و حرکت سینمایی محبوب است',free:'اعتبار رایگان محدود',url:'https://hailuoai.video'},
+  {rank:3,category:'ویدیو',name:'Pika',aliases:'پیکا pika video',best:'ساخت کلیپ و افکت سریع',why:'رابط ساده و مناسب شبکه‌های اجتماعی',free:'اعتبار رایگان محدود',url:'https://pika.art'},
+  {category:'ویدیو',name:'Runway',aliases:'رانوی runway video gen',best:'ابزار حرفه‌ای ویدیو',why:'مدل‌ها و ابزارهای ویرایش حرفه‌ای',free:'۱۲۵ اعتبار یک‌باره',url:'https://runwayml.com'},
+  {category:'ویدیو',name:'Luma Dream Machine',aliases:'لوما luma dream machine video',best:'ویدیوهای سینمایی کوتاه',why:'متن یا تصویر به ویدیو با رابط ساده',free:'دسترسی رایگان محدود یا صف',url:'https://dream-machine.lumalabs.ai'},
+  {category:'ویدیو',name:'PixVerse',aliases:'پیکس ورس pixverse video',best:'کلیپ کوتاه و افکت',why:'برای تولید سریع ویدیو و افکت‌های آماده',free:'اعتبار رایگان محدود',url:'https://pixverse.ai'},
+  {category:'ویدیو',name:'Vidu',aliases:'ویدو vidu video ai',best:'تصویر به ویدیو',why:'برای انیمیت تصویر و کلیپ کوتاه مناسب است',free:'اعتبار رایگان محدود',url:'https://www.vidu.com'},
+  {category:'ویدیو',name:'CapCut AI',aliases:'کپ کات capcut ai video',best:'تدوین همراه AI',why:'برای تولیدکننده محتوا ابزارهای کاربردی زیادی دارد',free:'بخش زیادی رایگان',url:'https://www.capcut.com'},
+  {category:'ویدیو',name:'Canva AI',aliases:'کانوا canva magic media video',best:'طراحی و تولید محتوای سریع',why:'ترکیب قالب، طراحی و قابلیت‌های AI',free:'پلن رایگان با محدودیت AI',url:'https://www.canva.com'},
+  {rank:1,category:'کدنویسی',name:'GitHub Copilot Free',aliases:'گیت هاب کوپایلت github copilot coding code',best:'دستیار کدنویسی داخل ادیتور',why:'تکمیل کد و چت برنامه‌نویسی',free:'پلن رایگان محدود',url:'https://github.com/features/copilot'},
+  {rank:2,category:'کدنویسی',name:'Google AI Studio',aliases:'گوگل ای آی استودیو aistudio gemini api coding',best:'آزمایش Gemini و ساخت نمونه',why:'برای توسعه‌دهنده‌ها و تست prompt بسیار کاربردی است',free:'سهمیه رایگان',url:'https://aistudio.google.com'},
+  {rank:3,category:'کدنویسی',name:'Hugging Face',aliases:'هاگینگ فیس hugging face models spaces api',best:'مدل‌ها، Spaces و پروژه‌های متن‌باز',why:'اکوسیستم بزرگ مدل‌های باز و دموها',free:'بخش بزرگی رایگان',url:'https://huggingface.co'},
+  {category:'کدنویسی',name:'Replit',aliases:'ریپلیت replit coding agent',best:'کدنویسی در مرورگر',why:'ادیتور آنلاین و قابلیت‌های AI',free:'پلن رایگان محدود',url:'https://replit.com'},
+  {category:'کدنویسی',name:'Windsurf',aliases:'ویندسرف کدیوم windsurf codeium coding',best:'تکمیل کد و چت برنامه‌نویسی',why:'ابزارهای AI برای برنامه‌نویسی',free:'پلن رایگان محدود',url:'https://windsurf.com'},
+  {category:'کدنویسی',name:'Blackbox AI',aliases:'بلک باکس blackbox ai code coding',best:'سؤال کدنویسی و تولید کد',why:'برای جست‌وجو و کمک کدنویسی سریع',free:'دسترسی رایگان محدود',url:'https://www.blackbox.ai'},
+  {rank:1,category:'صدا و ترجمه',name:'Google Translate',aliases:'گوگل ترنسلیت ترجمه translate',best:'ترجمه سریع عمومی',why:'پوشش زبان زیاد و استفاده آسان',free:'رایگان',url:'https://translate.google.com'},
+  {rank:2,category:'صدا و ترجمه',name:'ElevenLabs',aliases:'الون لبز elevenlabs voice tts صدا',best:'تبدیل متن به گفتار طبیعی',why:'کیفیت صدای بالا و ابزارهای چندزبانه',free:'اعتبار رایگان محدود',url:'https://elevenlabs.io'},
+  {rank:3,category:'صدا و ترجمه',name:'Suno',aliases:'سونو suno music آهنگ',best:'ساخت موسیقی با متن',why:'برای تولید موسیقی و ایده صوتی سریع',free:'اعتبار رایگان محدود',url:'https://suno.com'},
+  {category:'صدا و ترجمه',name:'Udio',aliases:'یودیو udio music',best:'ساخت موسیقی',why:'مناسب آزمایش سبک‌های موسیقی',free:'اعتبار رایگان محدود',url:'https://www.udio.com'},
+  {category:'صدا و ترجمه',name:'Adobe Podcast',aliases:'ادوبی پادکست enhance speech audio',best:'تمیزکردن صدای گفتار',why:'برای نویزگیری و بهبود گفتار ساده است',free:'قابلیت رایگان محدود',url:'https://podcast.adobe.com'}
+];
+</script>
+<script src="config.js"></script>
+
+
+<!-- ============ منطق سایت ============ -->
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa = new Intl.DateTimeFormat('fa-IR',{dateStyle:'long'});
+const faShort = new Intl.DateTimeFormat('fa-IR',{day:'numeric',month:'long'});
+const CONFIG = window.AI_ROOZ_CONFIG || {};
+const TELEGRAM_URL = CONFIG.telegramUrl || 'https://t.me/PremierePro_Tricks';
+
+$('#siteName').textContent = SITE_NAME;
+$('#authorName').textContent = AUTHOR_NAME;
+document.querySelector('meta[name="author"]').setAttribute('content', AUTHOR_NAME);
+document.title = SITE_NAME;
+$('#today').textContent = 'امروز · ' + fa.format(new Date());
+$('#year').textContent = new Intl.DateTimeFormat('fa-IR',{year:'numeric'}).format(new Date());
+
+document.querySelectorAll('a[href="https://t.me/PremierePro_Tricks"]').forEach(a=>a.href=TELEGRAM_URL);
+
+/* ---------------- شخصی‌سازی محلی ---------------- */
+const PREF_KEY = 'airooz-pref-v2';
+let personalEnabled = localStorage.getItem('airooz-personal') !== '0';
+let pref = { scores:{general:0,video:0,image:0,news:0}, queries:[], favorites:[], updated:null };
+try { pref = {...pref, ...JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}; pref.scores = {...{general:0,video:0,image:0,news:0}, ...(pref.scores||{})}; if(!Array.isArray(pref.favorites)) pref.favorites=[]; } catch {}
+
+function savePref(){
+  pref.updated = new Date().toISOString();
+  localStorage.setItem(PREF_KEY, JSON.stringify(pref));
+  renderPersonal();
+}
+function bumpInterest(cat, amount=1, query=''){
+  if(!personalEnabled) return;
+  if(cat && pref.scores[cat] !== undefined) pref.scores[cat] = Math.min(100, (pref.scores[cat]||0)+amount);
+  if(query){
+    const q = String(query).trim().slice(0,80);
+    if(q){ pref.queries = [q, ...(pref.queries||[]).filter(x=>x!==q)].slice(0,12); }
+  }
+  savePref();
+}
+
+/* ---------------- اخبار ---------------- */
+let activeCat = 'همه';
+function renderChips(){
+  const cats = ['همه', ...new Set(NEWS.map(n=>n.category).filter(Boolean))];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip ${c===activeCat?'active':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{activeCat=b.dataset.c;renderChips();renderNews(); bumpInterest('news',1);});
+}
+function renderNews(){
+  const list = NEWS.filter(n => activeCat==='همه' || n.category===activeCat)
+    .sort((a,b)=>(Number(b.pinned)-Number(a.pinned)) || String(b.date||'').localeCompare(String(a.date||'')));
+  if(!list.length){ $('#newsGrid').innerHTML = `<div class="empty">هنوز خبر خودکاری ثبت نشده است.</div>`; return; }
+  $('#newsGrid').innerHTML = list.map((n,i)=>`
+    <a class="card glass tilt ${(i===0||n.pinned)?'featured':''} reveal" href="${esc(n.url)}" target="_blank" rel="noopener" data-news-cat="${esc(n.category||'اخبار')}">
+      <span class="tag">${esc(n.category||'اخبار')}${n.pinned?'<span class="pin-badge">📌 آخرین خبر</span>':''}</span>
+      <h3>${esc(n.title)}</h3>
+      <p>${esc(n.summary||'')}</p>
+      <div class="meta"><span>${esc(n.source||'منبع')} · ${n.date?faShort.format(new Date(n.date)):''}</span><span class="go">منبع خبر <span>←</span></span></div>
+    </a>`).join('');
+  $('#newsGrid').querySelectorAll('[data-news-cat]').forEach(a=>a.addEventListener('click',()=>bumpInterest('news',2)));
+  bindEffects();
+}
+
+/* ---------------- ویدیوهای منتخب فارسی ---------------- */
+let showAllVideos=false;
+function renderSelectedVideos(){
+  const fromDaily=LEARN.filter(v=>v.cat!=='news' && (v.platform||'youtube')==='youtube').slice().sort((a,b)=>(b.views||0)-(a.views||0));
+  const full=fromDaily.length?fromDaily:VIDEOS;
+  const list=showAllVideos?full:full.slice(0,3);
+  $('#videoGrid').innerHTML=list.map(v=>{
+    const id=v.videoId||v.id, title=v.title, by=v.channel||v.by||'';
+    const freeTag=v.free===true?'<span class="lang-badge">رایگان</span>':'';
+    const langTag=v.lang==='en'?'<span class="lang-badge">English</span>':'';
+    return `<div class="video glass tilt reveal"><div class="thumb" data-id="${esc(id)}" data-platform="youtube"><img loading="lazy" src="https://img.youtube.com/vi/${esc(id)}/hqdefault.jpg" alt="${esc(title)}"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><h3>${esc(title)}${freeTag}${langTag}</h3><span>${esc(by)}${v.views?` · ${new Intl.NumberFormat('fa-IR').format(v.views)} بازدید`:''}</span></div>`;
+  }).join('');
+  const btn=$('#videoShowAll');
+  if(btn){ btn.hidden=full.length<=3; btn.textContent=showAllVideos?'نمایش خلاصه':`مشاهده همه (${new Intl.NumberFormat('fa-IR').format(full.length)})`; }
+  bindEffects();
+}
+$('#videoShowAll')?.addEventListener('click',()=>{showAllVideos=!showAllVideos;renderSelectedVideos();});
+
+function playThumb(t){
+  if(!t || t.querySelector('iframe')) return;
+  const id = encodeURIComponent(t.dataset.id || '');
+  const platform = t.dataset.platform || 'youtube';
+  const src = platform === 'aparat'
+    ? `https://www.aparat.com/video/video/embed/videohash/${id}/vt/frame`
+    : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+  const card = t.closest('.learn-card');
+  if(card?.dataset?.cat) bumpInterest(card.dataset.cat,3);
+  t.innerHTML = `<iframe src="${src}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+}
+document.addEventListener('click', e => { const t=e.target.closest('.thumb'); if(t) playThumb(t); });
+
+/* ---------------- مدل‌ها و ابزارها ---------------- */
+let toolCat='همه';
+function toolSearchText(t){return `${t.name} ${t.aliases||''} ${t.category||''} ${t.best||''} ${t.why||''} ${t.free||''}`;}
+function renderToolChips(){
+  const cats=['همه',...new Set(AI_TOOLS.map(t=>t.category))];
+  $('#toolChips').innerHTML=cats.map(c=>`<button class="chip ${c===toolCat?'active':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('#toolChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{toolCat=b.dataset.c;renderToolChips();renderTools();});
+}
+function renderTools(){
+  const list=AI_TOOLS.filter(t=>toolCat==='همه'||t.category===toolCat);
+  const top=list.filter(t=>t.rank).sort((a,b)=>a.rank-b.rank).slice(0,3);
+  $('#toolTop').innerHTML=top.map(t=>`<a class="card glass tilt reveal" href="${esc(t.url)}" target="_blank" rel="noopener"><span class="tag">رتبه ${t.rank} · ${esc(t.category)}</span><h3>${esc(t.name)} — ${esc(t.best)}</h3><p>${esc(t.why)}<br><b>${esc(t.free)}</b></p><div class="meta"><span>پیشنهاد هوش مصنوعی روز</span><span class="go">ورود <span>←</span></span></div></a>`).join('');
+  $('#linkGrid').innerHTML=list.map(t=>`<a class="lnk glass tilt reveal" href="${esc(t.url)}" target="_blank" rel="noopener"><div class="ic">${esc(t.name[0])}</div><div><h4>${esc(t.name)}</h4><p>${esc(t.category)} · ${esc(t.free)}<br>${esc(t.best)}</p></div></a>`).join('');
+  bindEffects();
+}
+
+/* ---------------- آموزش‌های روزانه ---------------- */
+const LEARN_CATS = [['all','همه'],['general','هوش مصنوعی عمومی'],['video','ساخت ویدیو'],['image','ساخت عکس'],['news','اخبار ویدیویی']];
+const CAT_LABEL  = { general:'عمومی', video:'ساخت ویدیو', image:'ساخت عکس', news:'اخبار ویدیویی' };
+let LEARN = [], learnCat = 'all';
+
+function renderLearnChips(){
+  $('#learnChips').innerHTML = LEARN_CATS.map(([k,t]) => `<button class="chip ${k===learnCat?'active':''}" data-c="${k}">${t}</button>`).join('');
+}
+$('#learnChips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  learnCat=b.dataset.c; showAllLearn=false; renderLearnChips(); renderLearn();
+  if(learnCat!=='all') bumpInterest(learnCat,1);
+});
+
+const PRICING_BADGE_MAP = {
+  unlimited_free: 'رایگان نامحدود',
+  limited_free: 'رایگان با اعتبار محدود',
+  paid: 'پولی',
+};
+function pricingBadgeHtml(v){
+  const label = v && v.pricingTier ? PRICING_BADGE_MAP[v.pricingTier] : '';
+  return label ? `<span class="lang-badge">${esc(label)}</span>` : '';
+}
+function videoCard(v){
+  const platform = v.platform || 'youtube';
+  const mediaId = v.videoId || v.id;
+  const thumb = v.thumb || (platform==='youtube' ? `https://img.youtube.com/vi/${encodeURIComponent(mediaId)}/hqdefault.jpg` : '');
+  const platformLabel = platform==='aparat' ? 'آپارات' : 'YouTube';
+  return `<div class="video learn-card glass tilt reveal" id="v-${esc(v.id)}" data-cat="${esc(v.cat||'video')}">
+    <div class="thumb" data-id="${esc(mediaId)}" data-platform="${esc(platform)}"><span class="vtag">${esc(CAT_LABEL[v.cat]||'آموزش')}</span>${thumb?`<img loading="lazy" src="${esc(thumb)}" alt="${esc(v.title)}">`:''}<div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+    <h3>${esc(v.title)}${pricingBadgeHtml(v)}${v.hasPersianCaptions?'<span class="lang-badge">زیرنویس فارسی</span>':''}${v.lang==='en'?'<span class="lang-badge">English</span>':''}</h3>${v.caption?`<p class="vcap">${esc(v.caption)}</p>`:''}<span>${esc(v.channel||'')} · ${platformLabel} · ${v.added?faShort.format(new Date(v.added)):''}</span>
+  </div>`;
+}
+let showAllLearn=false;
+const ARCHIVE_CAT_ORDER=['video','image','general','news'];
+function openCategoryArchive(cat){
+  learnCat=cat;
+  showAllLearn=true;
+  renderLearnChips();
+  renderLearn();
+  $('#learn')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderLearn(){
+  const grid=$('#learnGrid');
+  const btn=$('#learnShowAll');
+  const faNum=n=>new Intl.NumberFormat('fa-IR').format(n);
+
+  // نمای «همه»: سه آموزش تازه از هر دسته، همراه با دکمه آرشیو همان دسته
+  if(learnCat==='all' && !showAllLearn){
+    const sections=ARCHIVE_CAT_ORDER.map(cat=>{
+      const full=LEARN.filter(v=>v.cat===cat);
+      if(!full.length) return '';
+      const top3=full.slice(0,3);
+      return `<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px"><h3 style="margin:0;font-size:1.1rem">${esc(CAT_LABEL[cat]||cat)}</h3><button type="button" class="btn btn-ghost" data-open-cat="${cat}" style="padding:8px 16px;font-size:.82rem;margin-inline-start:0">مشاهده همه (${faNum(full.length)})</button></div>${top3.map(videoCard).join('')}`;
+    }).filter(Boolean);
+
+    grid.innerHTML=sections.length
+      ?sections.join('')
+      :`<div class="empty">هنوز آموزشی ثبت نشده است. به‌زودی اینجا پر می‌شود ✨</div>`;
+
+    grid.querySelectorAll('[data-open-cat]').forEach(b=>{
+      b.addEventListener('click',()=>openCategoryArchive(b.dataset.openCat));
+    });
+    if(btn) btn.hidden=true;
+  }else{
+    const full=LEARN.filter(v=>learnCat==='all'||v.cat===learnCat);
+    const list=showAllLearn?full:full.slice(0,3);
+
+    grid.innerHTML=list.length
+      ?list.map(videoCard).join('')
+      :`<div class="empty">هنوز آموزشی در این بخش ثبت نشده است. به‌زودی اینجا پر می‌شود ✨</div>`;
+
+    if(btn){
+      btn.hidden=full.length<=3;
+      btn.textContent=showAllLearn
+        ?'بازگشت به خلاصه'
+        :`مشاهده همه (${faNum(full.length)})`;
+    }
+  }
+  bindEffects();
+}
+$('#learnShowAll')?.addEventListener('click',()=>{
+  showAllLearn=!showAllLearn;
+  renderLearn();
+});
+
+function focusFromHash(){
+  const raw=decodeURIComponent(location.hash||'');
+  const m=raw.match(/^#v-([\w:-]{3,100})$/); if(!m) return;
+  let el=document.getElementById('v-'+m[1]);
+  if(!el){ showAllLearn=true; learnCat='all'; renderLearnChips(); renderLearn(); el=document.getElementById('v-'+m[1]); }
+  if(!el) return;
+  el.classList.add('in','hl');
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),200);
+}
+window.addEventListener('hashchange', focusFromHash);
+
+/* ---------------- جست‌وجوی هوشمند ۳ لایه (داخلی + آنلاین موازی + معنایی/املایی) ---------------- */
+function normalizeFa(s){
+  const faDigits='۰۱۲۳۴۵۶۷۸۹', arDigits='٠١٢٣٤٥٦٧٨٩';
+  return String(s||'').toLowerCase()
+    .replace(/[۰-۹]/g,d=>faDigits.indexOf(d))
+    .replace(/[٠-٩]/g,d=>arDigits.indexOf(d))
+    .replace(/[\u200c\u200f\u200e]/g,' ')
+    .replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[أإٱآ]/g,'ا').replace(/ۀ/g,'ه').replace(/ة/g,'ه')
+    .replace(/[ً-ٰٟ]/g,'').replace(/[^\p{L}\p{N}\s._+-]/gu,' ').replace(/\s+/g,' ').trim();
+}
+function editDist(a,b){
+  if(a===b) return 0;
+  if(!a.length) return b.length;
+  if(!b.length) return a.length;
+  if(Math.abs(a.length-b.length)>2) return 3;
+  const dp=Array.from({length:a.length+1},(_,i)=>[i]);
+  for(let j=0;j<=b.length;j++) dp[0][j]=j;
+  for(let i=1;i<=a.length;i++){
+    for(let j=1;j<=b.length;j++){
+      dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]:1+Math.min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1]);
+    }
+  }
+  return dp[a.length][b.length];
+}
+const SEARCH_ALIASES={
+  gemini:['جمنای','جمنایی','جمینای','جیمینای','جمرایی','جمرای','جمنی','جمینی','گمنی','گوگل جمنای','گوگل جمینای','gemini'],
+  chatgpt:['چت جی پی تی','چتجیپی تی','جی پی تی','چتgpt','chatgpt','gpt','openai'],
+  kling:['کلینگ','کلنک','کلیینگ','kling'],
+  hailuo:['هایلو','مینیمکس','hailuo','minimax'],
+  runway:['رانوی','ران وی','runway'],
+  leonardo:['لئوناردو','لئونادو','لوناردو','leonardo'],
+  ideogram:['ایدئوگرام','ایدوگرام','ideogram'],
+  perplexity:['پرپلکسیتی','پروپلکسیتی','perplexity'],
+  claude:['کلود','کلاد','آنتروپیک','claude','anthropic'],
+  grok:['گراک','گروک','grok'],
+  deepseek:['دیپ سیک','دیپسیک','deepseek'],
+  copilot:['کوپایلت','کوپایلوت','copilot'],
+  pika:['پیکا','pika'],
+  flux:['فلاکس','flux'],
+  sora:['سورا','sora'],
+  arena:['آرنا','lmarena','arena'],
+  midjourney:['میدجرنی','midjourney'],
+  capcut:['کپ کات','کپکات','capcut'],
+  suno:['سونو','suno'],
+  elevenlabs:['الون لبز','elevenlabs']
+};
+const GENERIC_WORDS=new Set(['اموزش','فارسی','هوش','مصنوعی','رایگان','مجانی','جدید','بهترین','چیست','چیه','برای','با','در','از','ساخت','کار','نحوه','روش','عکس','تصویر','ویدیو','کلیپ','ai','tutorial','free','video','image','news']);
+function expandQuery(q){
+  const n=normalizeFa(q);
+  const rawTokens=n.split(' ').filter(Boolean);
+  const terms=new Set(rawTokens);
+  for(const [key,vals] of Object.entries(SEARCH_ALIASES)){
+    const all=[key,...vals].map(normalizeFa);
+    const hit=all.some(a=>n.includes(a) || rawTokens.some(rt=>rt.length>=4 && a.length>=4 && !a.includes(' ') && editDist(rt,a)<=1));
+    if(hit){
+      terms.add(key);
+      all.forEach(a=>a.split(' ').forEach(x=>{if(x.length>=3) terms.add(x);}));
+    }
+  }
+  return [...terms].filter(x=>x.length>=3 && !GENERIC_WORDS.has(x));
+}
+function searchScore(hay,q){
+  const h=normalizeFa(hay), hWords=h.split(' ').filter(Boolean);
+  const terms=expandQuery(q);
+  if(!terms.length) return 0;
+  let score=0;
+  for(const t of terms){
+    if(hWords.includes(t)) score+=10;
+    else if(h.includes(t)) score+=6;
+    else if(t.length>=4 && hWords.some(w=>w.length>=4 && editDist(w,t)<=1)) score+=4;
+    else if(t.length>=4 && hWords.some(w=>w.startsWith(t)||t.startsWith(w))) score+=2;
+  }
+  return score;
+}
+function inferCatFromQuery(q){
+  const s=normalizeFa(q);
+  if(/ویدیو|کلیپ|kling|کلینگ|hailuo|هایلو|runway|رانوی|pika|veo|sora|wan|capcut/.test(s)) return 'video';
+  if(/عکس|تصویر|flux|stable|leonardo|لئوناردو|ideogram|ایدئوگرام|designer|پرامپت/.test(s)) return 'image';
+  if(/خبر|اخبار|آپدیت|مدل جدید/.test(s)) return 'news';
+  if(/gemini|جمنای|جمرایی|chatgpt|چت جی پی تی|claude|کلود|deepseek|دیپ سیک/.test(s)) return 'general';
+  return '';
+}
+
+let searchTimer=null, searchAbort=null, lastSearchSeq=0;
+const publicSearchCache=new Map(); // Only public non-private search responses
+const SEARCH_CACHE_TTL=5*60*1000;
+
+function renderOnlineItems(items, existingKeys){
+  const fresh=(items||[]).filter(it=>!existingKeys.has(String(it.url||'').toLowerCase()) && !existingKeys.has(String(it.videoId||'').toLowerCase()));
+  if(!fresh.length) return '';
+  return fresh.map(it=>{
+    const langTag=(it.free===true?'<span class="lang-badge">رایگان</span>':'')+(it.lang==='en'?'<span class="lang-badge">English</span>':'<span class="lang-badge">فارسی</span>');
+    const dateTxt=it.published?` · ${esc(it.published)}`:'';
+    if(it.platform==='youtube' && it.videoId){
+      return `<div class="video learn-card glass tilt reveal"><div class="thumb" data-id="${esc(it.videoId)}" data-platform="youtube"><span class="vtag">آنلاین</span><img loading="lazy" src="${esc(it.thumb||`https://img.youtube.com/vi/${encodeURIComponent(it.videoId)}/hqdefault.jpg`)}" alt="${esc(it.title)}"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div><h3>${esc(it.title)}${langTag}</h3><p class="vcap">${esc(it.description||'')}</p><span>${esc(it.channel||it.source||'YouTube')}${dateTxt}</span></div>`;
+    }
+    return `<a class="card glass tilt reveal" href="${esc(it.url)}" target="_blank" rel="noopener"><span class="tag">${esc(it.source||'آنلاین')}${langTag}</span><h3>${esc(it.title)}</h3><p>${esc(it.description||'')}</p><div class="meta"><span>نتیجه آنلاین${dateTxt}</span><span class="go">مشاهده <span>←</span></span></div></a>`;
+  }).join('');
+}
+
+async function fetchOnlineSearch(q, seq, existingKeys){
+  const searchUrl=CONFIG.aiSearchUrl || (CONFIG.aiApiUrl ? CONFIG.aiApiUrl.replace(/\/+$/,'')+'/search' : '');
+  if(!searchUrl) return;
+  const cacheKey=normalizeFa(q);
+  const cached=publicSearchCache.get(cacheKey);
+  if(cached && (Date.now()-cached.ts<SEARCH_CACHE_TTL)){
+    if(seq!==lastSearchSeq) return;
+    const htmlOnline=renderOnlineItems(cached.items, existingKeys);
+    const st=$('#searchOnlineStatus');
+    if(st) st.textContent=htmlOnline?'نتایج آنلاین تکمیلی (از حافظه کش)':'';
+    if(htmlOnline) $('#searchGrid').insertAdjacentHTML('beforeend', htmlOnline);
+    bindEffects();
+    return;
+  }
+  // Item #8: Race-free per-request AbortController — an older request's timeout NEVER aborts a newer request!
+  if(searchAbort){ searchAbort.abort(); searchAbort=null; }
+  const reqCtrl=new AbortController();
+  searchAbort=reqCtrl;
+  const timeout=setTimeout(()=>{ reqCtrl.abort(); }, 14000); // strictly scoped to reqCtrl (> Worker 8500ms)
+  try{
+    const r=await fetch(`${searchUrl}?q=${encodeURIComponent(q)}`, {signal:reqCtrl.signal});
+    if(seq!==lastSearchSeq || !r.ok) return;
+    const j=await r.json();
+    if(seq!==lastSearchSeq) return;
+    const items=Array.isArray(j.items)?j.items:[];
+    if(publicSearchCache.size>=50) publicSearchCache.delete(publicSearchCache.keys().next().value);
+    publicSearchCache.set(cacheKey,{ts:Date.now(),items});
+    const htmlOnline=renderOnlineItems(items, existingKeys);
+    const st=$('#searchOnlineStatus');
+    if(st){
+      if(htmlOnline) st.textContent='نتایج آنلاین تکمیلی:';
+      else st.remove();
+    }
+    if(htmlOnline){
+      $('#searchGrid').insertAdjacentHTML('beforeend', htmlOnline);
+      bindEffects();
+    }
+  }catch{
+    const st=$('#searchOnlineStatus');
+    if(st && seq===lastSearchSeq) st.remove();
+  }finally{
+    clearTimeout(timeout);
+    if(searchAbort===reqCtrl) searchAbort=null;
+  }
+}
+
+function runSearch(fromTyping=false){
+  clearTimeout(searchTimer);
+  const q=$('#smartSearch').value.trim();
+  lastSearchSeq++;
+  const seq=lastSearchSeq;
+  if(!q){
+    clearTimeout(window.__onlineSearchTimer);
+    if(searchAbort){searchAbort.abort();searchAbort=null;}
+    $('#searchGrid').innerHTML='';
+    return;
+  }
+  if(!fromTyping){
+    const cat=inferCatFromQuery(q);
+    bumpInterest(cat,2,q);
+  }
+  // Tier 1 + Tier 3: Instant local semantic/typo-tolerant search
+  const videos=LEARN.map(v=>({v,score:searchScore(`${v.title} ${v.caption||''} ${v.channel||''} ${CAT_LABEL[v.cat]||''}`,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||((b.v.lang==='fa'?1:0)-(a.v.lang==='fa'?1:0))||(b.v.views||0)-(a.v.views||0)).slice(0,10).map(x=>x.v);
+  const news=NEWS.map(n=>({n,score:searchScore(`${n.title} ${n.summary||''} ${n.category||''} ${n.source||''}`,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6).map(x=>x.n);
+  const toolMatches=AI_TOOLS.map(t=>({t,score:searchScore(toolSearchText(t),q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6).map(x=>x.t);
+  const existingKeys=new Set();
+  videos.forEach(v=>existingKeys.add(String(v.videoId||v.id||'').toLowerCase()));
+  news.forEach(n=>existingKeys.add(String(n.url||'').toLowerCase()));
+  toolMatches.forEach(t=>existingKeys.add(String(t.url||'').toLowerCase()));
+
+  const parts=[];
+  parts.push(...videos.map(videoCard));
+  parts.push(...news.map(n=>`<a class="card glass tilt reveal" href="${esc(n.url)}" target="_blank" rel="noopener"><span class="tag">خبر${n.lang==='en'?'<span class="lang-badge">English</span>':''}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary||'')}</p></a>`));
+  parts.push(...toolMatches.map(t=>`<a class="lnk glass tilt reveal" href="${esc(t.url)}" target="_blank" rel="noopener"><div class="ic">${esc(t.name[0])}</div><div><h4>${esc(t.name)}</h4><p>${esc(t.category)} · ${esc(t.free)}<br>${esc(t.best)}</p></div></a>`));
+
+  const statusHtml=q.length>=2?`<div class="search-status" id="searchOnlineStatus">در حال بررسی منابع آنلاین تکمیلی…</div>`:'';
+  $('#searchGrid').innerHTML=(parts.length?parts.join(''):`<div class="empty">نتیجه فوری داخل آرشیو سایت پیدا نشد؛ در حال جست‌وجوی منابع آنلاین مرتبط…</div>`)+statusHtml;
+  bindEffects();
+
+  // Tier 2: Parallel non-blocking online search (550ms debounce while typing; immediate on Enter/click)
+  if(q.length>=2){
+    clearTimeout(window.__onlineSearchTimer);
+    if(fromTyping){
+      window.__onlineSearchTimer=setTimeout(()=>fetchOnlineSearch(q, seq, existingKeys), 550);
+    }else{
+      fetchOnlineSearch(q, seq, existingKeys);
+    }
+  }
+}
+$('#smartSearchBtn').onclick=()=>runSearch(false);
+$('#smartSearch').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch(false);});
+$('#smartSearch').addEventListener('input',()=>{
+  clearTimeout(searchTimer);
+  const v=$('#smartSearch').value.trim();
+  if(!v){runSearch(true);return;}
+  searchTimer=setTimeout(()=>runSearch(true),120);
+});
+$('#smartSearch').addEventListener('search',()=>{
+  if(!$('#smartSearch').value.trim()) runSearch(true);
+});
+
+/* ---------------- پیشنهاد شخصی ---------------- */
+function renderPersonal(){
+  const target=$('#personalGrid'); if(!target) return;
+  if(!personalEnabled){ target.innerHTML=`<div class="empty">پیشنهاد شخصی خاموش است.</div>`; return; }
+  const score=v=>(pref.scores?.[v.cat]||0)*10 + (v.added?Date.parse(v.added)||0:0)/1e12 + Math.log10((v.views||0)+1);
+  const list=LEARN.slice().sort((a,b)=>score(b)-score(a)).slice(0,6);
+  target.innerHTML=list.length?list.map(videoCard).join(''):`<div class="empty">بعد از چند جست‌وجو یا تماشای ویدیو، پیشنهادهای شخصی اینجا ظاهر می‌شوند.</div>`;
+  bindEffects();
+}
+function updatePersonalToggle(){ $('#togglePersonal').textContent='پیشنهاد شخصی: '+(personalEnabled?'روشن':'خاموش'); }
+$('#togglePersonal').onclick=()=>{personalEnabled=!personalEnabled;localStorage.setItem('airooz-personal',personalEnabled?'1':'0');updatePersonalToggle();renderPersonal();};
+updatePersonalToggle();
+
+/* ---------------- ورود و ثبت‌نام حذف شده؛ شخصی‌سازی فقط محلی است ---------------- */
+/* ---------------- دستیار هوشمند / پشتیبانی ---------------- */
+const siteLinks=$('#siteLinks'), navToggle=$('#navToggle');
+if(navToggle){
+  navToggle.addEventListener('click',()=>{
+    const opened=siteLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',opened?'true':'false');
+    navToggle.textContent=opened?'×':'☰';
+  });
+  siteLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    siteLinks.classList.remove('open');navToggle.setAttribute('aria-expanded','false');navToggle.textContent='☰';
+  }));
+}
+const supportPanel=$('#supportPanel');
+const supportGreeting=$('#supportGreeting');
+const supportGreetingText='سلام 👋 خوش اومدی به هوش مصنوعی روز. حالت چطوره؟ امروز دوست داری درباره‌ی کدوم هوش مصنوعی حرف بزنیم، آموزش پیدا کنیم یا سؤال دیگه‌ای بپرسی؟';
+let greetingTimer=null,typingTimer=null;
+function hideSupportGreeting(){
+  if(!supportGreeting || !supportGreeting.classList.contains('show')) return;
+  supportGreeting.classList.remove('show');supportGreeting.classList.add('hide');
+  clearTimeout(greetingTimer);clearInterval(typingTimer);
+  setTimeout(()=>{supportGreeting.classList.remove('hide');supportGreeting.textContent='';},320);
+}
+function showSupportGreeting(){
+  if(!supportGreeting || supportPanel.classList.contains('open')) return;
+  clearTimeout(greetingTimer);clearInterval(typingTimer);supportGreeting.textContent='';
+  supportGreeting.classList.remove('hide');supportGreeting.classList.add('show');let i=0;
+  typingTimer=setInterval(()=>{supportGreeting.textContent+=supportGreetingText.charAt(i++);if(i>=supportGreetingText.length)clearInterval(typingTimer);},32);
+  greetingTimer=setTimeout(hideSupportGreeting,10000);
+}
+window.addEventListener('load',()=>setTimeout(()=>{hideSupportGreeting();openSupportPanel();},1050),{once:true});
+document.addEventListener('pointerdown',event=>{if(supportGreeting?.classList.contains('show')&&!supportGreeting.contains(event.target)&&!$('#supportFab').contains(event.target))hideSupportGreeting();});
+window.addEventListener('scroll',hideSupportGreeting,{passive:true});
+function syncSupportViewport(){
+  if(!supportPanel.classList.contains('open')||!window.visualViewport||!matchMedia('(max-width:700px)').matches)return;
+  const vv=window.visualViewport;
+  const keyboardOpen=vv.height < window.innerHeight*.78;
+  if(keyboardOpen){
+    supportPanel.style.top=Math.max(6,vv.offsetTop+6)+'px';
+    supportPanel.style.bottom='auto';
+    supportPanel.style.height=Math.max(220,vv.height-12)+'px';
+    supportPanel.style.maxHeight='none';
+  }else{
+    supportPanel.style.top='';supportPanel.style.bottom='';supportPanel.style.height='';supportPanel.style.maxHeight='';
+  }
+}
+function openSupportPanel(){supportPanel.classList.add('open');setTimeout(syncSupportViewport,80);}
+function closeSupportPanel(){supportPanel.classList.remove('open');supportPanel.style.top='';supportPanel.style.bottom='';supportPanel.style.height='';supportPanel.style.maxHeight='';}
+$('#supportFab').onclick=()=>{hideSupportGreeting();supportPanel.classList.contains('open')?closeSupportPanel():openSupportPanel();};
+$('#closeSupport').onclick=closeSupportPanel;
+const chatInputEl=$('#chatInput');
+function resizeChatInput(){chatInputEl.style.height='auto';chatInputEl.style.height=Math.min(chatInputEl.scrollHeight,Math.round(window.innerHeight*.42))+'px';}
+chatInputEl.addEventListener('input',resizeChatInput);resizeChatInput();
+chatInputEl.addEventListener('focus',()=>setTimeout(syncSupportViewport,120));
+chatInputEl.addEventListener('blur',()=>setTimeout(syncSupportViewport,220));
+if(window.visualViewport){window.visualViewport.addEventListener('resize',syncSupportViewport);window.visualViewport.addEventListener('scroll',syncSupportViewport);}
+
+function renderChatMarkdown(text){
+  let safe=esc(text||'');
+  safe=safe.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  safe=safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|#v-[\w:-]+)\)/g,(_,label,url)=>{
+    const ext=/^https?:\/\//i.test(url);
+    return `<a href="${url}"${ext?' target="_blank" rel="noopener"':''}>${label}</a>`;
+  });
+  return safe;
+}
+function addBubble(text,who='ai',isMarkdown=false){
+  const d=document.createElement('div');
+  d.className='bubble '+who;
+  if(isMarkdown) d.innerHTML=renderChatMarkdown(text);
+  else d.textContent=text;
+  $('#chatLog').appendChild(d);
+  $('#chatLog').scrollTop=$('#chatLog').scrollHeight;
+  return d;
+}
+function plainAssistantText(value){const box=document.createElement('div');box.innerHTML=renderChatMarkdown(value||'');return (box.textContent||'').trim();}
+let activeTtsAudio=null,activeTtsUrl=null,activeTtsButton=null,activeTtsController=null,activeTtsPlaybackDone=null;
+function resetTtsButton(button){
+  if(button){button.classList.remove('is-speaking');button.disabled=false;button.textContent='🔊 شنیدن پاسخ';}
+}
+function stopAssistantAudio(){
+  if(activeTtsController){try{activeTtsController.abort();}catch{}activeTtsController=null;}
+  if(activeTtsPlaybackDone){const done=activeTtsPlaybackDone;activeTtsPlaybackDone=null;done('stopped');}
+  if(activeTtsAudio){try{activeTtsAudio.pause();activeTtsAudio.currentTime=0;}catch{}activeTtsAudio=null;}
+  if(activeTtsUrl){try{URL.revokeObjectURL(activeTtsUrl);}catch{}activeTtsUrl=null;}
+  if(activeTtsButton)resetTtsButton(activeTtsButton);
+  activeTtsButton=null;
+}
+function splitTtsText(text,max=3000){
+  const sentences=text.match(/[^.!؟?\n]+[.!؟?\n]*/g)||[text];
+  const chunks=[];let current='';
+  for(const sentence of sentences){
+    if((current+sentence).length<=max){current+=sentence;continue;}
+    if(current.trim()){chunks.push(current.trim());current='';}
+    let rest=sentence;
+    while(rest.length>max){
+      let cut=rest.lastIndexOf(' ',max);
+      if(cut<Math.floor(max*.55))cut=max;
+      chunks.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trim();
+    }
+    current=rest;
+  }
+  if(current.trim())chunks.push(current.trim());
+  return chunks.length?chunks:[text.slice(0,max)];
+}
+async function speakAssistantText(value,button){
+  if(activeTtsButton===button){
+    if(activeTtsController || activeTtsAudio){stopAssistantAudio();return;}
+  }
+  stopAssistantAudio();
+  const textToRead=plainAssistantText(value);
+  if(!textToRead)return;
+  const base=String(CONFIG.aiApiUrl||'').replace(/\/+$/,'');
+  if(!base){addBubble('سرویس تولید صدای هوش مصنوعی هنوز تنظیم نشده است.','ai');return;}
+  const chunks=splitTtsText(textToRead,3000);
+  activeTtsButton=button;
+  try{
+    for(let index=0;index<chunks.length;index++){
+      if(activeTtsButton!==button)return;
+      const controller=new AbortController();activeTtsController=controller;
+      if(button){button.classList.add('is-speaking');button.textContent=chunks.length>1?`در حال ساخت صدا ${index+1}/${chunks.length}…`:'در حال ساخت صدا…';}
+      const response=await fetch(`${base}/tts`,{
+        method:'POST',signal:controller.signal,
+        headers:{'Content-Type':'application/json','Accept':'audio/wav,application/json'},
+        body:JSON.stringify({text:chunks[index]})
+      });
+      activeTtsController=null;
+      if(!response.ok){
+        let message=`تولید صدا ناموفق بود (HTTP ${response.status}).`;
+        try{const data=await response.json();if(data?.error)message=data.error;}catch{}
+        throw new Error(message);
+      }
+      const blob=await response.blob();
+      if(activeTtsButton!==button)return;
+      if(!blob.size || !/^audio\//i.test(blob.type||''))throw new Error('سرور فایل صوتی معتبر برنگرداند.');
+      activeTtsUrl=URL.createObjectURL(blob);
+      const audio=new Audio(activeTtsUrl);activeTtsAudio=audio;audio.preload='auto';
+      if(button){button.textContent=chunks.length>1?`⏹ توقف پخش (${index+1}/${chunks.length})`:'⏹ توقف پخش';}
+      const playbackResult=await new Promise(resolve=>{
+        activeTtsPlaybackDone=resolve;
+        audio.onended=()=>resolve('ended');
+        audio.onerror=()=>resolve('error');
+        audio.play().catch(()=>resolve('blocked'));
+      });
+      activeTtsPlaybackDone=null;
+      if(playbackResult==='stopped')return;
+      if(playbackResult!=='ended')throw new Error(playbackResult==='blocked'?'مرورگر شروع پخش را مسدود کرد؛ دوباره روی دکمه بزن.':'پخش فایل صوتی در این دستگاه ناموفق بود.');
+      activeTtsAudio=null;
+      if(activeTtsUrl){URL.revokeObjectURL(activeTtsUrl);activeTtsUrl=null;}
+    }
+    if(activeTtsButton===button){resetTtsButton(button);activeTtsButton=null;}
+  }catch(error){
+    if(error?.name==='AbortError')return;
+    if(activeTtsButton===button){
+      if(activeTtsAudio){try{activeTtsAudio.pause();}catch{}activeTtsAudio=null;}
+      if(activeTtsUrl){URL.revokeObjectURL(activeTtsUrl);activeTtsUrl=null;}
+      activeTtsController=null;activeTtsPlaybackDone=null;
+      resetTtsButton(button);activeTtsButton=null;
+      addBubble(`صدای پاسخ دریافت نشد: ${error?.message||'خطای نامشخص'}`,'ai');
+    }
+  }
+}
+function addSpeakControl(bubble,value){
+  if(!bubble||bubble.querySelector('.bubble-speak'))return;
+  const btn=document.createElement('button');btn.type='button';btn.className='bubble-speak';btn.textContent='🔊 شنیدن پاسخ';btn.setAttribute('aria-label','پخش صوتی پاسخ دستیار');
+  btn.addEventListener('click',()=>speakAssistantText(value,btn));bubble.appendChild(btn);
+}
+addSpeakControl(document.querySelector('#chatLog .bubble.ai'), document.querySelector('#chatLog .bubble.ai')?.textContent||'');
+let chatHistory=[];
+function detectAssistantIntent(message){
+  const m=normalizeFa(message);
+  if(/^(سلام|درود|hello|hi|سلام خوبی|سلام چطوری)/.test(m)) return 'greeting';
+  if(/خوبی|چطوری|چه خبر|چیکار میکنی/.test(m)) return 'smalltalk';
+  if(/اموزش|یاد بده|یادگیری|ویدیو.*(بده|نشون|نشان|پیدا)|چطور.*کار/.test(m)) return 'tutorial';
+  if(/ترجمه|ترجمه کن/.test(m)) return 'translate';
+  if(/خبر|اخبار/.test(m)) return 'news';
+  if(/تلگرام|کانال|premiere/.test(m)) return 'telegram';
+  return 'question';
+}
+function detectAssistantTool(message){
+  const m=normalizeFa(message);
+  const aliases={
+    Gemini:['gemini','جمنای','جمنایی','جمینای','جیمینای','جمرایی','جمرای','جمنی','گوگل جمنای','گوگل جمینای'],
+    ChatGPT:['chatgpt','chat gpt','چت جی پی تی','چتجیپی تی','جی پی تی'],
+    Claude:['claude','کلود','کلاد'],
+    Kling:['kling','کلینگ'],
+    Leonardo:['leonardo','لئوناردو'],
+    Runway:['runway','رانوی'],
+    Ideogram:['ideogram','ایدئوگرام'],
+    Copilot:['copilot','کوپایلت','کوپایلوت'],
+    DeepSeek:['deepseek','deep seek','دیپ سیک']
+  };
+  for(const [name,words] of Object.entries(aliases)) if(words.some(w=>m.includes(normalizeFa(w)))) return name;
+  // اگر پیام ادامه‌ی گفتگوست: آخرین ابزار صریحی که کاربر نام برده بود حفظ شود.
+  for(const h of [...chatHistory].filter(x=>x.role==='user').reverse()){
+    const hm=normalizeFa(h.text||'');
+    for(const [name,words] of Object.entries(aliases)) if(words.some(w=>hm.includes(normalizeFa(w)))) return name;
+  }
+  return null;
+}
+function findTutorialsForTool(tool){
+  if(!tool) return [];
+  const keys={Gemini:['gemini','جمنای','جمینای','جیمینای','جمرایی'],ChatGPT:['chatgpt','چت جی پی تی'],Claude:['claude','کلود','کلاد'],Kling:['kling','کلینگ'],Leonardo:['leonardo','لئوناردو'],Runway:['runway','رانوی'],Ideogram:['ideogram','ایدئوگرام'],Copilot:['copilot','کوپایلت','کوپایلوت'],DeepSeek:['deepseek','دیپ سیک']}[tool]||[tool];
+  return LEARN.filter(v=>keys.some(k=>normalizeFa(`${v.title} ${v.caption||''} ${v.channel||''}`).includes(normalizeFa(k))))
+    .sort((a,b)=>(b.views||0)-(a.views||0));
+}
+function assistantLocalReply(message){
+  const m=normalizeFa(message);
+  const intent=detectAssistantIntent(message);
+  const tool=detectAssistantTool(message);
+  if(intent==='greeting') return 'سلام 👋 خوش اومدی! من دستیار «هوش مصنوعی روز» هستم. امروز دوست داری درباره چه چیزی کار کنیم؟ آموزش یک ابزار، ساخت عکس یا ویدیو، کدنویسی، ترجمه یا خبرهای هوش مصنوعی؟';
+  if(intent==='smalltalk') return 'مرسی 😄 من خوبم و آماده‌ام کمکت کنم. بگو امروز دنبال یادگیری کدوم هوش مصنوعی هستی یا چه کاری می‌خوای با AI انجام بدی؟';
+  if(intent==='tutorial'){
+    if(!tool) return 'حتماً 👌 فقط اسم ابزار یا موضوع را بگو؛ مثلاً «Gemini»، «Kling» یا «ChatGPT». من آموزش‌های فارسی موجود در خود سایت را پیدا می‌کنم.';
+    const found=findTutorialsForTool(tool);
+    if(found.length){
+      const top=found.slice(0,3);
+      return `حتماً 👌 ${top.length} آموزش فارسی مرتبط با ${tool} پیدا کردم:\n\n`+top.map((v,i)=>`${i+1}) ${v.title}\n${SITE_URL_FOR_CHAT}/#v-${v.id}`).join('\n\n')+'\n\nبا باز کردن لینک، ویدیو داخل خود سایت نمایش داده می‌شود.';
+    }
+    return `در حال حاضر آموزش فارسی «${tool}» داخل آرشیو سایت ثبت نشده. در جست‌وجوی سایت نام ${tool} را بزن؛ کارگر روزانه آموزش‌های جدید را به آرشیو اضافه می‌کند.`;
+  }
+  if(intent==='translate') return 'بله. اگر متن را همین‌جا بفرستی، وقتی دستیار آنلاین Gemini فعال باشد خودم ترجمه‌اش می‌کنم. برای پیدا کردن ابزار ترجمه داخل سایت هم «Google Translate» یا «ترجمه» را جست‌وجو کن.';
+  if(intent==='telegram') return `کانال رسمی آرمان: ${TELEGRAM_URL}`;
+  if(intent==='news') return 'بخش «اخبار روز» تازه‌ترین خبرهای ثبت‌شده را نشان می‌دهد و جدیدترین مورد بالاتر پین می‌شود. موضوع خبر را هم بگویی، دقیق‌تر راهنمایی می‌کنم.';
+  if(tool){
+    const t=AI_TOOLS.find(x=>x.name===tool || normalizeFa(x.name).includes(normalizeFa(tool)));
+    if(t) return `${t.name}: ${t.why}. وضعیت دسترسی: ${t.free}. اگر آموزش می‌خواهی فقط بنویس «آموزش ${t.name} را نشان بده».`;
+  }
+  if(/هوش مصنوعی|ai|مدل|کدنویسی|تصویر|عکس|ویدیو|صدا/.test(m)) return 'سؤالت را گرفتم. اول هدفت را مشخص می‌کنم و بعد فقط ابزار یا آموزش مرتبط با همان هدف را پیشنهاد می‌دهم. بگو دقیقاً چه خروجی می‌خواهی.';
+  return 'می‌خوام دقیق منظورت رو بگیرم 🙂 می‌تونی یک‌کم بیشتر بگی هدفت چیه؟ مثلاً دنبال آموزش هستی، می‌خوای یک ابزار مناسب پیدا کنی، یا درباره یک موضوع سؤال داری؟';
+}
+function showChatError(bubble, msg, retryText, retryFiles=[]){
+  bubble.className='bubble ai err';
+  bubble.innerHTML=`<div>${esc(msg)}</div><button type="button" class="retry-btn">↻ تلاش مجدد</button>`;
+  bubble.querySelector('.retry-btn').onclick=()=>{
+    bubble.remove();
+    sendAssistantRequest(retryText,retryFiles);
+  };
+  $('#chatLog').scrollTop=$('#chatLog').scrollHeight;
+}
+const CHAT_MAX_FILES=4, CHAT_MAX_FILE_BYTES=25*1024*1024, CHAT_MAX_TOTAL_BYTES=40*1024*1024;
+const CHAT_ALLOWED_EXT=new Set(['jpg','jpeg','png','webp','heic','heif','mp3','wav','m4a','aac','ogg','flac','mp4','webm','mov','mpeg','mpg','flv','wmv','3gp','pdf','txt','md','csv','json','html','htm','xml','rtf','docx','xlsx','pptx','odt','ods','odp']);
+const CHAT_OFFICE_EXT=new Set(['docx','xlsx','pptx','odt','ods','odp']);
+let selectedChatFiles=[];
+function chatFileExt(file){return String(file.name||'').split('.').pop().toLowerCase();}
+function formatChatSize(bytes){return bytes<1024*1024?`${Math.max(1,Math.round(bytes/1024))} KB`:`${(bytes/1024/1024).toFixed(1)} MB`;}
+function renderChatAttachments(){
+  const box=$('#chatAttachments'); if(!box)return;
+  box.replaceChildren();
+  box.hidden=!selectedChatFiles.length;
+  selectedChatFiles.forEach((file,index)=>{
+    const chip=document.createElement('div'); chip.className='chat-file-chip';
+    const icon=document.createElement('b'); icon.textContent=/^(png|jpe?g|webp|heic|heif)$/.test(chatFileExt(file))?'🖼️':/^(mp3|wav|m4a|aac|ogg|flac)$/.test(chatFileExt(file))?'🎙️':/^(mp4|webm|mov|mpeg|mpg|flv|wmv|3gp)$/.test(chatFileExt(file))?'🎬':chatFileExt(file)==='pdf'?'📄':CHAT_OFFICE_EXT.has(chatFileExt(file))?'📚':'📎';
+    const name=document.createElement('span'); name.textContent=`${file.name} · ${formatChatSize(file.size)}`;
+    const remove=document.createElement('button'); remove.type='button'; remove.setAttribute('aria-label','حذف فایل'); remove.textContent='×'; remove.onclick=()=>{selectedChatFiles.splice(index,1);renderChatAttachments();};
+    chip.append(icon,name,remove); box.appendChild(chip);
+  });
+  $('#chatUploadNote').textContent=selectedChatFiles.length?`${selectedChatFiles.length} فایل آماده ارسال است · حداکثر ۴ فایل · هر فایل ۲۵ مگابایت · مجموع ۴۰ مگابایت`:'📎 عکس، صدا، ویدیو، PDF، فایل Office یا لینک · هر فایل تا ۲۵MB، مجموع ۴۰MB. تحلیل فایل ممکن است از سهمیه Gemini مصرف کند.';
+}
+function addChatFiles(fileList){
+  const incoming=[...fileList];
+  for(const file of incoming){
+    const ext=chatFileExt(file);
+    if(!CHAT_ALLOWED_EXT.has(ext)){addBubble(`فرمت «${file.name}» فعلاً پشتیبانی نمی‌شود.`,'ai');continue;}
+    if(!file.size||file.size>CHAT_MAX_FILE_BYTES){addBubble(`حجم «${file.name}» باید حداکثر ۲۵ مگابایت باشد.`,'ai');continue;}
+    if(['txt','md','csv','json','html','htm','xml','rtf'].includes(ext)&&file.size>1024*1024){addBubble(`فایل متنی «${file.name}» باید حداکثر ۱ مگابایت باشد.`,'ai');continue;}
+    if(selectedChatFiles.length>=CHAT_MAX_FILES){addBubble('حداکثر ۴ فایل را می‌توانی هم‌زمان ارسال کنی.','ai');break;}
+    const total=[...selectedChatFiles,file].reduce((n,f)=>n+f.size,0);
+    if(total>CHAT_MAX_TOTAL_BYTES){addBubble('حجم مجموع فایل‌ها نباید از ۴۰ مگابایت بیشتر شود.','ai');continue;}
+    if(selectedChatFiles.some(f=>f.name===file.name&&f.size===file.size)) continue;
+    selectedChatFiles.push(file);
+  }
+  renderChatAttachments();
+}
+$('#chatAttach').onclick=()=>$('#chatFileInput').click();
+$('#chatFileInput').addEventListener('change',e=>{addChatFiles(e.target.files||[]);e.target.value='';});
+['dragenter','dragover'].forEach(type=>$('#supportPanel').addEventListener(type,e=>{if(Array.from(e.dataTransfer?.types||[]).includes('Files')){e.preventDefault();$('#supportPanel').classList.add('drag-active');}}));
+['dragleave','drop'].forEach(type=>$('#supportPanel').addEventListener(type,e=>{e.preventDefault();$('#supportPanel').classList.remove('drag-active');if(type==='drop'&&e.dataTransfer?.files?.length)addChatFiles(e.dataTransfer.files);}));
+async function unzipTextEntries(file){
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(bytes.length<22)throw new Error('فایل Office ناقص یا نامعتبر است.');
+  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  const u16=o=>view.getUint16(o,true), u32=o=>view.getUint32(o,true); let eocd=-1;
+  for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--){if(u32(i)===0x06054b50){eocd=i;break;}}
+  if(eocd<0)throw new Error('ساختار فایل فشرده Office معتبر نیست.');
+  const count=u16(eocd+10), cdOffset=u32(eocd+16);
+  if(count>5000)throw new Error('تعداد اجزای فایل Office بیش از حد مجاز است.');
+  let off=cdOffset, expandedTotal=0; const entries=new Map(); const decoder=new TextDecoder(); const ext=chatFileExt(file);
+  for(let i=0;i<count;i++){
+    if(off+46>bytes.length||u32(off)!==0x02014b50)break;
+    const flags=u16(off+8), method=u16(off+10), compSize=u32(off+20), uncompSize=u32(off+24), nameLen=u16(off+28), extraLen=u16(off+30), commentLen=u16(off+32), localOff=u32(off+42);
+    const name=decoder.decode(bytes.slice(off+46,off+46+nameLen)); off+=46+nameLen+extraLen+commentLen;
+    if(!name||name.endsWith('/'))continue;
+    const wanted=ext==='docx'?name==='word/document.xml':ext==='pptx'?/^ppt\/slides\/slide\d+\.xml$/.test(name):ext==='xlsx'?(name==='xl/sharedStrings.xml'||/^xl\/worksheets\/sheet\d+\.xml$/.test(name)):name==='content.xml';
+    if(!wanted)continue;
+    if(flags&1)throw new Error('فایل Office رمزگذاری‌شده است و قابل پردازش نیست.');
+    if(uncompSize>40*1024*1024||expandedTotal+uncompSize>40*1024*1024)throw new Error('حجم بازشده فایل Office بیش از حد مجاز است.');
+    if(localOff+30>bytes.length||u32(localOff)!==0x04034b50)throw new Error('ساختار یکی از بخش‌های فایل Office خراب است.');
+    const dataStart=localOff+30+u16(localOff+26)+u16(localOff+28);
+    if(dataStart+compSize>bytes.length)throw new Error('داده یکی از بخش‌های فایل Office ناقص است.');
+    const compressed=bytes.slice(dataStart,dataStart+compSize); let content;
+    if(method===0)content=compressed;
+    else if(method===8){
+      if(typeof DecompressionStream==='undefined')throw new Error('مرورگر فعلی از بازکردن امن فایل Office پشتیبانی نمی‌کند.');
+      const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw')); const reader=stream.getReader(); const chunks=[]; let size=0;
+      while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>40*1024*1024||expandedTotal+size>40*1024*1024){await reader.cancel();throw new Error('حجم بازشده فایل Office بیش از حد مجاز است.');}chunks.push(value);}
+      content=new Uint8Array(size);let pos=0;for(const chunk of chunks){content.set(chunk,pos);pos+=chunk.length;}
+    }else continue;
+    expandedTotal+=content.length;
+    if(expandedTotal>40*1024*1024)throw new Error('حجم بازشده فایل Office بیش از حد مجاز است.');
+    entries.set(name,decoder.decode(content));
+  }
+  return entries;
+}
+function decodeOfficeXml(value){
+  return String(value||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/<[^>]+>/g,' ')
+    .replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'")
+    .replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16)))
+    .replace(/\s+/g,' ').trim();
+}
+async function extractOfficeText(file){
+  const ext=chatFileExt(file); const entries=await unzipTextEntries(file); let output=[];
+  if(ext==='docx'){
+    const xml=entries.get('word/document.xml'); if(!xml)throw new Error('متن اصلی سند Word پیدا نشد.');
+    output=[...xml.matchAll(/<(?:[A-Za-z0-9_-]+:)?p\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?p>/g)].map(m=>decodeOfficeXml(m[1])).filter(Boolean);
+  }else if(ext==='pptx'){
+    const slides=[...entries.keys()].filter(k=>/^ppt\/slides\/slide\d+\.xml$/.test(k)).sort((a,b)=>Number(a.match(/slide(\d+)/)[1])-Number(b.match(/slide(\d+)/)[1]));
+    for(const name of slides){const xml=entries.get(name);const texts=[...xml.matchAll(/<(?:[A-Za-z0-9_-]+:)?t\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?t>/g)].map(m=>decodeOfficeXml(m[1])).filter(Boolean);if(texts.length)output.push(`اسلاید ${name.match(/slide(\d+)/)[1]}: ${texts.join(' | ')}`);}
+  }else if(ext==='xlsx'){
+    const sharedXml=entries.get('xl/sharedStrings.xml'); let shared=[];
+    if(sharedXml)shared=[...sharedXml.matchAll(/<(?:[A-Za-z0-9_-]+:)?si\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?si>/g)].map(m=>decodeOfficeXml(m[1]));
+    const sheets=[...entries.keys()].filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort((a,b)=>Number(a.match(/sheet(\d+)/)[1])-Number(b.match(/sheet(\d+)/)[1]));
+    for(const name of sheets){const xml=entries.get(name);const rows=[...xml.matchAll(/<(?:[A-Za-z0-9_-]+:)?row\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?row>/g)];for(const row of rows){const cells=[...row[1].matchAll(/<(?:[A-Za-z0-9_-]+:)?c\b([^>]*)>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?c>/g)];const vals=cells.map(c=>{const type=(c[1].match(/\bt=["']([^"']+)/)||[])[1]||'';const v=(c[2].match(/<(?:[A-Za-z0-9_-]+:)?v\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?v>/)||[])[1]||'';if(type==='s')return shared[Number(v)]||'';if(type==='inlineStr')return decodeOfficeXml(c[2]);return decodeOfficeXml(v);}).filter(Boolean);if(vals.length)output.push(vals.join(' | '));}}
+  }else{
+    const xml=entries.get('content.xml'); if(!xml)throw new Error('محتوای متنی سند OpenDocument پیدا نشد.');
+    output=[...xml.matchAll(/<(?:[A-Za-z0-9_-]+:)?p\b[^>]*>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?p>/g)].map(m=>decodeOfficeXml(m[1])).filter(Boolean);
+    if(!output.length)output=[decodeOfficeXml(xml)];
+  }
+  const text=output.join('\n').trim();
+  if(!text)throw new Error('متن قابل استخراجی از این فایل پیدا نشد.');
+  return {name:file.name,text:text.slice(0,90000)};
+}
+async function sendAssistantRequest(message,attachments=[]){
+  const pending=addBubble('','ai');
+  pending.classList.add('thinking');
+  pending.innerHTML='<span class="thinking-label">در حال فکر کردن</span><span class="thinking-dots" aria-label="در حال پردازش"><i></i><i></i><i></i></span>';
+  if(!CONFIG.aiApiUrl){
+    const local=attachments.length?'برای تحلیل فایل باید نسخه آنلاین دستیار فعال باشد.':'**[حالت آفلاین — سرور دستیار تنظیم نشده]**\n\n'+assistantLocalReply(message);
+    pending.classList.remove('thinking');pending.innerHTML=renderChatMarkdown(local);addSpeakControl(pending,local);
+    chatHistory.push({role:'assistant',text:local});
+    return;
+  }
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(), attachments.length?180000:30000);
+  try{
+    const tutorials=LEARN.map(v=>({v,s:searchScore(`${v.title} ${v.caption||''} ${v.channel||''} ${CAT_LABEL[v.cat]||''}`,message)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||(b.v.views||0)-(a.v.views||0)).slice(0,6).map(x=>({id:x.v.id,title:x.v.title,channel:x.v.channel,cat:x.v.cat,lang:x.v.lang||'fa',views:x.v.views||0,url:`${SITE_URL_FOR_CHAT}/#v-${x.v.id}`}));
+    const tools=AI_TOOLS.map(t=>({t,s:searchScore(toolSearchText(t),message)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,6).map(x=>({name:x.t.name,category:x.t.category,best:x.t.best,why:x.t.why,free:x.t.free}));
+    let requestBody,headers={'Accept':'text/event-stream, application/json'};
+    if(attachments.length){
+      requestBody=new FormData();
+      requestBody.append('message',message); requestBody.append('stream','true');
+      requestBody.append('history',JSON.stringify(chatHistory.slice(-12)));
+      requestBody.append('site','هوش مصنوعی روز'); requestBody.append('siteUrl',SITE_URL_FOR_CHAT);
+      requestBody.append('tutorials',JSON.stringify(tutorials)); requestBody.append('tools',JSON.stringify(tools));
+      const binaryFiles=[], extractedTextFiles=[];
+      for(const file of attachments){
+        if(CHAT_OFFICE_EXT.has(chatFileExt(file))) extractedTextFiles.push(await extractOfficeText(file));
+        else binaryFiles.push(file);
+      }
+      requestBody.append('extractedTextFiles',JSON.stringify(extractedTextFiles));
+      binaryFiles.forEach(file=>requestBody.append('files',file,file.name));
+    }else{
+      headers['Content-Type']='application/json';
+      requestBody=JSON.stringify({message,stream:true,history:chatHistory.slice(-12),site:'هوش مصنوعی روز',siteUrl:SITE_URL_FOR_CHAT,tutorials,tools});
+    }
+    const r=await fetch(CONFIG.aiApiUrl,{method:'POST',signal:controller.signal,headers,body:requestBody});
+    const ct=r.headers.get('content-type')||'';
+    if(!r.ok){
+      let errMsg=r.status===429?'تعداد درخواست‌ها زیاد است؛ کمی صبر کن و دوباره تلاش کن.':r.status===504?'پاسخ دستیار بیش از حد طول کشید (Timeout).':`ارتباط با دستیار دچار خطا شد (HTTP ${r.status}).`;
+      try{const j=await r.json(); if(j?.error) errMsg=j.error;}catch{}
+      showChatError(pending, errMsg, message, attachments);
+      return;
+    }
+    if(ct.includes('text/event-stream') && r.body){
+      const reader=r.body.getReader();
+      const decoder=new TextDecoder();
+      let buf='', full='';
+      pending.classList.remove('thinking');pending.textContent='';
+      while(true){
+        const {value,done}=await reader.read();
+        if(done) break;
+        buf+=decoder.decode(value,{stream:true});
+        const lines=buf.split(/\r?\n/);
+        buf=lines.pop()||'';
+        for(const line of lines){
+          if(!line.startsWith('data:')) continue;
+          const raw=line.slice(5).trim();
+          if(!raw||raw==='[DONE]') continue;
+          let evt;
+          try{evt=JSON.parse(raw);}catch{continue;}
+          if(evt.type==='chunk' && evt.text){
+            full+=evt.text;
+            pending.innerHTML=renderChatMarkdown(full);
+            $('#chatLog').scrollTop=$('#chatLog').scrollHeight;
+          }else if(evt.type==='error'){
+            showChatError(pending, evt.error||'دریافت ادامه پاسخ قطع شد.', message, attachments);
+            return;
+          }
+        }
+      }
+      if(!full.trim()){
+        showChatError(pending,'پاسخ خالی از سرور دریافت شد.',message,attachments);
+        return;
+      }
+      chatHistory.push({role:'assistant',text:full});
+      addSpeakControl(pending,full);
+    }else{
+      const j=await r.json();
+      const ans=j?.answer||'';
+      if(!ans){showChatError(pending,j?.error||'پاسخی دریافت نشد.',message,attachments);return;}
+      pending.classList.remove('thinking');pending.innerHTML=renderChatMarkdown(ans);
+      chatHistory.push({role:'assistant',text:ans});addSpeakControl(pending,ans);
+    }
+  }catch(e){
+    const msg=e?.name==='AbortError'?'زمان پردازش به پایان رسید (Timeout).':(e?.message||'خطا در ارتباط با سرور دستیار. اتصال اینترنت را بررسی کن.');
+    showChatError(pending, msg, message, attachments);
+  }finally{
+    clearTimeout(timeout);
+  }
+}
+async function askAssistant(){
+  const input=$('#chatInput'); const typed=input.value.trim(); const files=selectedChatFiles.slice();
+  if(!typed&&!files.length)return;
+  const hasAudio=files.some(file=>/^audio\//i.test(file.type)||/^(mp3|wav|m4a|aac|ogg|flac)$/.test(chatFileExt(file)));
+  const message=typed||(hasAudio?'لطفاً گفتار فایل صوتی را با دقت به زبان اصلی پیاده‌سازی کن و سپس به درخواست مطرح‌شده پاسخ بده. زبان گفتار را پیش‌فرض انگلیسی فرض نکن؛ اگر گفتار فارسی است، پاسخ را فارسی روان و طبیعی بنویس.':files.length?'لطفاً فایل‌های پیوست‌شده را بررسی و محتوای آن‌ها را تحلیل کن.':'');
+  input.value=''; input.style.height='44px'; input.blur(); setTimeout(syncSupportViewport,220); selectedChatFiles=[]; renderChatAttachments();
+  const userText=files.length?`${message}\n\n📎 فایل‌های پیوست‌شده: ${files.map(f=>f.name).join('، ')}`:message;
+  addBubble(userText,'user');
+  chatHistory.push({role:'user',text:message});
+  await sendAssistantRequest(message,files);
+}
+$('#chatSend').onclick=askAssistant; $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAssistant();}});
+let activeMediaRecorder=null,activeMicStream=null,activeMicChunks=[];
+async function recordedAudioToWav(blob){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)throw new Error('مرورگر امکان تبدیل صدای ضبط‌شده را ندارد.');
+  const context=new AudioCtx();
+  try{
+    const decoded=await context.decodeAudioData(await blob.arrayBuffer());
+    const frames=decoded.length,rate=decoded.sampleRate;
+    const mono=new Float32Array(frames);
+    for(let channel=0;channel<decoded.numberOfChannels;channel++){
+      const data=decoded.getChannelData(channel);
+      for(let i=0;i<frames;i++)mono[i]+=data[i]/decoded.numberOfChannels;
+    }
+    const wav=new ArrayBuffer(44+frames*2),view=new DataView(wav);
+    const write=(offset,str)=>{for(let i=0;i<str.length;i++)view.setUint8(offset+i,str.charCodeAt(i));};
+    write(0,'RIFF');view.setUint32(4,36+frames*2,true);write(8,'WAVE');write(12,'fmt ');
+    view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+    view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);
+    view.setUint16(34,16,true);write(36,'data');view.setUint32(40,frames*2,true);
+    for(let i=0;i<frames;i++){const sample=Math.max(-1,Math.min(1,mono[i]));view.setInt16(44+i*2,sample<0?sample*0x8000:sample*0x7fff,true);}
+    return new Blob([wav],{type:'audio/wav'});
+  }finally{try{await context.close();}catch{}}
+}
+$('#chatMic').addEventListener('click',async()=>{
+  const mic=$('#chatMic');
+  if(activeMediaRecorder && activeMediaRecorder.state==='recording'){
+    mic.disabled=true;mic.textContent='…';mic.title='در حال آماده‌سازی فایل صوتی';
+    activeMediaRecorder.stop();return;
+  }
+  if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){
+    addBubble('ضبط صدا در این مرورگر پشتیبانی نمی‌شود. از Chrome یا Edge به‌روز و سایت HTTPS استفاده کن.','ai');return;
+  }
+  try{
+    activeMicStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    const preferred=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4'];
+    const mimeType=preferred.find(type=>MediaRecorder.isTypeSupported(type))||'';
+    activeMediaRecorder=mimeType?new MediaRecorder(activeMicStream,{mimeType}):new MediaRecorder(activeMicStream);
+    activeMicChunks=[];
+    activeMediaRecorder.ondataavailable=event=>{if(event.data?.size)activeMicChunks.push(event.data);};
+    activeMediaRecorder.onerror=()=>{addBubble('ضبط صدا با خطا روبه‌رو شد. دوباره امتحان کن.','ai');};
+    activeMediaRecorder.onstop=async()=>{
+      const raw=new Blob(activeMicChunks,{type:activeMediaRecorder?.mimeType||'audio/webm'});
+      activeMicChunks=[];
+      activeMicStream?.getTracks().forEach(track=>track.stop());activeMicStream=null;activeMediaRecorder=null;
+      mic.disabled=false;mic.classList.remove('recording');mic.textContent='🎙️';mic.title='ضبط و ارسال گفتار فارسی';
+      if(!raw.size){addBubble('صدای قابل استفاده‌ای ضبط نشد. دوباره تلاش کن.','ai');return;}
+      try{
+        const wav=await recordedAudioToWav(raw);
+        const file=new File([wav],`voice-${Date.now()}.wav`,{type:'audio/wav'});
+        addChatFiles([file]);
+        if(!chatInputEl.value.trim())chatInputEl.value='لطفاً گفتار این فایل صوتی را با دقت به زبان اصلی پیاده‌سازی کن و سپس به درخواست مطرح‌شده پاسخ بده. اگر گفتار فارسی است، پاسخ را فارسی روان و طبیعی بنویس.';
+        resizeChatInput();
+        setTimeout(()=>askAssistant(),60);
+      }catch(error){
+        addBubble(`تبدیل صدای ضبط‌شده ناموفق بود: ${error?.message||'خطای نامشخص'}`,'ai');
+      }
+    };
+    activeMediaRecorder.start(250);
+    mic.classList.add('recording');mic.textContent='⏹';mic.title='پایان ضبط و ارسال';
+  }catch(error){
+    activeMicStream?.getTracks().forEach(track=>track.stop());activeMicStream=null;
+    mic.classList.remove('recording');mic.textContent='🎙️';mic.title='ضبط و ارسال گفتار فارسی';
+    addBubble(error?.name==='NotAllowedError'?'اجازه دسترسی به میکروفون داده نشد. از تنظیمات مرورگر اجازه بده.':'شروع ضبط صدا ممکن نشد. اتصال امن HTTPS و مجوز میکروفون را بررسی کن.','ai');
+  }
+});
+
+/* ---------------- بارگذاری data.json ---------------- */
+async function loadData(){
+  renderLearnChips();
+  LEARN=FALLBACK_LEARN.slice();
+  NEWS=FALLBACK_NEWS.slice();
+  let loaded=false;
+  try{
+    const r=await fetch(DATA_URL,{cache:'default'}); if(!r.ok) throw new Error(r.status);
+    const data=await r.json();
+    if(Array.isArray(data.items) && data.items.length){ LEARN=data.items.slice(); loaded=true; }
+    if(Array.isArray(data.news) && data.news.length){ NEWS=data.news.slice(); loaded=true; }
+    LEARN.sort((a,b)=>String(b.added||'').localeCompare(String(a.added||'')));
+    if(data.updated) $('#learnUpdated').textContent='آخرین به‌روزرسانی: '+fa.format(new Date(data.updated));
+  }catch(err){
+    console.warn('data.json load failed; using built-in fallback data',err);
+    $('#learnUpdated').textContent='خطا در دریافت data.json؛ داده‌های اولیه آفلاین نمایش داده می‌شوند.';
+  }
+  if(!loaded && location.protocol==='file:') $('#learnUpdated').textContent='پیش‌نمایش محلی — در نسخه آنلاین، آموزش‌ها و اخبار روزانه خودکار تازه می‌شوند.';
+  renderLearn();renderSelectedVideos();renderChips();renderNews();renderPersonal();focusFromHash();
+}
+
+/* ---------------- افکت‌ها ---------------- */
+function bindEffects(){
+  document.querySelectorAll('.glass').forEach(el=>{
+    if(el._b)return;el._b=true;
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');if(el.classList.contains('tilt')){el.style.setProperty('--ry',((x-.5)*-8)+'deg');el.style.setProperty('--rx',((y-.5)*8)+'deg');}});
+    el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
+  });
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+
+renderToolChips();renderTools();
+// Every page load and every dynamically inserted icon receives its own randomized, endless motion profile.
+(()=>{
+  const selector='svg,.logo i,.support-fab,.chat-mic,.chat-attach,.play,.lnk .ic,.date-pill b,.support-head button,.feedback-close';
+  const assigned=new WeakSet();
+  const rand=(min,max)=>min+Math.random()*(max-min);
+  const apply=el=>{
+    if(!el||assigned.has(el))return;
+    assigned.add(el);el.classList.add('airooz-motion-icon');
+    const signed=max=>((Math.random()<.5?-1:1)*rand(1,max));
+    el.style.setProperty('--motion-x',signed(4.8).toFixed(2)+'px');
+    el.style.setProperty('--motion-y',signed(4.8).toFixed(2)+'px');
+    el.style.setProperty('--motion-rotation',signed(12).toFixed(2)+'deg');
+    el.style.setProperty('--motion-scale',rand(1.025,1.095).toFixed(3));
+    el.style.setProperty('--motion-duration',rand(3.1,9.4).toFixed(2)+'s');
+    el.style.setProperty('--motion-delay',(-rand(0,6)).toFixed(2)+'s');
+  };
+  const scan=node=>{
+    if(node.nodeType!==1)return;
+    if(node.matches?.(selector))apply(node);
+    node.querySelectorAll?.(selector).forEach(apply);
+  };
+  scan(document.body);
+  const observer=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(scan)));
+  observer.observe(document.body,{childList:true,subtree:true});
+})();
+bindEffects();loadData();
+</script>
+
+
+<script>
+(() => {
+  const contentApi = () => String((window.AI_ROOZ_CONFIG||{}).contentApiUrl||'').replace(/\/+$/,'');
+  const $id = id => document.getElementById(id);
+  const esc2 = s => String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  const api = async (path, options={}) => {
+    const base=contentApi();
+    if(!base) throw new Error('CONTENT_API_NOT_CONFIGURED');
+    const r=await fetch(base+path, options);
+    let data={}; try{ data=await r.json(); }catch{}
+    if(!r.ok) throw new Error(data.error||`HTTP ${r.status}`);
+    return data;
+  };
+  const authHeaders=(extra={})=>({Authorization:`Bearer ${sessionStorage.getItem('aiRoozAdminToken')||''}`,...extra});
+  const supportPanelEl=$id('supportPanel');
+  const returnCompactChat=()=>{if(supportPanelEl.parentElement!==document.body)document.body.appendChild(supportPanelEl);supportPanelEl.classList.remove('assistant-page-mode');supportPanelEl.classList.remove('open');};
+  const showOnlyRoute = page => {
+    if(page!=='assistantRoute')returnCompactChat();
+    document.querySelector('main#top').hidden=true;
+    $id('routeShell').hidden=false;
+    ['assistantRoute','specialRoute','toolsRoute','adminRoute'].forEach(id=>$id(id).hidden=id!==page);
+    scrollTo({top:0,behavior:'smooth'});
+  };
+  const showHome = () => { returnCompactChat();document.querySelector('main#top').hidden=false; $id('routeShell').hidden=true; };
+  function renderAssistantRoute(){
+    showOnlyRoute('assistantRoute');
+    $id('routeTitle').textContent='گفت‌وگو با هوش مصنوعی';
+    $id('routeEyebrow').textContent='پرسش، پاسخ و بررسی فایل';
+    const mount=$id('assistantChatMount');
+    if(supportPanelEl.parentElement!==mount)mount.appendChild(supportPanelEl);
+    supportPanelEl.classList.add('assistant-page-mode','open');
+    supportPanelEl.style.top='';supportPanelEl.style.bottom='';supportPanelEl.style.height='';supportPanelEl.style.maxHeight='';
+  }
+  $id('routeHome').onclick=()=>{location.hash='#top';showHome();setTimeout(()=>document.querySelector('#top')?.scrollIntoView({behavior:'smooth'}),20)};
+
+  async function renderSpecial(){
+    showOnlyRoute('specialRoute'); $id('routeTitle').textContent='آموزش‌های ویژه'; $id('routeEyebrow').textContent='محتوای اختصاصی';
+    const grid=$id('specialGrid'); const empty=$id('specialEmpty'); grid.innerHTML='<div class="search-status">در حال دریافت آموزش‌های ویژه…</div>'; empty.hidden=true;
+    try{
+      const {items=[]}=await api('/api/special');
+      if(!items.length){grid.innerHTML='';empty.hidden=false;return;}
+      grid.innerHTML=items.map(it=>{
+        const media=it.kind==='video'&&it.media_url?`<video controls preload="metadata" poster="${esc2(it.cover_url||'')}"><source src="${esc2(it.media_url)}"></video>`:
+          it.kind==='audio'&&it.media_url?`<audio controls src="${esc2(it.media_url)}"></audio>`:
+          it.cover_url?`<img loading="lazy" src="${esc2(it.cover_url)}" alt="${esc2(it.title)}">`:
+          `<div style="font-size:3rem">${it.kind==='article'?'📝':it.kind==='link'?'🔗':'🎓'}</div>`;
+        return `<article class="video special-card glass tilt reveal"><div class="special-media">${media}</div><span class="tag">آموزش ویژه</span><h3>${esc2(it.title)}</h3><p class="vcap">${esc2(it.description||'')}</p>${it.body?`<details><summary>متن آموزش</summary><div class="special-body">${esc2(it.body)}</div></details>`:''}<div class="special-actions">${it.external_url?`<a class="btn btn-primary" href="${esc2(it.external_url)}" target="_blank" rel="noopener">باز کردن لینک ↗</a>`:''}</div></article>`;
+      }).join(''); bindEffects();
+    }catch(e){grid.innerHTML=`<div class="empty glass">${e.message==='CONTENT_API_NOT_CONFIGURED'?'برای فعال شدن آموزش‌های ویژه، آدرس سرویس محتوا را در config.js وارد کن.':'دریافت آموزش‌ها ممکن نشد.'}</div>`}
+  }
+
+  let routeToolCat='همه', dynamicTools=[];
+  async function renderToolsRoute(){
+    showOnlyRoute('toolsRoute'); $id('routeTitle').textContent='مدل‌ها و ابزارها'; $id('routeEyebrow').textContent='رتبه‌بندی و ابزارهای رایگان';
+    try{const d=await api('/api/tools');dynamicTools=Array.isArray(d.items)?d.items:[]}catch{dynamicTools=[]}
+    const all=[...(typeof AI_TOOLS!=='undefined'?AI_TOOLS:[]),...dynamicTools.map(t=>({category:t.category||'سایر',name:t.name,best:t.description||'',why:t.description||'',free:t.free_plan||'',url:t.url,rank:t.rank||null}))];
+    const cats=['همه',...new Set(all.map(t=>t.category).filter(Boolean))];
+    $id('routeToolChips').innerHTML=cats.map(c=>`<button class="chip ${c===routeToolCat?'active':''}" data-c="${esc2(c)}">${esc2(c)}</button>`).join('');
+    $id('routeToolChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{routeToolCat=b.dataset.c;renderToolsRoute()});
+    const list=all.filter(t=>routeToolCat==='همه'||t.category===routeToolCat);
+    const top=list.filter(t=>t.rank).sort((a,b)=>Number(a.rank)-Number(b.rank)).slice(0,3);
+    $id('routeToolTop').innerHTML=top.map(t=>`<a class="card glass tilt reveal" href="${esc2(t.url)}" target="_blank" rel="noopener"><span class="tag">رتبه ${esc2(t.rank)} · ${esc2(t.category)}</span><h3>${esc2(t.name)}</h3><p>${esc2(t.why||t.best||'')}<br><b>${esc2(t.free||'')}</b></p><div class="meta"><span>هوش مصنوعی روز</span><span class="go">ورود ←</span></div></a>`).join('');
+    $id('routeToolGrid').innerHTML=list.map(t=>`<a class="lnk glass tilt reveal" href="${esc2(t.url)}" target="_blank" rel="noopener"><div class="ic">${esc2((t.name||'?')[0])}</div><div><h4>${esc2(t.name)}</h4><p>${esc2(t.category||'')} · ${esc2(t.free||'')}<br>${esc2(t.best||t.why||'')}</p></div></a>`).join(''); bindEffects();
+  }
+
+  const adminToken=()=>sessionStorage.getItem('aiRoozAdminToken')||'';
+  function setAdminLoggedIn(ok){$id('adminLoginBox').hidden=ok;$id('adminDashboard').hidden=!ok;if(ok){loadAdminContent();loadAdminFeedback();loadAdminTools();loadTelegramQueue();}}
+  async function openAdmin(){showOnlyRoute('adminRoute');$id('routeTitle').textContent='پنل مدیریت';$id('routeEyebrow').textContent='فقط مدیر';setAdminLoggedIn(Boolean(adminToken()));}
+  $id('adminLoginBtn').onclick=async()=>{const msg=$id('adminLoginMsg');msg.textContent='در حال ورود…';try{const email=$id('adminEmail').value.trim().toLowerCase();const d=await api('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:$id('adminPassword').value})});sessionStorage.setItem('aiRoozAdminToken',d.token);$id('adminPassword').value='';msg.textContent='';setAdminLoggedIn(true)}catch(e){msg.textContent=e.message==='CONTENT_API_NOT_CONFIGURED'?'ابتدا سرویس محتوای Cloudflare را راه‌اندازی کن.':'ایمیل یا رمز مدیریت درست نیست.'}};
+  $id('adminLogout').onclick=()=>{sessionStorage.removeItem('aiRoozAdminToken');setAdminLoggedIn(false)};
+  $id('adminTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;$id('adminTabs').querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('[data-admin-panel]').forEach(p=>p.hidden=p.dataset.adminPanel!==b.dataset.tab)});
+
+  async function uploadFile(file){if(!file)return '';const fd=new FormData();fd.append('file',file);const d=await api('/api/admin/upload',{method:'POST',headers:authHeaders(),body:fd});return d.url||''}
+  $id('cmsPublishBtn').onclick=async()=>{const st=$id('cmsPublishStatus');const btn=$id('cmsPublishBtn');st.textContent='در حال آپلود و انتشار…';btn.disabled=true;try{const media=await uploadFile($id('cmsMediaFile').files[0]);const cover=await uploadFile($id('cmsCoverFile').files[0]);const payload={kind:$id('cmsKind').value,title:$id('cmsTitle').value.trim(),description:$id('cmsDescription').value.trim(),media_url:media,cover_url:cover,external_url:$id('cmsExternalUrl').value.trim(),body:$id('cmsBody').value.trim(),published:$id('cmsPublished').checked};if(!payload.title)throw new Error('عنوان لازم است');await api('/api/admin/content',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify(payload)});st.textContent='✅ منتشر شد';['cmsTitle','cmsDescription','cmsExternalUrl','cmsBody'].forEach(id=>$id(id).value='');$id('cmsMediaFile').value='';$id('cmsCoverFile').value='';loadAdminContent()}catch(e){st.textContent='❌ '+e.message}finally{btn.disabled=false}};
+
+  async function loadAdminContent(){const box=$id('adminContentList');box.innerHTML='در حال دریافت…';try{const {items=[]}=await api('/api/admin/content',{headers:authHeaders()});box.innerHTML=items.length?items.map(it=>`<div class="admin-item"><h4>${esc2(it.title)}</h4><p>${esc2(it.kind)} · ${it.published?'منتشرشده':'پیش‌نویس'}<br>${esc2(it.description||'')}</p><div class="admin-item-actions"><button data-toggle-content="${esc2(it.id)}" data-pub="${it.published?0:1}">${it.published?'مخفی‌کردن':'انتشار'}</button><button class="danger" data-delete-content="${esc2(it.id)}">حذف</button></div></div>`).join(''):'موردی وجود ندارد.'}catch(e){box.textContent='خطا: '+e.message}}
+  $id('adminReloadContent').onclick=loadAdminContent;
+  $id('adminContentList').addEventListener('click',async e=>{const del=e.target.closest('[data-delete-content]'),tog=e.target.closest('[data-toggle-content]');try{if(del&&confirm('این آموزش حذف شود؟')){await api(`/api/admin/content/${encodeURIComponent(del.dataset.deleteContent)}`,{method:'DELETE',headers:authHeaders()});loadAdminContent()}if(tog){await api(`/api/admin/content/${encodeURIComponent(tog.dataset.toggleContent)}`,{method:'PATCH',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({published:Number(tog.dataset.pub)===1})});loadAdminContent()}}catch(err){alert(err.message)}});
+
+  async function loadAdminFeedback(){const box=$id('adminFeedbackList');box.innerHTML='در حال دریافت…';try{const {items=[]}=await api('/api/admin/feedback',{headers:authHeaders()});box.innerHTML=items.length?items.map(it=>`<div class="admin-item"><h4>${esc2(it.category)} <span class="status-${esc2(it.status)}">· ${esc2(it.status)}</span></h4><p>${esc2(it.message)}${it.name?`<br>نام: ${esc2(it.name)}`:''}${it.contact?`<br>ارتباط: ${esc2(it.contact)}`:''}<br>${esc2(it.created_at||'')}</p><div class="admin-item-actions"><button data-feedback-status="${esc2(it.id)}" data-status="resolved">رسیدگی شد</button><button data-feedback-status="${esc2(it.id)}" data-status="read">خوانده شد</button></div></div>`).join(''):'پیام جدیدی نیست.'}catch(e){box.textContent='خطا: '+e.message}}
+  $id('adminReloadFeedback').onclick=loadAdminFeedback;
+  $id('adminFeedbackList').addEventListener('click',async e=>{const b=e.target.closest('[data-feedback-status]');if(!b)return;try{await api(`/api/admin/feedback/${encodeURIComponent(b.dataset.feedbackStatus)}`,{method:'PATCH',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify({status:b.dataset.status})});loadAdminFeedback()}catch(err){alert(err.message)}});
+
+  async function loadAdminTools(){const box=$id('adminToolsList');try{const {items=[]}=await api('/api/admin/tools',{headers:authHeaders()});box.innerHTML=items.map(t=>`<div class="admin-item"><h4>${esc2(t.name)}</h4><p>${esc2(t.category||'')} · ${esc2(t.free_plan||'')}<br>${esc2(t.description||'')}</p><div class="admin-item-actions"><button class="danger" data-delete-tool="${esc2(t.id)}">حذف</button></div></div>`).join('')||'ابزار اختصاصی ثبت نشده.'}catch(e){box.textContent='خطا: '+e.message}}
+  $id('toolSaveAdmin').onclick=async()=>{const st=$id('toolSaveStatus');try{const p={name:$id('toolNameAdmin').value.trim(),category:$id('toolCategoryAdmin').value.trim(),description:$id('toolDescriptionAdmin').value.trim(),free_plan:$id('toolFreeAdmin').value.trim(),rank:Number($id('toolRankAdmin').value)||null,url:$id('toolUrlAdmin').value.trim(),published:true};if(!p.name||!p.url)throw new Error('نام و لینک لازم است');await api('/api/admin/tools',{method:'POST',headers:authHeaders({'Content-Type':'application/json'}),body:JSON.stringify(p)});st.textContent='✅ ثبت شد';loadAdminTools()}catch(e){st.textContent='❌ '+e.message}};
+  $id('adminToolsList').addEventListener('click',async e=>{const b=e.target.closest('[data-delete-tool]');if(!b)return;if(confirm('حذف شود؟')){try{await api(`/api/admin/tools/${encodeURIComponent(b.dataset.deleteTool)}`,{method:'DELETE',headers:authHeaders()});loadAdminTools()}catch(err){alert(err.message)}}});
+
+  async function loadTelegramQueue(){const box=$id('adminTelegramList');try{const {items=[]}=await api('/api/admin/telegram',{headers:authHeaders()});box.innerHTML=items.length?items.map(it=>`<div class="admin-item"><h4>${esc2(it.title)}</h4><p>${esc2(it.caption||'')}<br><span class="status-${esc2(it.status)}">${esc2(it.status)}</span></p>${it.thumb?`<img src="${esc2(it.thumb)}" style="max-width:240px;border-radius:12px;margin-top:10px">`:''}<div class="admin-item-actions">${it.status==='pending'?`<button data-telegram-approve="${esc2(it.id)}">✅ تأیید و انتشار</button><button class="danger" data-telegram-reject="${esc2(it.id)}">رد</button>`:''}</div></div>`).join(''):'موردی منتظر تأیید نیست.'}catch(e){box.textContent='خطا: '+e.message}}
+  $id('adminReloadTelegram').onclick=loadTelegramQueue;
+  $id('adminTelegramList').addEventListener('click',async e=>{const a=e.target.closest('[data-telegram-approve]'),r=e.target.closest('[data-telegram-reject]');try{if(a){a.disabled=true;await api(`/api/admin/telegram/${encodeURIComponent(a.dataset.telegramApprove)}/approve`,{method:'POST',headers:authHeaders()});loadTelegramQueue()}if(r){await api(`/api/admin/telegram/${encodeURIComponent(r.dataset.telegramReject)}/reject`,{method:'POST',headers:authHeaders()});loadTelegramQueue()}}catch(err){alert(err.message)}});
+
+  function openFeedback(prefill=''){ $id('feedbackMessage').value=prefill; $id('feedbackStatus').textContent=''; $id('feedbackModal').hidden=false; setTimeout(()=>$id('feedbackMessage').focus(),50); }
+  function closeFeedback(){ $id('feedbackModal').hidden=true; }
+  $id('feedbackShortcut').onclick=()=>openFeedback('');$id('feedbackClose').onclick=closeFeedback;
+  $id('feedbackModal').addEventListener('click',e=>{if(e.target===$id('feedbackModal'))closeFeedback()});
+  $id('feedbackSubmit').onclick=async()=>{const st=$id('feedbackStatus'),msg=$id('feedbackMessage').value.trim();if(msg.length<3){st.textContent='پیامت را کمی کامل‌تر بنویس.';return;}st.textContent='در حال ارسال…';try{await api('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({category:$id('feedbackCategory').value,name:$id('feedbackName').value.trim(),contact:$id('feedbackContact').value.trim(),message:msg})});st.textContent='✅ پیام برای مدیر ثبت شد. ممنون از بازخوردت.';$id('feedbackMessage').value='';}catch(e){st.textContent=e.message==='CONTENT_API_NOT_CONFIGURED'?'سرویس ثبت پیشنهاد هنوز راه‌اندازی نشده است.':'ارسال پیام ممکن نشد؛ دوباره تلاش کن.'}};
+
+  const feedbackIntent = text => /(?:انتقاد|پیشنهاد|بازخورد|ایراد.*سایت|پیام.*مدیر|به.*مدیر.*بگ|گزارش.*خطا)/i.test(text||'');
+  function interceptFeedback(e){const input=$id('chatInput');if(!input||!feedbackIntent(input.value))return;e.preventDefault();e.stopImmediatePropagation();const txt=input.value.trim();input.value='';const log=$id('chatLog');log.insertAdjacentHTML('beforeend',`<div class="bubble user">${esc2(txt)}</div><div class="bubble ai">حتماً 💚 می‌توانی همین‌جا انتقاد یا پیشنهادت را مستقیم برای مدیر ثبت کنی. فرم را باز کردم.</div>`);log.scrollTop=log.scrollHeight;openFeedback(txt);}
+  $id('chatSend').addEventListener('click',interceptFeedback,true);
+  $id('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&feedbackIntent(e.currentTarget.value))interceptFeedback(e)},true);
+
+  async function handleRoute(){const h=location.hash;if(h==='#/assistant')return renderAssistantRoute();if(h==='#/special')return renderSpecial();if(h==='#/tools')return renderToolsRoute();if(h==='#/admin')return openAdmin();showHome();}
+  addEventListener('hashchange',handleRoute); handleRoute();
+})();
+</script>
+
+<!-- ============ صحنه سه‌بعدی (Three.js) ============ -->
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+const canvas = document.getElementById('bg');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+const isMobile=innerWidth<=820;
+renderer.setPixelRatio(Math.min(devicePixelRatio||1, isMobile?1.5:1.75));
+renderer.setClearColor(0x000000,0);
+const scene  = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45,1,.1,100);
+camera.position.z = 7;
+const themeAccent=getComputedStyle(document.documentElement).getPropertyValue('--teal').trim()||'#2de2cf';
+const themeLight=getComputedStyle(document.documentElement).getPropertyValue('--theme-light').trim()||'#b8fff7';
+const uniforms = { uTime:{value:0}, uAccent:{value:new THREE.Color(themeAccent)}, uAccentLight:{value:new THREE.Color(themeLight)} };
+const blobMat = new THREE.ShaderMaterial({
+  uniforms, transparent:true,
+  vertexShader:`
+    uniform float uTime;
+    varying vec3 vN; varying vec3 vV;
+    void main(){
+      vec3 p = position;
+      float d = sin(p.x*1.8+uTime*.9)*.18 + sin(p.y*2.2+uTime*1.1)*.16 + sin(p.z*2.6+uTime*.7)*.14;
+      p += normal*d;
+      vec4 mv = modelViewMatrix*vec4(p,1.);
+      vN = normalize(normalMatrix*normal);
+      vV = normalize(-mv.xyz);
+      gl_Position = projectionMatrix*mv;
+    }`,
+  fragmentShader:`
+    uniform vec3 uAccent;
+    uniform vec3 uAccentLight;
+    varying vec3 vN; varying vec3 vV;
+    void main(){
+      float f = pow(1.-max(dot(normalize(vN),normalize(vV)),0.),2.4);
+      vec3 core = vec3(.01,.025,.03);
+      vec3 rim  = uAccent;
+      vec3 col  = mix(core,rim,f);
+      col += uAccentLight*pow(f,6.)*.6;
+      gl_FragColor = vec4(col, .35+f*.65);
+    }`
+});
+const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,16),blobMat);
+scene.add(blob);
+const ringMat = new THREE.MeshBasicMaterial({color:new THREE.Color(themeAccent),wireframe:true,transparent:true,opacity:.12});
+const ring = new THREE.Mesh(new THREE.TorusGeometry(2.6,.015,6,96),ringMat);
+ring.rotation.x = 1.2; scene.add(ring);
+const ring2 = ring.clone(); ring2.scale.setScalar(1.25); ring2.rotation.set(.4,.8,0); scene.add(ring2);
+const N = isMobile ? 220 : 320, pos = new Float32Array(N*3);
+for(let i=0;i<N;i++){
+  pos[i*3]=(Math.random()-.5)*18; pos[i*3+1]=(Math.random()-.5)*12; pos[i*3+2]=(Math.random()-.5)*10-2;
+}
+const pg = new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const points = new THREE.Points(pg,new THREE.PointsMaterial({color:new THREE.Color(themeAccent),size:.025,transparent:true,opacity:.6}));
+scene.add(points);
+let mx=0,my=0,scrollY=0;
+addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
+addEventListener('scroll',()=>{scrollY=window.scrollY/innerHeight;},{passive:true});
+function resize(){
+  const w=innerWidth,h=innerHeight;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+addEventListener('resize',resize); resize();
+const clock = new THREE.Clock();
+let rafId=0, paused=document.hidden, contextLost=false;
+function frame(){
+  if(paused || contextLost) return;
+  const t = clock.getElapsedTime();
+  uniforms.uTime.value = reduce ? 0 : t;
+  const wide = innerWidth>820;
+  const tx = wide ? -3.0 : 0, ty = wide ? 0 : 1.6;
+  const s  = Math.max(.35, 1 - scrollY*.35);
+  blob.position.x += ((tx + mx*.6) - blob.position.x)*.05;
+  blob.position.y += ((ty - my*.4 - scrollY*.8) - blob.position.y)*.05;
+  blob.scale.setScalar(s*(wide?1:.7));
+  blob.rotation.y = t*.12; blob.rotation.x = t*.06;
+  ring.position.copy(blob.position);  ring.scale.setScalar(s*(wide?1:.7));
+  ring2.position.copy(blob.position); ring2.scale.setScalar(s*1.25*(wide?1:.7));
+  ring.rotation.z = t*.15; ring2.rotation.z = -t*.1;
+  points.rotation.y = t*.02 + mx*.1;
+  points.position.y = scrollY*.6;
+  renderer.render(scene,camera);
+  if(!reduce) rafId = requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange',()=>{
+  paused = document.hidden;
+  if(paused){ if(rafId){ cancelAnimationFrame(rafId); rafId=0; } }
+  else { clock.getDelta(); if(!reduce && !rafId) frame(); }
+});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=true;if(rafId){cancelAnimationFrame(rafId);rafId=0;}});
+canvas.addEventListener('webglcontextrestored',()=>{contextLost=false;if(!paused) frame();});
+frame();
+</script>
+</body>
+</html>

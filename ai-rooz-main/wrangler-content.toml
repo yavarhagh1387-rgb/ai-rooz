@@ -1,0 +1,30 @@
+name = "ai-rooz-content"
+main = "content-worker.js"
+compatibility_date = "2026-12-21"
+
+[vars]
+ALLOWED_ORIGINS = "https://yavarhagh1387-rgb.github.io"
+
+# در داشبورد Cloudflare این Bindingها را بسازید:
+# D1 binding: DB -> ai-rooz-content
+# R2 binding: MEDIA -> ai-rooz-media
+# یا ID واقعی D1 را پایین وارد کنید و با Wrangler deploy کنید.
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "ai-rooz-content"
+# database_id = "PUT-D1-DATABASE-ID-HERE"
+#
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "ai-rooz-media"
+#
+# Secrets:
+# wrangler secret put ADMIN_PASSWORD
+# wrangler secret put ADMIN_TOKEN_SECRET
+# wrangler secret put INGEST_SECRET
+# wrangler secret put TELEGRAM_BOT_TOKEN
+# wrangler secret put TELEGRAM_CHAT_ID
+
+# تنها ایمیل مدیر مجاز
+# ADMIN_EMAIL = "yavarhagh1387@gmail.com"
