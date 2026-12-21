@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yavarhagh1387-rgb.github.io/ai-rooz/sitemap.xml
