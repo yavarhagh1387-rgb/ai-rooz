@@ -80,12 +80,21 @@
   /* ---------- پس‌زمینه سه‌بعدی ---------- */
   #bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
   .fallback-glow{
-    position:fixed;inset:0;z-index:-3;
+    position:fixed;inset:-8%;z-index:-3;
     background:
-      radial-gradient(600px 400px at 20% 30%,rgba(var(--theme-rgb),.18),transparent 70%),
-      radial-gradient(500px 500px at 85% 80%,rgba(var(--theme-rgb-2),.12),transparent 70%),
+      radial-gradient(680px 470px at 18% 28%,rgba(var(--theme-rgb),.24),transparent 72%),
+      radial-gradient(620px 520px at 84% 76%,rgba(var(--theme-rgb-2),.18),transparent 72%),
+      radial-gradient(460px 360px at 52% 48%,rgba(var(--theme-rgb),.07),transparent 75%),
       var(--bg);
+    animation:ambientHueDrift 24s ease-in-out infinite alternate;
+    will-change:background-position;
   }
+  @keyframes ambientHueDrift{
+    0%{background-position:0% 0%,100% 100%,50% 50%,center}
+    50%{background-position:8% 12%,92% 84%,58% 42%,center}
+    100%{background-position:15% 4%,82% 92%,45% 58%,center}
+  }
+  @media(prefers-reduced-motion:reduce){.fallback-glow{animation:none}}
   .vignette{
     position:fixed;inset:0;z-index:-1;pointer-events:none;
     background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.65) 100%);
@@ -131,10 +140,10 @@
   }
   nav{
     pointer-events:auto;
-    display:flex;align-items:center;gap:28px;
-    padding:10px 14px 10px 26px;
+    display:flex;align-items:center;gap:18px;
+    padding:9px 18px;
     border-radius:999px;
-    width:min(760px,92%);
+    width:min(900px,94%);
     justify-content:space-between;
   }
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
@@ -143,12 +152,20 @@
     background:radial-gradient(circle at 30% 30%,var(--theme-light),var(--teal) 50%,var(--teal-2));
     box-shadow:0 0 14px var(--teal);
   }
-  .links{display:flex;gap:6px}
+  .links{display:flex;align-items:center;gap:3px;min-width:0;white-space:nowrap}
   .links a{
-    padding:7px 16px;border-radius:999px;font-size:.92rem;color:var(--muted);
-    transition:.25s;
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:8px 11px;border-radius:999px;font-size:.86rem;line-height:1.2;
+    color:var(--muted);white-space:nowrap;transition:color .2s ease,background-color .2s ease;
   }
-  .links a:hover{color:var(--text);background:var(--teal-dim)}
+  .links a:hover{color:#fff;background:rgba(255,255,255,.055)}
+  .links a.nav-featured{
+    color:#ffe6ad;background:linear-gradient(120deg,rgba(255,190,92,.13),rgba(255,120,75,.09));
+    border:1px solid rgba(255,190,92,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+    font-weight:800;gap:6px;
+  }
+  .links a.nav-featured .feature-spark{color:#ffd16f;font-size:1rem;filter:drop-shadow(0 0 5px rgba(255,190,92,.65))}
+  .links a.nav-featured:hover{color:#fff1d4;background:linear-gradient(120deg,rgba(255,190,92,.2),rgba(255,120,75,.15));border-color:rgba(255,205,130,.48)}
   /* ---------- هیرو ---------- */
   .hero{
     min-height:100svh;display:flex;align-items:center;padding-top:110px;
@@ -340,7 +357,7 @@
   @media(prefers-reduced-motion:reduce){.support-greeting.show{animation:none;opacity:1;transform:none}.bubble.ai.thinking,.thinking-dots i{animation:none}}
 
   .support-panel{position:fixed;left:22px;bottom:82px;width:min(380px,calc(100vw - 28px));height:520px;z-index:75;display:none;flex-direction:column;padding:14px}
-  .support-panel.open{display:flex}.support-head{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 12px}.support-head button{background:none;border:0;color:var(--muted);font-size:1.35rem;cursor:pointer}
+  .support-panel.open{display:flex;animation:support-panel-enter .62s cubic-bezier(.18,.9,.25,1) both}.support-panel.closing{animation:support-panel-exit .22s ease both}@keyframes support-panel-enter{0%{opacity:0;transform:translateY(24px) scale(.94);filter:blur(8px)}70%{opacity:1;transform:translateY(-3px) scale(1.008);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes support-panel-exit{to{opacity:0;transform:translateY(12px) scale(.97)}}.support-head{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 12px}.support-head button{background:none;border:0;color:var(--muted);font-size:1.35rem;cursor:pointer}
   .chat-log{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:10px 13px;border-radius:16px;font-size:.9rem;white-space:pre-wrap}.bubble.user{align-self:flex-end;background:var(--teal);color:#00231f}.bubble.ai{align-self:flex-start;background:rgba(255,255,255,.07);color:var(--text)}
   .chat-compose{display:flex;gap:8px;padding-top:10px;align-items:center}.chat-compose input[type=text]{min-width:0;flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--text);font-family:inherit;border-radius:14px;padding:11px 12px;outline:none}.chat-compose button{border:0;border-radius:14px;background:var(--teal);padding:0 16px;font-family:inherit;font-weight:800;cursor:pointer;color:#00231f}.chat-compose .chat-attach{width:42px;min-width:42px;height:42px;padding:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--text);font-size:1.1rem}.chat-attachments{display:flex;flex-wrap:wrap;gap:6px;padding:7px 3px 0}.chat-file-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 8px;border-radius:10px;background:rgba(var(--theme-rgb),.09);border:1px solid rgba(var(--theme-rgb),.2);font-size:.75rem;color:var(--text)}.chat-file-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}.chat-file-chip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 2px}.chat-upload-note{font-size:.72rem;color:var(--muted);padding:4px 3px 0}.support-panel.drag-active{outline:2px dashed var(--teal);outline-offset:-8px}
   .pin-badge{display:inline-flex;align-items:center;gap:5px;color:#00231f;background:var(--teal);font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px;margin-inline-start:8px}
@@ -422,7 +439,7 @@
   @media(max-width:640px){
     nav{width:calc(100% - 24px);padding:9px 12px;gap:8px;flex-wrap:wrap;border-radius:22px}
     .nav-toggle{display:grid;flex:none}
-    .links{display:none;flex:1 0 100%;width:100%;flex-direction:column;gap:2px;padding-top:7px;border-top:1px solid rgba(var(--theme-rgb),.18)}
+    .links{display:none;flex:1 0 100%;width:100%;flex-direction:column;align-items:stretch;gap:2px;padding-top:7px;border-top:1px solid rgba(255,255,255,.10)}
     .links.open{display:flex}
     .links a{display:block!important;width:100%;padding:8px 12px;text-align:right}
     .support-panel{left:12px;right:12px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom));height:min(520px,calc(100dvh - 108px));max-height:calc(100dvh - 108px);padding:12px}
@@ -448,9 +465,8 @@
     <div class="links" id="siteLinks">
       <a href="#learn">آموزش‌ها</a>
       <a href="#news">اخبار</a>
-      <a href="#/assistant">گفت‌وگو با هوش مصنوعی</a>
-      <a href="#/tools">مدل‌ها و ابزارها</a>
-      <a href="#/special">آموزش‌های ویژه</a>
+      <a class="nav-featured" href="#/special"><span class="feature-spark" aria-hidden="true">✦</span><span>پیشنهاد ویژه</span></a>
+      <a href="#/tools">ابزارها</a>
       <a href="#telegram">تلگرام</a>
     </div>
   </nav>
@@ -697,7 +713,7 @@
 <div class="support-panel glass" id="supportPanel">
   <div class="support-head"><b>دستیار هوش مصنوعی روز</b><button id="closeSupport">×</button></div>
   <div class="chat-log" id="chatLog">
-    <div class="bubble ai">سلام 👋 خوش اومدی به هوش مصنوعی روز. حالت چطوره؟ امروز دوست داری درباره‌ی کدوم هوش مصنوعی حرف بزنیم، آموزش پیدا کنیم یا سؤال دیگه‌ای بپرسی؟</div>
+    <div class="bubble ai" id="welcomeBubble" data-welcome-text="سلام 👋 خوش اومدی به هوش مصنوعی روز. حالت چطوره؟ امروز دوست داری درباره‌ی کدوم هوش مصنوعی حرف بزنیم، آموزش پیدا کنیم یا سؤال دیگه‌ای بپرسی؟"></div>
   </div>
   <div class="chat-attachments" id="chatAttachments" hidden></div>
   <div class="chat-upload-note" id="chatUploadNote">📎 عکس، صدا، ویدیو، PDF، فایل Office یا لینک · هر فایل تا ۲۵MB، مجموع ۴۰MB. تحلیل فایل ممکن است از سهمیه Gemini مصرف کند.</div>
@@ -1244,7 +1260,16 @@ function showSupportGreeting(){
   typingTimer=setInterval(()=>{supportGreeting.textContent+=supportGreetingText.charAt(i++);if(i>=supportGreetingText.length)clearInterval(typingTimer);},32);
   greetingTimer=setTimeout(hideSupportGreeting,10000);
 }
-window.addEventListener('load',()=>setTimeout(()=>{hideSupportGreeting();openSupportPanel();},1050),{once:true});
+function typeWelcomeMessage(){
+  const bubble=$('#welcomeBubble'); if(!bubble || bubble.dataset.typed==='1') return;
+  const full=bubble.dataset.welcomeText||''; bubble.dataset.typed='1'; bubble.textContent='';
+  let i=0; const timer=setInterval(()=>{
+    bubble.textContent+=full.charAt(i++);
+    $('#chatLog').scrollTop=$('#chatLog').scrollHeight;
+    if(i>=full.length) clearInterval(timer);
+  },24);
+}
+window.addEventListener('load',()=>setTimeout(()=>{openSupportPanel();typeWelcomeMessage();},700),{once:true});
 document.addEventListener('pointerdown',event=>{if(supportGreeting?.classList.contains('show')&&!supportGreeting.contains(event.target)&&!$('#supportFab').contains(event.target))hideSupportGreeting();});
 window.addEventListener('scroll',hideSupportGreeting,{passive:true});
 function syncSupportViewport(){
@@ -1260,13 +1285,13 @@ function syncSupportViewport(){
     supportPanel.style.top='';supportPanel.style.bottom='';supportPanel.style.height='';supportPanel.style.maxHeight='';
   }
 }
-function openSupportPanel(){supportPanel.classList.add('open');setTimeout(syncSupportViewport,80);}
-function closeSupportPanel(){supportPanel.classList.remove('open');supportPanel.style.top='';supportPanel.style.bottom='';supportPanel.style.height='';supportPanel.style.maxHeight='';}
-$('#supportFab').onclick=()=>{hideSupportGreeting();supportPanel.classList.contains('open')?closeSupportPanel():openSupportPanel();};
+function openSupportPanel(){supportPanel.classList.remove('closing');supportPanel.classList.add('open');setTimeout(syncSupportViewport,80);}
+function closeSupportPanel(){supportPanel.classList.add('closing');setTimeout(()=>supportPanel.classList.remove('open','closing'),220);supportPanel.style.top='';supportPanel.style.bottom='';supportPanel.style.height='';supportPanel.style.maxHeight='';}
+$('#supportFab').onclick=()=>{hideSupportGreeting();openSupportPanel();setTimeout(()=>chatInputEl?.focus({preventScroll:true}),120);};
 $('#closeSupport').onclick=closeSupportPanel;
 const chatInputEl=$('#chatInput');
 function resizeChatInput(){chatInputEl.style.height='auto';chatInputEl.style.height=Math.min(chatInputEl.scrollHeight,Math.round(window.innerHeight*.38))+'px';}
-chatInputEl.addEventListener('input',resizeChatInput);resizeChatInput();
+chatInputEl.addEventListener('input',resizeChatInput);chatInputEl.addEventListener('change',resizeChatInput);chatInputEl.addEventListener('paste',()=>setTimeout(resizeChatInput,0));resizeChatInput();
 chatInputEl.addEventListener('focus',()=>setTimeout(syncSupportViewport,120));
 chatInputEl.addEventListener('blur',()=>setTimeout(syncSupportViewport,220));
 if(window.visualViewport){window.visualViewport.addEventListener('resize',syncSupportViewport);window.visualViewport.addEventListener('scroll',syncSupportViewport);}
@@ -1638,7 +1663,7 @@ $('#chatMic').addEventListener('click',()=>{
       if(event.results[i].isFinal)finalText+=part;else interimText+=part;
     }
     const spoken=(finalText||interimText).trim();
-    if(spoken)chatInputEl.value=[original,spoken].filter(Boolean).join(' ');
+    if(spoken){chatInputEl.value=[original,spoken].filter(Boolean).join(' ');resizeChatInput();chatInputEl.dispatchEvent(new Event('input',{bubbles:true}));}
   };
   recognition.onerror=(event)=>{
     const msg=event.error==='not-allowed'?'اجازه میکروفون داده نشد. از تنظیمات مرورگر اجازه دسترسی بده.':'تشخیص صدا کامل نشد؛ دوباره امتحان کن.';
