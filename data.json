@@ -1,6 +1,63 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "items": [
+    {
+      "id": "youtube:9XRs94d4CD0",
+      "videoId": "9XRs94d4CD0",
+      "platform": "youtube",
+      "title": "قابلیت جدید ایجنت جمنای گوگل؛ دستیار هوشمند رایگان برای انجام کارهای روزمره | Gemini Agent",
+      "channel": "rezasaad plus",
+      "cat": "general",
+      "lang": "fa",
+      "hasPersianCaptions": false,
+      "free": null,
+      "pricingTier": null,
+      "caption": "گوگل به‌تازگی قابلیت جدید ایجنت جمنای (Gemini Agent) رو معرفی کرده و الان خیلی‌ها دارن در مورد این دستیار هوشمند رایگان صحبت ...",
+      "thumb": "https://img.youtube.com/vi/9XRs94d4CD0/hqdefault.jpg",
+      "added": "2026-12-28",
+      "published": "2026-12-23",
+      "views": 7327,
+      "embeddable": true,
+      "posted": false
+    },
+    {
+      "id": "youtube:T_jnhLrH6q0",
+      "videoId": "T_jnhLrH6q0",
+      "platform": "youtube",
+      "title": "ساخت ویدیو با هوش مصنوعی رایگان با موبایل | آموزش Google Flow و Veo 3",
+      "channel": "Skill Farsi",
+      "cat": "video",
+      "lang": "fa",
+      "hasPersianCaptions": false,
+      "free": null,
+      "pricingTier": null,
+      "caption": "در این ویدیو بهت آموزش می‌دم چطور با استفاده از هوش مصنوعی **Google Flow و Veo 3** و فقط با موبایل، ویدیوهای حرفه‌ای و جذاب بسازی!",
+      "thumb": "https://img.youtube.com/vi/T_jnhLrH6q0/hqdefault.jpg",
+      "added": "2026-12-28",
+      "published": "2026-09-10",
+      "views": 4722,
+      "embeddable": true,
+      "posted": false
+    },
+    {
+      "id": "youtube:Az5jOCwgVSQ",
+      "videoId": "Az5jOCwgVSQ",
+      "platform": "youtube",
+      "title": "روش جدید ساخت ویدیو و تصویر با هوش مصنوعی نامحدود و کاملا رایگان!!!🔥",
+      "channel": "Alizen",
+      "cat": "image",
+      "lang": "fa",
+      "hasPersianCaptions": false,
+      "free": null,
+      "pricingTier": null,
+      "caption": "فکرشو بکن بتونی به چندین مدل قدرتمند هوش مصنوعی دسترسی داشته باشی، بدون اینکه نیاز باشه برای هرکدوم اشتراک پولی بخری!",
+      "thumb": "https://img.youtube.com/vi/Az5jOCwgVSQ/hqdefault.jpg",
+      "added": "2026-12-28",
+      "published": "2026-11-05",
+      "views": 188,
+      "embeddable": true,
+      "posted": false
+    },
     {
       "id": "youtube:FBObGRiI-Q8",
       "videoId": "FBObGRiI-Q8",
@@ -16,26 +73,7 @@
       "thumb": "https://img.youtube.com/vi/FBObGRiI-Q8/hqdefault.jpg",
       "added": "2026-12-27",
       "published": "2024-03-05",
-      "views": 262010,
-      "embeddable": true,
-      "posted": false
-    },
-    {
-      "id": "youtube:HclWqny4ZT0",
-      "videoId": "HclWqny4ZT0",
-      "platform": "youtube",
-      "title": "اوپن‌ای‌آی فعالیت مدل آزمایشی هوش مصنوعی را به‌دلیل نقض تدابیر ایمنی متوقف کرد",
-      "channel": "Iran International ايران اينترنشنال",
-      "cat": "news",
-      "lang": "fa",
-      "hasPersianCaptions": false,
-      "free": null,
-      "pricingTier": null,
-      "caption": "اوپن‌ای‌آی فعالیت مدل آزمایشی هوش مصنوعی EIM-1 را پس از سرپیچی عوامل خودکار از محدودیت‌های ایمنی و انجام فعالیت‌های پیش‌بینی‌نشده ...",
-      "thumb": "https://img.youtube.com/vi/HclWqny4ZT0/hqdefault.jpg",
-      "added": "2026-12-27",
-      "published": "2026-12-21",
-      "views": 18734,
+      "views": 262253,
       "embeddable": true,
       "posted": false
     },
@@ -92,7 +130,7 @@
       "thumb": "https://img.youtube.com/vi/UuPHraPn73w/hqdefault.jpg",
       "added": "2026-12-27",
       "published": "2026-12-26",
-      "views": 290,
+      "views": 395,
       "embeddable": true,
       "posted": false
     },
@@ -111,7 +149,7 @@
       "thumb": "https://img.youtube.com/vi/IA8w5wA-YRM/hqdefault.jpg",
       "added": "2026-12-27",
       "published": "2026-12-26",
-      "views": 22,
+      "views": 42,
       "embeddable": true,
       "posted": false
     },
@@ -130,7 +168,7 @@
       "thumb": "https://img.youtube.com/vi/2M2528ZcNN0/hqdefault.jpg",
       "added": "2026-12-27",
       "published": "2026-12-27",
-      "views": 7,
+      "views": 22,
       "embeddable": true,
       "posted": false
     },
@@ -168,7 +206,7 @@
       "thumb": "https://img.youtube.com/vi/zjPy0xrUPBc/hqdefault.jpg",
       "added": "2026-12-26",
       "published": "2026-12-02",
-      "views": 10614,
+      "views": 10977,
       "embeddable": true,
       "posted": false
     },
@@ -187,7 +225,7 @@
       "thumb": "https://img.youtube.com/vi/fkIeO0uQ0FA/hqdefault.jpg",
       "added": "2026-12-26",
       "published": "2026-12-25",
-      "views": 774,
+      "views": 820,
       "embeddable": true,
       "posted": false
     },
@@ -206,26 +244,7 @@
       "thumb": "https://img.youtube.com/vi/3ST1d8u5IQ4/hqdefault.jpg",
       "added": "2026-12-26",
       "published": "2026-12-25",
-      "views": 205,
-      "embeddable": true,
-      "posted": false
-    },
-    {
-      "id": "youtube:Pbd7D_ln2gU",
-      "videoId": "Pbd7D_ln2gU",
-      "platform": "youtube",
-      "title": "خبر فوری: جنجال عجیب هوش مصنوعی، ممنوعیت شب یلدا در افغانستان و تحولات خلیج فارس",
-      "channel": "خبر فارسی نیوزPersianNews",
-      "cat": "news",
-      "lang": "fa",
-      "hasPersianCaptions": false,
-      "free": null,
-      "pricingTier": null,
-      "caption": "در این قسمت از فارسی نیوز، مهم‌ترین تحولات روز ایران، خاورمیانه و جهان را بررسی می‌کنیم. مهم‌ترین اخبار این گزارش: انحراف عجیب ...",
-      "thumb": "https://img.youtube.com/vi/Pbd7D_ln2gU/hqdefault.jpg",
-      "added": "2026-12-26",
-      "published": "2026-12-21",
-      "views": 2,
+      "views": 229,
       "embeddable": true,
       "posted": false
     },
@@ -320,7 +339,7 @@
       "thumb": "https://img.youtube.com/vi/YUH8wE6EpAQ/hqdefault.jpg",
       "added": "2026-12-25",
       "published": "2026-12-22",
-      "views": 32672,
+      "views": 33791,
       "embeddable": true,
       "posted": false
     },
@@ -396,7 +415,7 @@
       "thumb": "https://img.youtube.com/vi/7bP4a0_vCdk/hqdefault.jpg",
       "added": "2026-12-25",
       "published": "2026-12-25",
-      "views": 3274,
+      "views": 3503,
       "embeddable": true,
       "posted": false
     },
@@ -434,7 +453,7 @@
       "thumb": "https://img.youtube.com/vi/_rqvJOQufh4/hqdefault.jpg",
       "added": "2026-12-25",
       "published": "2026-12-24",
-      "views": 1306,
+      "views": 1396,
       "embeddable": true,
       "posted": false
     },
@@ -491,7 +510,7 @@
       "thumb": "https://img.youtube.com/vi/YjmdAbAB8K4/hqdefault.jpg",
       "added": "2026-12-25",
       "published": "2026-12-24",
-      "views": 28,
+      "views": 31,
       "embeddable": true,
       "posted": false
     },
@@ -776,7 +795,7 @@
       "thumb": "https://img.youtube.com/vi/3fhyx7yQruk/hqdefault.jpg",
       "added": "2026-12-24",
       "published": "2026-12-24",
-      "views": 1390,
+      "views": 1457,
       "embeddable": true,
       "posted": false
     },
@@ -795,7 +814,7 @@
       "thumb": "https://img.youtube.com/vi/UxeYGgHlPFA/hqdefault.jpg",
       "added": "2026-12-24",
       "published": "2026-12-24",
-      "views": 737,
+      "views": 751,
       "embeddable": true,
       "posted": false
     },
@@ -852,7 +871,7 @@
       "thumb": "https://img.youtube.com/vi/HwiSvIhtZg0/hqdefault.jpg",
       "added": "2026-12-23",
       "published": "2024-03-14",
-      "views": 35256,
+      "views": 35314,
       "embeddable": true,
       "posted": false
     },
@@ -871,7 +890,7 @@
       "thumb": "https://img.youtube.com/vi/SdVUJMsjf3o/hqdefault.jpg",
       "added": "2026-12-23",
       "published": "2026-07-08",
-      "views": 4338,
+      "views": 4339,
       "embeddable": true,
       "posted": false
     },
@@ -890,7 +909,7 @@
       "thumb": "https://img.youtube.com/vi/Itc9WYyuHwc/hqdefault.jpg",
       "added": "2026-12-23",
       "published": "2023-04-30",
-      "views": 2487,
+      "views": 2488,
       "embeddable": true,
       "posted": false
     },
@@ -928,7 +947,7 @@
       "thumb": "https://img.youtube.com/vi/iIePDWcwXjg/hqdefault.jpg",
       "added": "2026-12-23",
       "published": "2026-12-22",
-      "views": 1786,
+      "views": 1826,
       "embeddable": true,
       "posted": false
     },
@@ -985,7 +1004,7 @@
       "thumb": "https://img.youtube.com/vi/MB_JW-Kq0_k/hqdefault.jpg",
       "added": "2026-12-22",
       "published": "2025-09-05",
-      "views": 541,
+      "views": 548,
       "embeddable": true,
       "posted": false
     },
@@ -1023,7 +1042,7 @@
       "thumb": "https://img.youtube.com/vi/SFzT0fGlYdI/hqdefault.jpg",
       "added": "2026-12-22",
       "published": "2026-11-20",
-      "views": 78,
+      "views": 79,
       "embeddable": true,
       "posted": false
     },
@@ -1099,7 +1118,7 @@
       "thumb": "https://img.youtube.com/vi/cLWOiVzGsUs/hqdefault.jpg",
       "added": "2026-12-21",
       "published": "2025-10-24",
-      "views": 13839,
+      "views": 13880,
       "embeddable": true,
       "posted": false
     },
@@ -1156,7 +1175,7 @@
       "thumb": "https://img.youtube.com/vi/OIQ-16HCQns/hqdefault.jpg",
       "added": "2026-12-21",
       "published": "2026-08-05",
-      "views": 5284,
+      "views": 5293,
       "embeddable": true,
       "posted": false
     },
@@ -1232,7 +1251,7 @@
       "thumb": "https://img.youtube.com/vi/CkEF9wYhuvc/hqdefault.jpg",
       "added": "2026-12-21",
       "published": "2026-06-22",
-      "views": 2851,
+      "views": 2852,
       "embeddable": true,
       "posted": false
     },
@@ -1252,25 +1271,6 @@
       "added": "2026-12-21",
       "published": "2026-05-06",
       "views": 2253,
-      "embeddable": true,
-      "posted": false
-    },
-    {
-      "id": "youtube:693LuZ1-HzQ",
-      "videoId": "693LuZ1-HzQ",
-      "platform": "youtube",
-      "title": "شرکت آمریکایی افغانستان را از خدمات هوش مصنوعی کلود محروم کرد",
-      "channel": "Memar TV",
-      "cat": "news",
-      "lang": "fa",
-      "hasPersianCaptions": false,
-      "free": null,
-      "pricingTier": null,
-      "caption": "Memar TV | تلویزیون معمار آخرین اخبار افغانستان و جهان آخرین تحولات سیاسی، امنیتی و بین‌المللی را از تلویزیون معمار دنبال کنید.",
-      "thumb": "https://img.youtube.com/vi/693LuZ1-HzQ/hqdefault.jpg",
-      "added": "2026-12-21",
-      "published": "2026-12-21",
-      "views": 1183,
       "embeddable": true,
       "posted": false
     },
@@ -1346,7 +1346,7 @@
       "thumb": "https://img.youtube.com/vi/6gjUKRexXgA/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-05-08",
-      "views": 177164,
+      "views": 177282,
       "embeddable": true,
       "posted": true
     },
@@ -1365,7 +1365,7 @@
       "thumb": "https://img.youtube.com/vi/sYKadQJ9Wmk/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-03-21",
-      "views": 131950,
+      "views": 132171,
       "embeddable": true,
       "posted": true
     },
@@ -1384,7 +1384,7 @@
       "thumb": "https://img.youtube.com/vi/dnZlJOc3lXU/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-02-25",
-      "views": 127977,
+      "views": 128257,
       "embeddable": true,
       "posted": true
     },
@@ -1403,7 +1403,7 @@
       "thumb": "https://img.youtube.com/vi/cakaV1PAOhA/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-11-20",
-      "views": 73338,
+      "views": 73420,
       "embeddable": true,
       "posted": true
     },
@@ -1422,7 +1422,7 @@
       "thumb": "https://img.youtube.com/vi/XP_EQFhq_r8/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-08-20",
-      "views": 70200,
+      "views": 70552,
       "embeddable": true,
       "posted": true
     },
@@ -1441,7 +1441,7 @@
       "thumb": "https://img.youtube.com/vi/e4wryE8Zp5g/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-10",
-      "views": 63777,
+      "views": 64046,
       "embeddable": true,
       "posted": true
     },
@@ -1460,7 +1460,7 @@
       "thumb": "https://img.youtube.com/vi/2GXcLrWlr24/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-05-02",
-      "views": 62642,
+      "views": 62664,
       "embeddable": true,
       "posted": true
     },
@@ -1479,7 +1479,7 @@
       "thumb": "https://img.youtube.com/vi/KSQsSG_jRbE/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-03-17",
-      "views": 47184,
+      "views": 47226,
       "embeddable": true,
       "posted": true
     },
@@ -1497,7 +1497,7 @@
       "thumb": "https://img.youtube.com/vi/AQMsn8wG_1w/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2024-03-13",
-      "views": 45413,
+      "views": 45431,
       "embeddable": true,
       "posted": true
     },
@@ -1516,7 +1516,7 @@
       "thumb": "https://img.youtube.com/vi/opORbdEPdK0/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-17",
-      "views": 42165,
+      "views": 42592,
       "embeddable": true,
       "posted": true
     },
@@ -1535,7 +1535,7 @@
       "thumb": "https://img.youtube.com/vi/xyPNGqqxoE0/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-02-06",
-      "views": 41798,
+      "views": 41914,
       "embeddable": true,
       "posted": true
     },
@@ -1554,7 +1554,7 @@
       "thumb": "https://img.youtube.com/vi/gqW6FWuxktI/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2024-12-07",
-      "views": 41720,
+      "views": 41770,
       "embeddable": true,
       "posted": true
     },
@@ -1573,7 +1573,7 @@
       "thumb": "https://img.youtube.com/vi/YgpGy3eB5zg/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-11-03",
-      "views": 40964,
+      "views": 40983,
       "embeddable": true,
       "posted": true
     },
@@ -1592,7 +1592,7 @@
       "thumb": "https://img.youtube.com/vi/1rzvKlWr5uQ/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-03-30",
-      "views": 39320,
+      "views": 39411,
       "embeddable": true,
       "posted": true
     },
@@ -1611,7 +1611,7 @@
       "thumb": "https://img.youtube.com/vi/fQe3bXlCWQU/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-12-02",
-      "views": 33697,
+      "views": 33745,
       "embeddable": true,
       "posted": true
     },
@@ -1649,7 +1649,7 @@
       "thumb": "https://img.youtube.com/vi/uCdKYDJtyZs/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-05-17",
-      "views": 27341,
+      "views": 27488,
       "embeddable": true,
       "posted": true
     },
@@ -1706,7 +1706,7 @@
       "thumb": "https://img.youtube.com/vi/t8KU55s0CYk/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-10-25",
-      "views": 20817,
+      "views": 20825,
       "embeddable": true,
       "posted": false
     },
@@ -1725,7 +1725,7 @@
       "thumb": "https://img.youtube.com/vi/94otZVmut-o/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-31",
-      "views": 19939,
+      "views": 19969,
       "embeddable": true,
       "posted": false
     },
@@ -1744,7 +1744,7 @@
       "thumb": "https://img.youtube.com/vi/rE4dqV2HwZo/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2023-07-26",
-      "views": 19619,
+      "views": 19622,
       "embeddable": true,
       "posted": false
     },
@@ -1763,7 +1763,7 @@
       "thumb": "https://img.youtube.com/vi/gqoTHzXhhRo/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-11-13",
-      "views": 19110,
+      "views": 19345,
       "embeddable": true,
       "posted": false
     },
@@ -1782,7 +1782,7 @@
       "thumb": "https://img.youtube.com/vi/N4miq2hMdfQ/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-17",
-      "views": 16242,
+      "views": 16316,
       "embeddable": true,
       "posted": false
     },
@@ -1801,7 +1801,7 @@
       "thumb": "https://img.youtube.com/vi/qJSaXorq_yk/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-07-20",
-      "views": 15873,
+      "views": 15924,
       "embeddable": true,
       "posted": false
     },
@@ -1820,7 +1820,7 @@
       "thumb": "https://img.youtube.com/vi/uQ0bBTO7m7I/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-08",
-      "views": 15791,
+      "views": 15823,
       "embeddable": true,
       "posted": false
     },
@@ -1839,7 +1839,7 @@
       "thumb": "https://img.youtube.com/vi/lwkUQzKbzEU/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-06",
-      "views": 14848,
+      "views": 14896,
       "embeddable": true,
       "posted": false
     },
@@ -1858,7 +1858,7 @@
       "thumb": "https://img.youtube.com/vi/rscmWGWaLoY/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-07-30",
-      "views": 13592,
+      "views": 13617,
       "embeddable": true,
       "posted": false
     },
@@ -1877,7 +1877,7 @@
       "thumb": "https://img.youtube.com/vi/EUdU11IvGsU/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-08-29",
-      "views": 11956,
+      "views": 11968,
       "embeddable": true,
       "posted": false
     },
@@ -1896,7 +1896,7 @@
       "thumb": "https://img.youtube.com/vi/xiADbDpqX18/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-07-29",
-      "views": 10896,
+      "views": 10933,
       "embeddable": true,
       "posted": false
     },
@@ -1915,7 +1915,7 @@
       "thumb": "https://img.youtube.com/vi/Chfs9zF1w94/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-05-31",
-      "views": 10448,
+      "views": 10467,
       "embeddable": true,
       "posted": false
     },
@@ -1934,7 +1934,7 @@
       "thumb": "https://img.youtube.com/vi/03nTKJMD4iA/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-07-27",
-      "views": 10103,
+      "views": 10115,
       "embeddable": true,
       "posted": false
     },
@@ -1953,7 +1953,7 @@
       "thumb": "https://img.youtube.com/vi/1H-G2oUedP0/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-06-11",
-      "views": 9836,
+      "views": 9928,
       "embeddable": true,
       "posted": false
     },
@@ -1972,7 +1972,7 @@
       "thumb": "https://img.youtube.com/vi/wIbgsuUl5_M/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-27",
-      "views": 9299,
+      "views": 9366,
       "embeddable": true,
       "posted": false
     },
@@ -1991,7 +1991,7 @@
       "thumb": "https://img.youtube.com/vi/i5tBx-aLa9A/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-07-12",
-      "views": 9257,
+      "views": 9270,
       "embeddable": true,
       "posted": false
     },
@@ -2048,7 +2048,7 @@
       "thumb": "https://img.youtube.com/vi/WUTfVYHn42U/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-11-21",
-      "views": 7531,
+      "views": 7734,
       "embeddable": true,
       "posted": false
     },
@@ -2067,7 +2067,7 @@
       "thumb": "https://img.youtube.com/vi/5Melpgs9aDE/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-01-04",
-      "views": 7248,
+      "views": 7262,
       "embeddable": true,
       "posted": false
     },
@@ -2104,7 +2104,7 @@
       "thumb": "https://img.youtube.com/vi/feJWS72DsoY/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-01",
-      "views": 6691,
+      "views": 6694,
       "embeddable": true,
       "posted": false
     },
@@ -2123,26 +2123,7 @@
       "thumb": "https://img.youtube.com/vi/B7Efk82B-pI/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2024-07-28",
-      "views": 6663,
-      "embeddable": true,
-      "posted": false
-    },
-    {
-      "id": "youtube:pwuz8Td5vy4",
-      "videoId": "pwuz8Td5vy4",
-      "platform": "youtube",
-      "title": "دیگه دنبال پرامپت نگرد! (این برنامه رایگان ساخت عکس با هوش مصنوعی رو خودم ساختم😃)",
-      "channel": "YoutuberKade یوتیوبرکده",
-      "cat": "image",
-      "lang": "fa",
-      "hasPersianCaptions": false,
-      "free": null,
-      "pricingTier": null,
-      "caption": "اگه از اینکه مدام دنبال پرامپت خوب بگردی یا هوش مصنوعی که بتونه عکسهای خفن از چهرت بسازه فقط این ویدیورو ببین! بهت قول میدم ...",
-      "thumb": "https://img.youtube.com/vi/pwuz8Td5vy4/hqdefault.jpg",
-      "added": "2026-12-20",
-      "published": "2025-10-30",
-      "views": 6183,
+      "views": 6665,
       "embeddable": true,
       "posted": false
     },
@@ -2161,7 +2142,26 @@
       "thumb": "https://img.youtube.com/vi/zhgQi9_89MU/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-12-15",
-      "views": 6172,
+      "views": 6304,
+      "embeddable": true,
+      "posted": false
+    },
+    {
+      "id": "youtube:pwuz8Td5vy4",
+      "videoId": "pwuz8Td5vy4",
+      "platform": "youtube",
+      "title": "دیگه دنبال پرامپت نگرد! (این برنامه رایگان ساخت عکس با هوش مصنوعی رو خودم ساختم😃)",
+      "channel": "YoutuberKade یوتیوبرکده",
+      "cat": "image",
+      "lang": "fa",
+      "hasPersianCaptions": false,
+      "free": null,
+      "pricingTier": null,
+      "caption": "اگه از اینکه مدام دنبال پرامپت خوب بگردی یا هوش مصنوعی که بتونه عکسهای خفن از چهرت بسازه فقط این ویدیورو ببین! بهت قول میدم ...",
+      "thumb": "https://img.youtube.com/vi/pwuz8Td5vy4/hqdefault.jpg",
+      "added": "2026-12-20",
+      "published": "2025-10-30",
+      "views": 6191,
       "embeddable": true,
       "posted": false
     },
@@ -2180,7 +2180,7 @@
       "thumb": "https://img.youtube.com/vi/rMDZSzvNVRo/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-19",
-      "views": 5847,
+      "views": 5866,
       "embeddable": true,
       "posted": false
     },
@@ -2199,7 +2199,7 @@
       "thumb": "https://img.youtube.com/vi/d47f7VERucU/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-12-20",
-      "views": 5701,
+      "views": 5703,
       "embeddable": true,
       "posted": false
     },
@@ -2275,7 +2275,7 @@
       "thumb": "https://img.youtube.com/vi/X8sVHQH-yHw/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2024-07-29",
-      "views": 4732,
+      "views": 4737,
       "embeddable": true,
       "posted": false
     },
@@ -2294,7 +2294,7 @@
       "thumb": "https://img.youtube.com/vi/m_4Dg-gxvEI/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-10",
-      "views": 4511,
+      "views": 4517,
       "embeddable": true,
       "posted": false
     },
@@ -2332,7 +2332,7 @@
       "thumb": "https://img.youtube.com/vi/tQq1Hkg-Uq4/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-07-21",
-      "views": 3151,
+      "views": 3169,
       "embeddable": true,
       "posted": false
     },
@@ -2370,7 +2370,7 @@
       "thumb": "https://img.youtube.com/vi/3k4ozt81AgI/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-11-30",
-      "views": 2839,
+      "views": 2841,
       "embeddable": true,
       "posted": false
     },
@@ -2427,7 +2427,7 @@
       "thumb": "https://img.youtube.com/vi/HvSkkBqWJ4U/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-11-06",
-      "views": 2706,
+      "views": 2729,
       "embeddable": true,
       "posted": false
     },
@@ -2446,7 +2446,7 @@
       "thumb": "https://img.youtube.com/vi/MZbFQJGIBgw/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-01",
-      "views": 2658,
+      "views": 2680,
       "embeddable": true,
       "posted": false
     },
@@ -2465,7 +2465,7 @@
       "thumb": "https://img.youtube.com/vi/4p3ig5OIFPI/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-02-22",
-      "views": 2607,
+      "views": 2619,
       "embeddable": true,
       "posted": false
     },
@@ -2484,7 +2484,7 @@
       "thumb": "https://img.youtube.com/vi/VUG08Cwu2qg/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-06-05",
-      "views": 2583,
+      "views": 2589,
       "embeddable": true,
       "posted": false
     },
@@ -2503,7 +2503,7 @@
       "thumb": "https://img.youtube.com/vi/BEOllMfJaV0/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-01-28",
-      "views": 2393,
+      "views": 2398,
       "embeddable": true,
       "posted": false
     },
@@ -2522,7 +2522,7 @@
       "thumb": "https://img.youtube.com/vi/cfOYK0CN6iE/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-08-16",
-      "views": 1930,
+      "views": 1933,
       "embeddable": true,
       "posted": false
     },
@@ -2541,7 +2541,7 @@
       "thumb": "https://img.youtube.com/vi/A-vPYqHkrAc/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-17",
-      "views": 1760,
+      "views": 1775,
       "embeddable": true,
       "posted": false
     },
@@ -2598,7 +2598,7 @@
       "thumb": "https://img.youtube.com/vi/gOIvm8LssEc/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-20",
-      "views": 1352,
+      "views": 1357,
       "embeddable": true,
       "posted": false
     },
@@ -2617,7 +2617,7 @@
       "thumb": "https://img.youtube.com/vi/bK6QeVZC_Ns/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-29",
-      "views": 1261,
+      "views": 1265,
       "embeddable": true,
       "posted": false
     },
@@ -2636,7 +2636,7 @@
       "thumb": "https://img.youtube.com/vi/4A6QlVxKVSY/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-08-26",
-      "views": 1234,
+      "views": 1262,
       "embeddable": true,
       "posted": false
     },
@@ -2655,7 +2655,7 @@
       "thumb": "https://img.youtube.com/vi/v1ML2tIBGQE/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-19",
-      "views": 1125,
+      "views": 1131,
       "embeddable": true,
       "posted": false
     },
@@ -2698,25 +2698,6 @@
       "posted": false
     },
     {
-      "id": "youtube:acCARLd8i7o",
-      "videoId": "acCARLd8i7o",
-      "platform": "youtube",
-      "title": "آموزش ساخت ویدیو با هوش مصنوعی گوگل جمنای",
-      "channel": "Pc Baaz",
-      "cat": "general",
-      "lang": "fa",
-      "hasPersianCaptions": false,
-      "free": null,
-      "pricingTier": null,
-      "caption": "در این ویدیو به‌صورت کامل و مرحله‌به‌مرحله آموزش ساخت ویدیو با هوش مصنوعی گوگل جمنای را یاد می‌گیرید؛ از ایده‌پردازی و تولید سناریو ...",
-      "thumb": "https://img.youtube.com/vi/acCARLd8i7o/hqdefault.jpg",
-      "added": "2026-12-20",
-      "published": "2026-01-01",
-      "views": 814,
-      "embeddable": true,
-      "posted": false
-    },
-    {
       "id": "youtube:3YMBwOGfUMs",
       "videoId": "3YMBwOGfUMs",
       "platform": "youtube",
@@ -2731,7 +2712,26 @@
       "thumb": "https://img.youtube.com/vi/3YMBwOGfUMs/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-08-07",
-      "views": 781,
+      "views": 817,
+      "embeddable": true,
+      "posted": false
+    },
+    {
+      "id": "youtube:acCARLd8i7o",
+      "videoId": "acCARLd8i7o",
+      "platform": "youtube",
+      "title": "آموزش ساخت ویدیو با هوش مصنوعی گوگل جمنای",
+      "channel": "Pc Baaz",
+      "cat": "general",
+      "lang": "fa",
+      "hasPersianCaptions": false,
+      "free": null,
+      "pricingTier": null,
+      "caption": "در این ویدیو به‌صورت کامل و مرحله‌به‌مرحله آموزش ساخت ویدیو با هوش مصنوعی گوگل جمنای را یاد می‌گیرید؛ از ایده‌پردازی و تولید سناریو ...",
+      "thumb": "https://img.youtube.com/vi/acCARLd8i7o/hqdefault.jpg",
+      "added": "2026-12-20",
+      "published": "2026-01-01",
+      "views": 815,
       "embeddable": true,
       "posted": false
     },
@@ -2750,7 +2750,7 @@
       "thumb": "https://img.youtube.com/vi/h2DK1UePHa4/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-11-19",
-      "views": 720,
+      "views": 740,
       "embeddable": true,
       "posted": false
     },
@@ -2769,7 +2769,7 @@
       "thumb": "https://img.youtube.com/vi/CMr-f_5FEtE/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-08",
-      "views": 704,
+      "views": 708,
       "embeddable": true,
       "posted": false
     },
@@ -2788,7 +2788,7 @@
       "thumb": "https://img.youtube.com/vi/lrbSpncf0MQ/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-02",
-      "views": 651,
+      "views": 653,
       "embeddable": true,
       "posted": false
     },
@@ -2807,7 +2807,7 @@
       "thumb": "https://img.youtube.com/vi/Mkt0ue36Ux0/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-20",
-      "views": 610,
+      "views": 614,
       "embeddable": true,
       "posted": false
     },
@@ -2845,7 +2845,7 @@
       "thumb": "https://img.youtube.com/vi/my5L8RHUeRg/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-10-13",
-      "views": 374,
+      "views": 376,
       "embeddable": true,
       "posted": false
     },
@@ -2901,7 +2901,7 @@
       "thumb": "https://img.youtube.com/vi/CoW3xEZA85s/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-06-29",
-      "views": 286,
+      "views": 287,
       "embeddable": true,
       "posted": true
     },
@@ -2920,7 +2920,7 @@
       "thumb": "https://img.youtube.com/vi/iygeD91M-Qo/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-05-31",
-      "views": 258,
+      "views": 259,
       "embeddable": true,
       "posted": false
     },
@@ -2939,7 +2939,7 @@
       "thumb": "https://img.youtube.com/vi/7w9hNp2SHAY/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-05-18",
-      "views": 229,
+      "views": 231,
       "embeddable": true,
       "posted": false
     },
@@ -2996,7 +2996,7 @@
       "thumb": "https://img.youtube.com/vi/cnxY5EsPxpo/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-11-20",
-      "views": 73,
+      "views": 74,
       "embeddable": true,
       "posted": false
     },
@@ -3016,25 +3016,6 @@
       "added": "2026-12-20",
       "published": "2025-04-21",
       "views": 73,
-      "embeddable": true,
-      "posted": false
-    },
-    {
-      "id": "youtube:hBANEB6ikqU",
-      "videoId": "hBANEB6ikqU",
-      "platform": "youtube",
-      "title": "خبر فوری: ازدواج هوش مصنوعی و خطر بزرگ برای جهان",
-      "channel": "Mukhtar Lashkari",
-      "cat": "news",
-      "lang": "en",
-      "hasPersianCaptions": true,
-      "free": null,
-      "pricingTier": null,
-      "caption": "در کاکتوس نیوز امروز آیا هوش مصنوعی در حال عبور از مرزهای کنترل انسان است؟ بر اساس گزارش‌های منتشرشده، عامل‌های هوش مصنوعی ...",
-      "thumb": "https://img.youtube.com/vi/hBANEB6ikqU/hqdefault.jpg",
-      "added": "2026-12-26",
-      "published": "2026-12-21",
-      "views": 183906,
       "embeddable": true,
       "posted": false
     },
@@ -3072,7 +3053,7 @@
       "thumb": "https://img.youtube.com/vi/nCzRqbZ2Pvc/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-11-16",
-      "views": 26776,
+      "views": 27529,
       "embeddable": true,
       "posted": false
     },
@@ -3091,7 +3072,7 @@
       "thumb": "https://img.youtube.com/vi/fi8lKUs5jhg/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-05-25",
-      "views": 5871,
+      "views": 5880,
       "embeddable": true,
       "posted": false
     }
