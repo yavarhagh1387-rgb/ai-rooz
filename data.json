@@ -1,6 +1,82 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "items": [
+    {
+      "id": "youtube:eRKOFuFQ5Bg",
+      "videoId": "eRKOFuFQ5Bg",
+      "platform": "youtube",
+      "title": "ساخت ویدیو و انیمیشن با هوش مصنوعی HappyWan | پلتفرم جدید کاملاً رایگان",
+      "channel": "Luxe ideas",
+      "cat": "video",
+      "lang": "fa",
+      "hasPersianCaptions": false,
+      "free": null,
+      "pricingTier": null,
+      "caption": "ساخت ویدیو و انیمیشن با هوش مصنوعی HappyWan | پلتفرم جدید کاملاً رایگان در این ویدیو با پلتفرم جدید و جذاب HappyWan آشنا ...",
+      "thumb": "https://img.youtube.com/vi/eRKOFuFQ5Bg/hqdefault.jpg",
+      "added": "2027-01-02",
+      "published": "2026-12-29",
+      "views": 7163,
+      "embeddable": true,
+      "posted": false
+    },
+    {
+      "id": "youtube:SosacJ6rvm0",
+      "videoId": "SosacJ6rvm0",
+      "platform": "youtube",
+      "title": "قبل از بسته شدن! ساخت ویدیو با Kling 4.5 رایگان 🔥",
+      "channel": "AIM Academy",
+      "cat": "video",
+      "lang": "fa",
+      "hasPersianCaptions": false,
+      "free": null,
+      "pricingTier": null,
+      "caption": "لینک سایت: https://kling.ai/app ساخت ویدیو با Kling 4.5 به صورت رایگان و نامحدود. یاد بگیرید چطور با این ابزار هوش مصنوعی، ...",
+      "thumb": "https://img.youtube.com/vi/SosacJ6rvm0/hqdefault.jpg",
+      "added": "2027-01-02",
+      "published": "2026-12-26",
+      "views": 371,
+      "embeddable": true,
+      "posted": false
+    },
+    {
+      "id": "youtube:AGoH2Aknyek",
+      "videoId": "AGoH2Aknyek",
+      "platform": "youtube",
+      "title": "🤯 مدل Grok 4.7 رایگان در Grok Build! | آموزش کامل استفاده و ساخت پروژه با هوش مصنوعی",
+      "channel": "پدرام ظفریان | Pmseo",
+      "cat": "news",
+      "lang": "fa",
+      "hasPersianCaptions": false,
+      "free": null,
+      "pricingTier": null,
+      "caption": "مدل Grok 4.7 رایگان در Grok Build! | آموزش کامل استفاده و ساخت پروژه با هوش مصنوعی تصور کن بتونی با مدل قدرتمند Grok 4.7 در ...",
+      "thumb": "https://img.youtube.com/vi/AGoH2Aknyek/hqdefault.jpg",
+      "added": "2027-01-02",
+      "published": "2027-01-01",
+      "views": 320,
+      "embeddable": true,
+      "posted": false
+    },
+    {
+      "id": "youtube:n7l1qIResjM",
+      "videoId": "n7l1qIResjM",
+      "platform": "youtube",
+      "title": "گوگل شیطانی | آخرین اخبار هوش مصنوعی",
+      "channel": "AI Persia",
+      "cat": "news",
+      "lang": "fa",
+      "hasPersianCaptions": false,
+      "free": null,
+      "pricingTier": null,
+      "caption": "شب کریسمس یکی با حساب یه کارمند وارد یه محیط آزمایشی Google شد و کد دو تا از مدل‌های Gemini رو کپی کرد. سؤال اصلی اینه که مغز ...",
+      "thumb": "https://img.youtube.com/vi/n7l1qIResjM/hqdefault.jpg",
+      "added": "2027-01-02",
+      "published": "2027-01-01",
+      "views": 40,
+      "embeddable": true,
+      "posted": false
+    },
     {
       "id": "youtube:8kUm1FO4KMg",
       "videoId": "8kUm1FO4KMg",
@@ -73,7 +149,7 @@
       "thumb": "https://img.youtube.com/vi/WGDzeFtI-m8/hqdefault.jpg",
       "added": "2027-01-01",
       "published": "2027-01-01",
-      "views": 11,
+      "views": 69,
       "embeddable": true,
       "posted": false
     },
@@ -111,7 +187,7 @@
       "thumb": "https://img.youtube.com/vi/dfrl-w2w7Yg/hqdefault.jpg",
       "added": "2026-12-31",
       "published": "2026-12-30",
-      "views": 1791,
+      "views": 1826,
       "embeddable": true,
       "posted": false
     },
@@ -130,7 +206,7 @@
       "thumb": "https://img.youtube.com/vi/6gV_TNB8vAQ/hqdefault.jpg",
       "added": "2026-12-31",
       "published": "2026-12-30",
-      "views": 57,
+      "views": 59,
       "embeddable": true,
       "posted": false
     },
@@ -149,7 +225,7 @@
       "thumb": "https://img.youtube.com/vi/NUzrA77kjQc/hqdefault.jpg",
       "added": "2026-12-30",
       "published": "2026-12-20",
-      "views": 6408,
+      "views": 6490,
       "embeddable": true,
       "posted": false
     },
@@ -206,7 +282,7 @@
       "thumb": "https://img.youtube.com/vi/L0O5kyRZGII/hqdefault.jpg",
       "added": "2026-12-30",
       "published": "2026-09-10",
-      "views": 1419,
+      "views": 1422,
       "embeddable": true,
       "posted": false
     },
@@ -263,7 +339,7 @@
       "thumb": "https://img.youtube.com/vi/_-yZu1Jn7lw/hqdefault.jpg",
       "added": "2026-12-29",
       "published": "2026-12-28",
-      "views": 10315,
+      "views": 10580,
       "embeddable": true,
       "posted": false
     },
@@ -282,7 +358,7 @@
       "thumb": "https://img.youtube.com/vi/rZnGBoVy4vA/hqdefault.jpg",
       "added": "2026-12-29",
       "published": "2026-12-28",
-      "views": 1381,
+      "views": 1419,
       "embeddable": true,
       "posted": false
     },
@@ -306,25 +382,6 @@
       "posted": false
     },
     {
-      "id": "youtube:Cn3ddmJPTp0",
-      "videoId": "Cn3ddmJPTp0",
-      "platform": "youtube",
-      "title": "ربات‌ها «عروسی» گرفتند! 😳 | اخبار داغ هوش مصنوعی #Shorts",
-      "channel": "silver-learn",
-      "cat": "news",
-      "lang": "fa",
-      "hasPersianCaptions": false,
-      "free": null,
-      "pricingTier": null,
-      "caption": "این هفته دنیای هوش مصنوعی حسابی شلوغ بود! از «عروسی» عامل‌های آزمایشی OpenAI تا مدل‌های تازه و قانون جدید تراشه‌ها. در این ...",
-      "thumb": "https://img.youtube.com/vi/Cn3ddmJPTp0/hqdefault.jpg",
-      "added": "2026-12-29",
-      "published": "2026-12-26",
-      "views": 143,
-      "embeddable": true,
-      "posted": false
-    },
-    {
       "id": "youtube:0tcujQPTP0Y",
       "videoId": "0tcujQPTP0Y",
       "platform": "youtube",
@@ -339,7 +396,7 @@
       "thumb": "https://img.youtube.com/vi/0tcujQPTP0Y/hqdefault.jpg",
       "added": "2026-12-29",
       "published": "2026-12-29",
-      "views": 101,
+      "views": 104,
       "embeddable": true,
       "posted": false
     },
@@ -358,7 +415,7 @@
       "thumb": "https://img.youtube.com/vi/9XRs94d4CD0/hqdefault.jpg",
       "added": "2026-12-28",
       "published": "2026-12-23",
-      "views": 7327,
+      "views": 8065,
       "embeddable": true,
       "posted": false
     },
@@ -377,7 +434,7 @@
       "thumb": "https://img.youtube.com/vi/T_jnhLrH6q0/hqdefault.jpg",
       "added": "2026-12-28",
       "published": "2026-09-10",
-      "views": 4987,
+      "views": 5050,
       "embeddable": true,
       "posted": false
     },
@@ -396,7 +453,7 @@
       "thumb": "https://img.youtube.com/vi/Az5jOCwgVSQ/hqdefault.jpg",
       "added": "2026-12-28",
       "published": "2026-11-05",
-      "views": 190,
+      "views": 203,
       "embeddable": true,
       "posted": false
     },
@@ -415,7 +472,7 @@
       "thumb": "https://img.youtube.com/vi/FBObGRiI-Q8/hqdefault.jpg",
       "added": "2026-12-27",
       "published": "2024-03-05",
-      "views": 263237,
+      "views": 263371,
       "embeddable": true,
       "posted": false
     },
@@ -458,25 +515,6 @@
       "posted": false
     },
     {
-      "id": "youtube:UuPHraPn73w",
-      "videoId": "UuPHraPn73w",
-      "platform": "youtube",
-      "title": "🤯 مدل جدید LING 3.3 FLASH رو با 20 یوان چین رایگان دریافت کن! | 2 روش دسترسی با API Key و ابری",
-      "channel": "پدرام ظفریان | Pmseo",
-      "cat": "news",
-      "lang": "fa",
-      "hasPersianCaptions": false,
-      "free": null,
-      "pricingTier": null,
-      "caption": "مدل جدید LING 3.3 FLASH رو با 20 یوان چین رایگان دریافت کن! | 2 روش دسترسی با API Key و ابری دنبال یک مدل هوش مصنوعی جدید ...",
-      "thumb": "https://img.youtube.com/vi/UuPHraPn73w/hqdefault.jpg",
-      "added": "2026-12-27",
-      "published": "2026-12-26",
-      "views": 434,
-      "embeddable": true,
-      "posted": false
-    },
-    {
       "id": "youtube:2M2528ZcNN0",
       "videoId": "2M2528ZcNN0",
       "platform": "youtube",
@@ -492,25 +530,6 @@
       "added": "2026-12-27",
       "published": "2026-12-27",
       "views": 75,
-      "embeddable": true,
-      "posted": false
-    },
-    {
-      "id": "youtube:IA8w5wA-YRM",
-      "videoId": "IA8w5wA-YRM",
-      "platform": "youtube",
-      "title": "کبرا ۱۱ با هوش مصنوعی؟! | این نسخه رو نشنیده بودید 🔥",
-      "channel": "Javad Pick",
-      "cat": "news",
-      "lang": "fa",
-      "hasPersianCaptions": false,
-      "free": null,
-      "pricingTier": null,
-      "caption": "واکنش به نسخه کوچه بازاری کبرا ۱۱ ساخته شده توسط استودیو آلزایمر را در این ویدیو ببینید. بررسی می‌کنیم که این بازسازی ای‌آی ...",
-      "thumb": "https://img.youtube.com/vi/IA8w5wA-YRM/hqdefault.jpg",
-      "added": "2026-12-27",
-      "published": "2026-12-26",
-      "views": 64,
       "embeddable": true,
       "posted": false
     },
@@ -548,7 +567,7 @@
       "thumb": "https://img.youtube.com/vi/zjPy0xrUPBc/hqdefault.jpg",
       "added": "2026-12-26",
       "published": "2026-12-02",
-      "views": 12144,
+      "views": 12275,
       "embeddable": true,
       "posted": false
     },
@@ -1251,7 +1270,7 @@
       "thumb": "https://img.youtube.com/vi/cLWOiVzGsUs/hqdefault.jpg",
       "added": "2026-12-21",
       "published": "2025-10-24",
-      "views": 14020,
+      "views": 14047,
       "embeddable": true,
       "posted": false
     },
@@ -1308,7 +1327,7 @@
       "thumb": "https://img.youtube.com/vi/OIQ-16HCQns/hqdefault.jpg",
       "added": "2026-12-21",
       "published": "2026-08-05",
-      "views": 5319,
+      "views": 5325,
       "embeddable": true,
       "posted": false
     },
@@ -1346,7 +1365,7 @@
       "thumb": "https://img.youtube.com/vi/Sp7ieI77u_I/hqdefault.jpg",
       "added": "2026-12-21",
       "published": "2025-12-31",
-      "views": 4355,
+      "views": 4361,
       "embeddable": true,
       "posted": false
     },
@@ -1441,7 +1460,7 @@
       "thumb": "https://img.youtube.com/vi/pONpXwHYm90/hqdefault.jpg",
       "added": "2026-12-21",
       "published": "2026-09-03",
-      "views": 178,
+      "views": 212,
       "embeddable": true,
       "posted": false
     },
@@ -1479,7 +1498,7 @@
       "thumb": "https://img.youtube.com/vi/6gjUKRexXgA/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-05-08",
-      "views": 177672,
+      "views": 177852,
       "embeddable": true,
       "posted": true
     },
@@ -1498,7 +1517,7 @@
       "thumb": "https://img.youtube.com/vi/sYKadQJ9Wmk/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-03-21",
-      "views": 132955,
+      "views": 133063,
       "embeddable": true,
       "posted": true
     },
@@ -1517,7 +1536,7 @@
       "thumb": "https://img.youtube.com/vi/dnZlJOc3lXU/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-02-25",
-      "views": 129128,
+      "views": 129272,
       "embeddable": true,
       "posted": true
     },
@@ -1536,7 +1555,7 @@
       "thumb": "https://img.youtube.com/vi/cakaV1PAOhA/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-11-20",
-      "views": 73598,
+      "views": 73636,
       "embeddable": true,
       "posted": true
     },
@@ -1555,7 +1574,7 @@
       "thumb": "https://img.youtube.com/vi/XP_EQFhq_r8/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-08-20",
-      "views": 71615,
+      "views": 71827,
       "embeddable": true,
       "posted": true
     },
@@ -1574,7 +1593,7 @@
       "thumb": "https://img.youtube.com/vi/e4wryE8Zp5g/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-10",
-      "views": 64975,
+      "views": 65144,
       "embeddable": true,
       "posted": true
     },
@@ -1593,7 +1612,7 @@
       "thumb": "https://img.youtube.com/vi/2GXcLrWlr24/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-05-02",
-      "views": 62801,
+      "views": 62810,
       "embeddable": true,
       "posted": true
     },
@@ -1612,7 +1631,7 @@
       "thumb": "https://img.youtube.com/vi/KSQsSG_jRbE/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-03-17",
-      "views": 47473,
+      "views": 47513,
       "embeddable": true,
       "posted": true
     },
@@ -1630,7 +1649,7 @@
       "thumb": "https://img.youtube.com/vi/AQMsn8wG_1w/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2024-03-13",
-      "views": 45508,
+      "views": 45519,
       "embeddable": true,
       "posted": true
     },
@@ -1649,7 +1668,7 @@
       "thumb": "https://img.youtube.com/vi/opORbdEPdK0/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-17",
-      "views": 43776,
+      "views": 44001,
       "embeddable": true,
       "posted": true
     },
@@ -1668,7 +1687,7 @@
       "thumb": "https://img.youtube.com/vi/xyPNGqqxoE0/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-02-06",
-      "views": 42403,
+      "views": 42500,
       "embeddable": true,
       "posted": true
     },
@@ -1687,7 +1706,7 @@
       "thumb": "https://img.youtube.com/vi/gqW6FWuxktI/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2024-12-07",
-      "views": 41934,
+      "views": 41965,
       "embeddable": true,
       "posted": true
     },
@@ -1706,7 +1725,7 @@
       "thumb": "https://img.youtube.com/vi/YgpGy3eB5zg/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-11-03",
-      "views": 41064,
+      "views": 41084,
       "embeddable": true,
       "posted": true
     },
@@ -1725,7 +1744,7 @@
       "thumb": "https://img.youtube.com/vi/1rzvKlWr5uQ/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-03-30",
-      "views": 39704,
+      "views": 39736,
       "embeddable": true,
       "posted": true
     },
@@ -1744,7 +1763,7 @@
       "thumb": "https://img.youtube.com/vi/fQe3bXlCWQU/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-12-02",
-      "views": 33944,
+      "views": 33962,
       "embeddable": true,
       "posted": true
     },
@@ -1782,7 +1801,7 @@
       "thumb": "https://img.youtube.com/vi/uCdKYDJtyZs/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-05-17",
-      "views": 28054,
+      "views": 28119,
       "embeddable": true,
       "posted": true
     },
@@ -1839,26 +1858,7 @@
       "thumb": "https://img.youtube.com/vi/t8KU55s0CYk/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-10-25",
-      "views": 20875,
-      "embeddable": true,
-      "posted": false
-    },
-    {
-      "id": "youtube:94otZVmut-o",
-      "videoId": "94otZVmut-o",
-      "platform": "youtube",
-      "title": "فیلمسازی با هوش مصنوعی Kling 4.0",
-      "channel": "Maryam Sadeghi",
-      "cat": "video",
-      "lang": "fa",
-      "hasPersianCaptions": false,
-      "free": null,
-      "pricingTier": null,
-      "caption": "با این لینک امتحان کن https://higgsfield.ai/s/higgsfield-kling-4-0-yt-maryamsadeghi-ai-RxRxDL Kling 4.0 منتشر شد و توی این ویدئو ...",
-      "thumb": "https://img.youtube.com/vi/94otZVmut-o/hqdefault.jpg",
-      "added": "2026-12-20",
-      "published": "2026-10-31",
-      "views": 20107,
+      "views": 20884,
       "embeddable": true,
       "posted": false
     },
@@ -1877,7 +1877,26 @@
       "thumb": "https://img.youtube.com/vi/gqoTHzXhhRo/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-11-13",
-      "views": 20028,
+      "views": 20153,
+      "embeddable": true,
+      "posted": false
+    },
+    {
+      "id": "youtube:94otZVmut-o",
+      "videoId": "94otZVmut-o",
+      "platform": "youtube",
+      "title": "فیلمسازی با هوش مصنوعی Kling 4.0",
+      "channel": "Maryam Sadeghi",
+      "cat": "video",
+      "lang": "fa",
+      "hasPersianCaptions": false,
+      "free": null,
+      "pricingTier": null,
+      "caption": "با این لینک امتحان کن https://higgsfield.ai/s/higgsfield-kling-4-0-yt-maryamsadeghi-ai-RxRxDL Kling 4.0 منتشر شد و توی این ویدئو ...",
+      "thumb": "https://img.youtube.com/vi/94otZVmut-o/hqdefault.jpg",
+      "added": "2026-12-20",
+      "published": "2026-10-31",
+      "views": 20144,
       "embeddable": true,
       "posted": false
     },
@@ -1915,7 +1934,7 @@
       "thumb": "https://img.youtube.com/vi/N4miq2hMdfQ/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-17",
-      "views": 16602,
+      "views": 16652,
       "embeddable": true,
       "posted": false
     },
@@ -1953,7 +1972,7 @@
       "thumb": "https://img.youtube.com/vi/uQ0bBTO7m7I/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-08",
-      "views": 15923,
+      "views": 15935,
       "embeddable": true,
       "posted": false
     },
@@ -1972,7 +1991,7 @@
       "thumb": "https://img.youtube.com/vi/lwkUQzKbzEU/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-06",
-      "views": 15017,
+      "views": 15037,
       "embeddable": true,
       "posted": false
     },
@@ -1991,7 +2010,7 @@
       "thumb": "https://img.youtube.com/vi/rscmWGWaLoY/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-07-30",
-      "views": 13697,
+      "views": 13701,
       "embeddable": true,
       "posted": false
     },
@@ -2010,7 +2029,7 @@
       "thumb": "https://img.youtube.com/vi/EUdU11IvGsU/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-08-29",
-      "views": 12019,
+      "views": 12034,
       "embeddable": true,
       "posted": false
     },
@@ -2029,7 +2048,7 @@
       "thumb": "https://img.youtube.com/vi/xiADbDpqX18/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-07-29",
-      "views": 11035,
+      "views": 11049,
       "embeddable": true,
       "posted": false
     },
@@ -2048,7 +2067,7 @@
       "thumb": "https://img.youtube.com/vi/Chfs9zF1w94/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-05-31",
-      "views": 10555,
+      "views": 10562,
       "embeddable": true,
       "posted": false
     },
@@ -2067,7 +2086,7 @@
       "thumb": "https://img.youtube.com/vi/1H-G2oUedP0/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-06-11",
-      "views": 10210,
+      "views": 10250,
       "embeddable": true,
       "posted": false
     },
@@ -2105,7 +2124,7 @@
       "thumb": "https://img.youtube.com/vi/wIbgsuUl5_M/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-27",
-      "views": 9682,
+      "views": 9709,
       "embeddable": true,
       "posted": false
     },
@@ -2124,7 +2143,7 @@
       "thumb": "https://img.youtube.com/vi/i5tBx-aLa9A/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-07-12",
-      "views": 9302,
+      "views": 9306,
       "embeddable": true,
       "posted": false
     },
@@ -2143,7 +2162,7 @@
       "thumb": "https://img.youtube.com/vi/WUTfVYHn42U/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-11-21",
-      "views": 8311,
+      "views": 8421,
       "embeddable": true,
       "posted": false
     },
@@ -2181,7 +2200,7 @@
       "thumb": "https://img.youtube.com/vi/apStcCYBCy8/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-11-27",
-      "views": 8002,
+      "views": 8003,
       "embeddable": true,
       "posted": false
     },
@@ -2200,7 +2219,7 @@
       "thumb": "https://img.youtube.com/vi/5Melpgs9aDE/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-01-04",
-      "views": 7323,
+      "views": 7328,
       "embeddable": true,
       "posted": false
     },
@@ -2223,25 +2242,6 @@
       "posted": true
     },
     {
-      "id": "youtube:feJWS72DsoY",
-      "videoId": "feJWS72DsoY",
-      "platform": "youtube",
-      "title": "قابلیت‌های جدید هوش مصنوعی گوگل جمنای برای دانش‌آموزان و دانشجویان | Gemini Students",
-      "channel": "rezasaad plus",
-      "cat": "general",
-      "lang": "fa",
-      "hasPersianCaptions": false,
-      "free": null,
-      "pricingTier": null,
-      "caption": "گوگل به‌تازگی بخش اختصاصی و ویژه‌ای به اسم Students رو به هوش مصنوعی جمنای (Google Gemini) اضافه کرده که تمام امکانات و ...",
-      "thumb": "https://img.youtube.com/vi/feJWS72DsoY/hqdefault.jpg",
-      "added": "2026-12-20",
-      "published": "2026-09-01",
-      "views": 6699,
-      "embeddable": true,
-      "posted": false
-    },
-    {
       "id": "youtube:zhgQi9_89MU",
       "videoId": "zhgQi9_89MU",
       "platform": "youtube",
@@ -2256,7 +2256,26 @@
       "thumb": "https://img.youtube.com/vi/zhgQi9_89MU/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-12-15",
-      "views": 6674,
+      "views": 6707,
+      "embeddable": true,
+      "posted": false
+    },
+    {
+      "id": "youtube:feJWS72DsoY",
+      "videoId": "feJWS72DsoY",
+      "platform": "youtube",
+      "title": "قابلیت‌های جدید هوش مصنوعی گوگل جمنای برای دانش‌آموزان و دانشجویان | Gemini Students",
+      "channel": "rezasaad plus",
+      "cat": "general",
+      "lang": "fa",
+      "hasPersianCaptions": false,
+      "free": null,
+      "pricingTier": null,
+      "caption": "گوگل به‌تازگی بخش اختصاصی و ویژه‌ای به اسم Students رو به هوش مصنوعی جمنای (Google Gemini) اضافه کرده که تمام امکانات و ...",
+      "thumb": "https://img.youtube.com/vi/feJWS72DsoY/hqdefault.jpg",
+      "added": "2026-12-20",
+      "published": "2026-09-01",
+      "views": 6703,
       "embeddable": true,
       "posted": false
     },
@@ -2294,7 +2313,7 @@
       "thumb": "https://img.youtube.com/vi/pwuz8Td5vy4/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-10-30",
-      "views": 6222,
+      "views": 6227,
       "embeddable": true,
       "posted": false
     },
@@ -2313,7 +2332,7 @@
       "thumb": "https://img.youtube.com/vi/rMDZSzvNVRo/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-19",
-      "views": 5960,
+      "views": 5972,
       "embeddable": true,
       "posted": false
     },
@@ -2427,7 +2446,7 @@
       "thumb": "https://img.youtube.com/vi/m_4Dg-gxvEI/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-10",
-      "views": 4525,
+      "views": 4527,
       "embeddable": true,
       "posted": false
     },
@@ -2465,7 +2484,7 @@
       "thumb": "https://img.youtube.com/vi/tQq1Hkg-Uq4/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-07-21",
-      "views": 3213,
+      "views": 3214,
       "embeddable": true,
       "posted": false
     },
@@ -2503,7 +2522,7 @@
       "thumb": "https://img.youtube.com/vi/3k4ozt81AgI/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-11-30",
-      "views": 2849,
+      "views": 2850,
       "embeddable": true,
       "posted": false
     },
@@ -2541,7 +2560,26 @@
       "thumb": "https://img.youtube.com/vi/HvSkkBqWJ4U/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-11-06",
-      "views": 2797,
+      "views": 2806,
+      "embeddable": true,
+      "posted": false
+    },
+    {
+      "id": "youtube:MZbFQJGIBgw",
+      "videoId": "MZbFQJGIBgw",
+      "platform": "youtube",
+      "title": "ساخت عکس با هوش مصنوعی کاملاً رایگان و نامحدود! | معرفی بهترین ابزارهای AI",
+      "channel": "MoboTechno - موبو تکنو",
+      "cat": "image",
+      "lang": "fa",
+      "hasPersianCaptions": false,
+      "free": null,
+      "pricingTier": null,
+      "caption": "اگر دنبال ابزار رایگان ساخت عکس با هوش مصنوعی هستی، این ویدیو برای توست! در این ویدیو چند ابزار هوش مصنوعی را معرفی ...",
+      "thumb": "https://img.youtube.com/vi/MZbFQJGIBgw/hqdefault.jpg",
+      "added": "2026-12-20",
+      "published": "2026-10-01",
+      "views": 2789,
       "embeddable": true,
       "posted": false
     },
@@ -2565,25 +2603,6 @@
       "posted": false
     },
     {
-      "id": "youtube:MZbFQJGIBgw",
-      "videoId": "MZbFQJGIBgw",
-      "platform": "youtube",
-      "title": "ساخت عکس با هوش مصنوعی کاملاً رایگان و نامحدود! | معرفی بهترین ابزارهای AI",
-      "channel": "MoboTechno - موبو تکنو",
-      "cat": "image",
-      "lang": "fa",
-      "hasPersianCaptions": false,
-      "free": null,
-      "pricingTier": null,
-      "caption": "اگر دنبال ابزار رایگان ساخت عکس با هوش مصنوعی هستی، این ویدیو برای توست! در این ویدیو چند ابزار هوش مصنوعی را معرفی ...",
-      "thumb": "https://img.youtube.com/vi/MZbFQJGIBgw/hqdefault.jpg",
-      "added": "2026-12-20",
-      "published": "2026-10-01",
-      "views": 2774,
-      "embeddable": true,
-      "posted": false
-    },
-    {
       "id": "youtube:4p3ig5OIFPI",
       "videoId": "4p3ig5OIFPI",
       "platform": "youtube",
@@ -2598,7 +2617,7 @@
       "thumb": "https://img.youtube.com/vi/4p3ig5OIFPI/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-02-22",
-      "views": 2661,
+      "views": 2670,
       "embeddable": true,
       "posted": false
     },
@@ -2617,7 +2636,7 @@
       "thumb": "https://img.youtube.com/vi/VUG08Cwu2qg/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-06-05",
-      "views": 2605,
+      "views": 2610,
       "embeddable": true,
       "posted": false
     },
@@ -2636,7 +2655,7 @@
       "thumb": "https://img.youtube.com/vi/BEOllMfJaV0/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-01-28",
-      "views": 2424,
+      "views": 2426,
       "embeddable": true,
       "posted": false
     },
@@ -2655,7 +2674,7 @@
       "thumb": "https://img.youtube.com/vi/cfOYK0CN6iE/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-08-16",
-      "views": 1944,
+      "views": 1946,
       "embeddable": true,
       "posted": false
     },
@@ -2674,7 +2693,7 @@
       "thumb": "https://img.youtube.com/vi/A-vPYqHkrAc/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-17",
-      "views": 1841,
+      "views": 1873,
       "embeddable": true,
       "posted": false
     },
@@ -2731,7 +2750,7 @@
       "thumb": "https://img.youtube.com/vi/gOIvm8LssEc/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-20",
-      "views": 1375,
+      "views": 1378,
       "embeddable": true,
       "posted": false
     },
@@ -2750,7 +2769,7 @@
       "thumb": "https://img.youtube.com/vi/4A6QlVxKVSY/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-08-26",
-      "views": 1357,
+      "views": 1376,
       "embeddable": true,
       "posted": false
     },
@@ -2788,7 +2807,7 @@
       "thumb": "https://img.youtube.com/vi/v1ML2tIBGQE/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-19",
-      "views": 1163,
+      "views": 1164,
       "embeddable": true,
       "posted": false
     },
@@ -2826,7 +2845,7 @@
       "thumb": "https://img.youtube.com/vi/h2DK1UePHa4/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-11-19",
-      "views": 849,
+      "views": 856,
       "embeddable": true,
       "posted": false
     },
@@ -2845,7 +2864,7 @@
       "thumb": "https://img.youtube.com/vi/58mKqiBukzE/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2025-09-22",
-      "views": 838,
+      "views": 839,
       "embeddable": true,
       "posted": false
     },
@@ -2864,7 +2883,7 @@
       "thumb": "https://img.youtube.com/vi/3YMBwOGfUMs/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-08-07",
-      "views": 829,
+      "views": 836,
       "embeddable": true,
       "posted": false
     },
@@ -2883,7 +2902,7 @@
       "thumb": "https://img.youtube.com/vi/acCARLd8i7o/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-01-01",
-      "views": 823,
+      "views": 826,
       "embeddable": true,
       "posted": false
     },
@@ -2902,7 +2921,7 @@
       "thumb": "https://img.youtube.com/vi/CMr-f_5FEtE/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-10-08",
-      "views": 713,
+      "views": 716,
       "embeddable": true,
       "posted": false
     },
@@ -2940,7 +2959,7 @@
       "thumb": "https://img.youtube.com/vi/Mkt0ue36Ux0/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-09-20",
-      "views": 634,
+      "views": 635,
       "embeddable": true,
       "posted": false
     },
@@ -3034,7 +3053,7 @@
       "thumb": "https://img.youtube.com/vi/CoW3xEZA85s/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-06-29",
-      "views": 290,
+      "views": 291,
       "embeddable": true,
       "posted": true
     },
@@ -3153,25 +3172,6 @@
       "posted": false
     },
     {
-      "id": "youtube:updtTcf05kE",
-      "videoId": "updtTcf05kE",
-      "platform": "youtube",
-      "title": "خبر: هوش مصنوعی به دنبال انقراض بشریت است",
-      "channel": "Mukhtar Lashkari",
-      "cat": "news",
-      "lang": "en",
-      "hasPersianCaptions": true,
-      "free": null,
-      "pricingTier": null,
-      "caption": "در کاکتوس نیوز امروز آیا دونالد ترامپ در آستانه آغاز یک جنگ دیگر است؟ حضور ناو جنگی آمریکا در فاصله تنها ۱۲ کیلومتری سواحل ...",
-      "thumb": "https://img.youtube.com/vi/updtTcf05kE/hqdefault.jpg",
-      "added": "2027-01-01",
-      "published": "2026-12-26",
-      "views": 87657,
-      "embeddable": true,
-      "posted": false
-    },
-    {
       "id": "youtube:_YW6Py_900g",
       "videoId": "_YW6Py_900g",
       "platform": "youtube",
@@ -3224,7 +3224,7 @@
       "thumb": "https://img.youtube.com/vi/nCzRqbZ2Pvc/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-11-16",
-      "views": 29848,
+      "views": 30223,
       "embeddable": true,
       "posted": false
     },
@@ -3243,7 +3243,7 @@
       "thumb": "https://img.youtube.com/vi/fi8lKUs5jhg/hqdefault.jpg",
       "added": "2026-12-20",
       "published": "2026-05-25",
-      "views": 5945,
+      "views": 5953,
       "embeddable": true,
       "posted": false
     }
